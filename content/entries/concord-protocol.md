@@ -5,8 +5,8 @@ type: deep-dive
 pillars: ["messaging"]
 readiness: experimental
 description: "Concord, an open MIT-licensed specification for end-to-end encrypted communities on Nostr: its design, how it uses MLS ideas, and its maturity."
-dek: "An MIT-licensed, open specification for end-to-end encrypted communities over Nostr — Discord/Slack-shaped (channels, roles, moderation) but bound to Nostr keys, portable across clients, and with no operator in the middle. The second major encrypted-group architecture on Nostr after Marmot Protocol, optimized for communities rather than conversation groups."
-updated: 2026-08-23
+dek: "An open specification for end-to-end encrypted communities over Nostr — Discord/Slack-shaped (channels, roles, moderation) but bound to Nostr keys, portable across clients, and with no operator in the middle. The README still says MIT; on 2026-11-08 the repo had no LICENSE file. The second major encrypted-group architecture on Nostr after Marmot Protocol, optimized for communities rather than conversation groups."
+updated: 2026-11-08
 created: 2026-08-23
 origin: vault
 source: "07-Encrypted-Messaging/Concord Protocol.md"
@@ -26,6 +26,12 @@ Design goals, as evidenced by the spec's trajectory:
 - **Relay-agnostic.** Communities live across ordinary relays; no dedicated server required (contrast [Matrix and E2EE](/kb/matrix/)).
 
 Status: **actively maturing at high velocity** (2026). Vector 0.4.0 moved its group chats from Marmot to Concord as the default transport (July 2026); Amethyst shipped a clean-room, wire-compatible implementation days later; Armada (Soapbox) is a co-equal client. The spec has moved from "proposal" to "the encrypted-community layer of the Nostr stack" within a year.
+
+### Currency, 2026-11-08
+
+`main` is `f84d555`, committed 2026-10-20. The repo `pushed_at` of 2026-11-05 is other branches, not a newer commit on `main`. Stars were 74. The README still says MIT and links to the OSI MIT text. There is no `LICENSE` file in the repository root, and the GitHub license field was empty.
+
+CORD-03 (Channels, in the README table) gained an optional `view` on `ChannelMetadata`, merged in [PR #24](https://github.com/concord-protocol/concord/pull/24) on 2026-10-20. The PR says the view lets a client treat a channel as a forum or discussion, and that the default handling is chat. The same PR adds an optional subject tag on kind 9, described as the NIP-17 topic for that forum view. PR #16, #17, #22, and #23 were still open. PR #25, titled "Channels, Roles and Voice: Communities at Discord depth", opened the same day and was also still open. An open PR is not spec.
 
 ## Architecture: the CORD documents
 
@@ -78,9 +84,9 @@ Trade-offs and open questions: relay dependence for availability (a community's 
 
 ## Evidence at a glance
 
-| Dimension | State (Aug 2026) |
+| Dimension | State |
 |---|---|
-| Spec | [concord-protocol/concord](https://github.com/concord-protocol/concord), MIT, CORD-01..09 + extensions; 7 PRs merged since Aug 4 |
+| Spec | [concord-protocol/concord](https://github.com/concord-protocol/concord), README says MIT but no `LICENSE` file on 2026-11-08; `main` `f84d555` (2026-10-20); CORD-03 `view` merged in PR #24 |
 | Clients | Vector (desktop+Android), Armada (Soapbox), Amethyst (clean-room), NoorNote (addon), Nostria (admin) |
 | Maturity | Production for small/mid communities; sharding merged, >50-member deployments pending |
 | Key kinds | 33302 sharded community lists; encrypted invite lists (CORD-05); NIP-78 encrypted community records (themes) |

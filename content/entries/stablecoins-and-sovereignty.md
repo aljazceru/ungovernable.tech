@@ -9,7 +9,7 @@ dek: "Self-custody controls a signing key; an issuer-backed token also depends o
 updated: 2026-10-25
 created: 2026-10-25
 origin: original
-related: ["financial-sovereignty", "bitcoin-self-custody", "monero", "zcash"]
+related: ["financial-sovereignty", "bitcoin-self-custody", "monero", "zcash", "stablecoin-issuer-risk"]
 ---
 
 ## Summary

@@ -185,6 +185,12 @@ Beyond the replica epic:
 
 See [Mix Networks Friday — September 04 2026 Weekly Update](/briefings/mix-networks/2026-09-04/) for the full weekly delta.
 
+## October 30, 2026 Update — courier reply TTL; still v0.0.107
+
+Latest tag remains **v0.0.107** (Oct 15). [#1241](https://github.com/katzenpost/katzenpost/pull/1241) merged `2026-10-28T00:20:07Z`: the courier keeps successful two-phase replies for a bounded TTL and resets expired retries. Open, not merged: [#1243](https://github.com/katzenpost/katzenpost/pull/1243) would select ML-DSA-65 TLS keys via `QUIC.Signature`. [hpqc #151](https://github.com/katzenpost/hpqc/pull/151) merged `2026-10-28T23:14:06Z` (NIKE sealed box, Go and Python). No deployment announcement.
+
+See [Mix Networks Friday — October 30 2026 Weekly Update](/briefings/mix-networks/2026-10-30/).
+
 ## Primary sources
 
 - [Katzenpost project documentation](https://katzenpost.network/docs/)

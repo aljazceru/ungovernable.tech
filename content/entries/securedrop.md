@@ -9,7 +9,7 @@ dek: "A newsroom submission system with separate source and journalist interface
 updated: 2026-10-25
 created: 2026-10-25
 origin: original
-related: [onionshare, tor, tails-qubes-whonix, threat-modeling, using-tor-safely]
+related: [onionshare, tor, tails-qubes-whonix, threat-modeling, using-tor-safely, globaleaks]
 ---
 
 ## Summary

@@ -12,6 +12,7 @@ origin: vault
 source: "07-Encrypted-Messaging/Nostr Deep Dive.md"
 aliases: ["Nostr", "NIP-05", "NIP-17"]
 tags: ["nostr", "messaging", "e2ee", "decentralized", "social", "deep-dive", "censorship-resistance"]
+related: ["running-a-nostr-relay", "nostr-groups-and-git", "value-for-value"]
 ---
 
 ## Core design

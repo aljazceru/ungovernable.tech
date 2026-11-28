@@ -5,7 +5,7 @@ type: deep-dive
 pillars: ["anonymity"]
 readiness: research
 description: "HORNET, a research design for high-speed onion routing at the network layer: how it reaches line-rate anonymity, and why it was never deployed."
-dek: "HORNET (High-speed Onion Routing at the Network Layer) is a 2015 research design for line-rate, network-layer onion routing. It is not a deployed public anonymity network like Tor, I2P, Nym, or Katzenpost, but it is important because it explores the opposite end of the design space: very high throughput with low per-router state, intended to be built into future Internet routing architectures such as SCION-like path-aware networks."
+dek: "HORNET (High-speed Onion Routing at the Network Layer) is a 2015 research design for line-rate, network-layer onion routing."
 updated: 2026-05-01
 created: 2026-05-01
 origin: vault

@@ -10,7 +10,7 @@ created: 2026-10-17
 origin: original
 level: intermediate
 time: "2-4 hours"
-related: [hardware-wallets, financial-sovereignty, coinjoin, lightning-network, cashu-ecash, threshold-signatures, monero, compare-p2p-bitcoin-acquisition, bisq, robosats, silent-payments, btcpay-server, blockstream-satellite, fedimint, zcash]
+related: [hardware-wallets, financial-sovereignty, coinjoin, lightning-network, cashu-ecash, threshold-signatures, monero, compare-p2p-bitcoin-acquisition, bisq, robosats, silent-payments, btcpay-server, blockstream-satellite, fedimint, zcash, inheritance-and-dead-mans-switches, legal-exposure-parallel-economy]
 ---
 
 Money held by an exchange or bank can be frozen, seized, inflated away or lost when the custodian fails. Bitcoin lets you hold value as a secret only you know. The cost of that freedom is responsibility: there is no support desk, and a lost or stolen key is final. This guide walks through a setup that balances security, privacy and recoverability. For the background, read [Financial Sovereignty](/kb/financial-sovereignty/) and [Hardware Wallets](/kb/hardware-wallets/).

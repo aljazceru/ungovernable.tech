@@ -5,7 +5,7 @@ type: reference
 pillars: ["cryptography"]
 description: "A long survey of private information retrieval: fetching a record from a database without the server learning which one, from theory to practice."
 dek: "Fetching item `i` from a public database without the database server learning which item was fetched."
-updated: 2026-06-17
+updated: 2026-10-28
 created: 2026-04-17
 origin: vault
 source: "02-Cryptography/Overview - Private Information Retrieval.md"
@@ -207,7 +207,7 @@ The engineering problem is therefore brutal and simple: make "touch a lot of dat
 | [Google HintlessPIR](https://github.com/google/hintless_pir) | Hintless LWE / RLWE PIR | Experimental research code | 24 stars; pushed 2026-03-27 | Implements HintlessPIR / LinPIR from ePrint 2023/1733; PR #14 merged March 2026. |
 | [Google Private Retrieval](https://github.com/google/private-retrieval) | SHELL-based PIR | Archived research library | 48 stars; archived; last push 2021-10-19 | Useful historical code, not active. |
 | [OpenMined PIR](https://github.com/OpenMined/PIR) | Private retrieval protocol | Stale / educational | last push 2021-04-03 | Useful for reading but not active production base. |
-| [valargroup/vote-nullifier-pir](https://github.com/valargroup/vote-nullifier-pir) | Zcash nullifier non-membership PIR | Research prototype; Zcash ZIP proposed | 2 stars; pushed 2026-05-22; Rust | PIR system for proving a Zcash nullifier is not in the on-chain nullifier set without revealing which nullifier; proposes ZIP specification; Cargo workspace with IMT-tree, YPIR server/client. |
+| [valargroup/vote-nullifier-pir](https://github.com/valargroup/vote-nullifier-pir) | Zcash nullifier non-membership PIR | Research prototype; ZIP PR closed | 4 stars, 5 forks; pushed 2026-10-25; Rust | YPIR client/server for nullifier exclusion. In-window commits (2026-10-25) are supply-chain CI only. ZIP PR #1198 closed unmerged 2026-08-09. Row corrected 2026-10-28; other rows in this June overview were not re-measured. |
 | [PIREX](https://github.com/vt-asaplab/pirex) | Client-efficient PIR | Research prototype | 3 stars; pushed 2026-02-27 | PETS 2025 artifact focused on online/offline client efficiency. |
 | [PIR-PIXR/CPIR](https://github.com/PIR-PIXR/CPIR) | Committed PIR / SPIR | Research prototype, active | GitHub appeared June 2026; implements CPIR with database commitment; notes extra client-protection costs |
 | [ChalametPIR](https://github.com/itzmeanjan/ChalametPIR) | Keyword PIR over key-value database | Young Rust implementation | 15 stars; pushed 2025-07-11 | Combines FrodoPIR with Binary Fuse Filters; includes WASM client and GPU-assisted server setup paths. |

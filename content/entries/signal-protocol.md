@@ -63,6 +63,12 @@ SK = KDF( X3DH_secrets  ||  ML-KEM-shared-secret )
 
 The hybrid combines classical agreement with a post-quantum KEM. Signal’s initial 2023 deployment used CRYSTALS-Kyber-1024; calling that historical deployment ML-KEM would conflate the submission algorithm with the later standard.
 
+### SPQR and the Triple Ratchet (2025)
+
+PQXDH only covers session *initiation*. Signal announced the Sparse Post Quantum Ratchet (SPQR) on 2 October 2025, which adds a continuously-advancing post-quantum ratchet mixed into the Double Ratchet — Signal calls the combination the **Triple Ratchet**. SPQR is specified in the ML-KEM Braid protocol (Revision 1, 21 February 2025, last updated 26 September 2025), a Sparse Continuous Key Agreement protocol built on ML-KEM with incremental KEM semantics and Reed-Solomon erasure coding to chunk the large KEM messages; it replaces the Diffie-Hellman ratchet as the public ratchet part of the protocol. The reference implementation is `signalapp/SparsePostQuantumRatchet` (Rust), and the underlying Triple Ratchet construction is Dodis, Jost, Katsumata, Prest and Schmidt, ePrint 2025/078.
+
+Two details from the specification worth recording for a protocol reference: the protocol uses FIPS 203 ML-KEM, whose encapsulation-key hash gives key-binding properties beyond standard IND-CCA security (the spec flags this for anyone evaluating an alternate KEM); and the Rust implementation is translated to F\* on every CI run using `hax`, with proofs that the crate is panic-free.
+
 ## Double Ratchet
 
 After the initial `SK`, every message derives a fresh key. Two ratchets:
@@ -92,23 +98,42 @@ Limit: the server still sees connection metadata (IP, timing). For full metadata
 
 Signal's original group protocol was pairwise: every group message sent N times. Modern Signal moved to a Sender Keys scheme (one symmetric chain per sender within the group). Limitations: leaving requires re-keying. Not as strong as MLS for very large groups.
 
-MLS (RFC 9420) is the IETF standard for group E2EE: TreeKEM-based continuous group key agreement scaling to thousands. Wire and Cisco Webex use it; Signal has not migrated yet.
+MLS (RFC 9420) is the IETF standard for group E2EE: TreeKEM-based continuous group key agreement scaling to thousands. Wire and Cisco WebEx use it; Signal has not migrated yet. RFC 9750 (the MLS architecture, published 2025) adds the guidance RFC 9420 leaves to the application, including key rotation frequency and the Authentication Service / Delivery Service split.
+
+MLS is now shipping in mainstream clients, which changes the comparison table for anyone choosing a group-messaging stack. Google and Apple began rolling out end-to-end encrypted RCS across Android and iPhone on 11 May 2026, built on the GSMA Universal Profile 3.0 and MLS, with encryption on by default for supported carrier/device combinations; Discord rolled out end-to-end encryption on voice and video calls using MLS for scalable group key exchange in 2026. Signal remains on Sender Keys, so the MLS-vs-Sender-Keys tradeoff in this note still describes Signal accurately, but "group E2EE without MLS" now means Signal, WhatsApp and Matrix-class deployments, not the whole market.
 
 ## Implementation surfaces
 
 | Component | Library | Notes |
 |-----------|---------|-------|
-| Core protocol | [libsignal](https://github.com/signalapp/libsignal) | Rust core, language bindings |
+| Core protocol | [libsignal](https://github.com/signalapp/libsignal) | Rust core, language bindings. `v0.107.0` (2026-11-10) |
+| Post-quantum ratchet | [SparsePostQuantumRatchet](https://github.com/signalapp/SparsePostQuantumRatchet) | Standalone Rust crate for SPQR, mixed into the Double Ratchet |
 | Group | Sender Keys (in libsignal) | Signal proprietary group |
 | Server-side | Signal-Server (Java) | KGB / contact discovery |
 | Contact discovery | Private discovery using SGX | `Overview - Private Information Retrieval` |
 | Sealed sender certificates | Signal-issued, time-limited | Operationally tied to Signal |
+| Key transparency | [key-transparency-server](https://github.com/signalapp/key-transparency-server), [key-transparency-auditor](https://github.com/signalapp/key-transparency-auditor) | Append-only log, IETF `draft-ietf-keytrans-protocol` |
+| Secure backups | SecureValueRecovery2 | Supplemental daily-rotating key held in a TEE |
+
+## Key transparency and automatic key verification (2026)
+
+Signal shipped "automatic key verification" on 11 August 2026, which is the user-facing half of a key transparency system. The problem it addresses is the Mallory-in-the-middle attack on the key directory: the server distributes public keys, so a malicious or compromised directory could swap a contact's key and read or tamper with messages.
+
+The mechanism is an append-only, cryptographically protected, globally consistent log of identifier-to-key mappings, with a binary-search structure over successive index snapshots so a client can verify that the key it was given matches the one in the log. Signal runs two services: `key-transparency-server` maintains the log, `key-transparency-auditor` runs the third-party auditing, and Cloudflare and Trail of Bits are named as independent auditors. The server implements the IETF `draft-ietf-keytrans-protocol` with Signal-specific modifications.
+
+The honest limits are in Signal's own documentation. Automatic verification is deliberately unavailable where the phone number is stale (a contact changed number), where a contact's number is not discoverable by number, or where the connection has chosen not to expose their number — in those cases Signal falls back to manual safety numbers. Users who do not want to rely on any third party, including Signal and the auditors, can disable the feature under Privacy > Advanced. It is an addition to the safety-number system, not a replacement for it.
+
+## Backups (2025-2026)
+
+Signal Secure Backups went from announcement to general availability across every platform over a year: Android beta in September 2025, iOS 8.30 and a revamped cross-platform on-device backup in September 2026, with Desktop, Linux, macOS and Windows covered by the cross-platform format. It is opt-in and end-to-end encrypted, and the design mirrors Signal's group system — backups are stored without a direct link to a payment plan or Signal account, and media is re-encrypted under a key unique to the backup and padded so that file sizes do not leak group membership.
+
+Two structural facts matter for a protocol reference. First, the hosted service adds a layer of forward secrecy that the user-held recovery key alone does not: a supplemental key that rotates daily, held in a TEE, and clients use remote attestation to confirm the old key was discarded on replacement. Second, on-device backups do **not** get that property, because the storage layer is arbitrary — a personal drive, a NAS, a third-party cloud — so the on-device recovery key can decrypt all past backups, not just the most recent one. Either way, a backup archive excludes disappearing messages scheduled to vanish within 24 hours, and a free account keeps text messages plus the last 45 days of media.
 
 ## What Signal doesn't solve
 
 - Server-controlled identity (phone number). Signal requires a phone for registration; usernames since 2024 mitigate display, not registration.
 - Centralized infrastructure. Signal-Server is one organization; takedown removes the messaging fabric.
-- Backups. Cloud backups (iOS / Android) bypass the protocol's deletability.
+- Backups. Signal Secure Backups are now end-to-end encrypted and opt-in, but enabling them still trades deletability for recoverability: a recovery key held by the user is a standing decryption capability over the archive, and on-device backups over a user-controlled store give that key access to every past snapshot.
 - Group membership privacy. Signal’s private-group design aims to keep group membership and attributes hidden from the service; network metadata remains a separate concern.
 - Endpoint compromise. Malware on the phone reads everything pre-encryption.
 

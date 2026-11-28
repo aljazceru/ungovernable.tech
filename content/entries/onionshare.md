@@ -9,7 +9,7 @@ dek: "Turn your computer into a temporary onion service, with no separate hostin
 updated: 2026-10-25
 created: 2026-10-25
 origin: original
-related: [securedrop, tor, using-tor-safely, encrypting-files-and-backups, compare-messengers]
+related: [securedrop, tor, using-tor-safely, encrypting-files-and-backups, compare-messengers, globaleaks]
 ---
 
 ## Summary

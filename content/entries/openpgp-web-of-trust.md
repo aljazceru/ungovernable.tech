@@ -5,8 +5,8 @@ type: deep-dive
 pillars: ["identity", "cryptography"]
 readiness: battle-tested
 description: "The OpenPGP Web of Trust, the original decentralized trust model: key signing, trust levels, keyservers, and why it struggled at scale."
-dek: "The OpenPGP Web of Trust is the classic decentralized trust model: instead of accepting a certificate because a browser-vendor root CA says so, a user accepts a public key because it has a path through people they personally trust as introducers."
-updated: 2026-08-06
+dek: "Status pointer (2026-10-29): see Web of Trust Thursday — October 29 2026 Weekly Update. gnupg.org still serves 2.5.24 (2026-09-23). T8466 is Open, Normal (37 days). Mirror commits since 2026-10-22 are not an ML-DSA tarball. Sequoia has 0 commits since 2026-10-22; newest seen is 2026-10-14 (openpgp 2.4.2)."
+updated: 2026-10-29
 created: 2026-05-07
 origin: vault
 source: "02-Cryptography/OpenPGP Web of Trust.md"

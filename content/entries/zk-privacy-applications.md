@@ -4,7 +4,7 @@ slug: zk-privacy-applications
 type: explainer
 pillars: ["zk"]
 description: "Chains and protocols that use zero-knowledge proofs for shielded transactions, private smart contracts and shielded pools, compared by design."
-dek: "Six chains and protocols that use zero-knowledge proofs to deliver shielded transactions, private smart contracts, or shielded pools on top of public chains. Each picks a different point on the shielded-UTXO vs. shielded-account axis, a different proof system, and a different deployment surface (own L1, Cosmos zone, EVM L2, smart-contract overlay). The result is a fragmented landscape: each project has real users, none has won."
+dek: "Six chains and protocols that use zero-knowledge proofs to deliver shielded transactions, private smart contracts, or shielded pools on top of public chains. Each picks a different point on the shielded-UTXO vs."
 updated: 2026-04-27
 created: 2026-04-26
 origin: vault

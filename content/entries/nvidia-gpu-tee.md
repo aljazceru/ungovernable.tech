@@ -105,12 +105,20 @@ Blackwell multi-GPU CC adds NVLink encryption. That protects a specific intercon
 
 | Provider | SKU | CPU TEE | GPU | Notes |
 |---|---|---|---|---|
-| **Azure** | NCC H100 v5 | AMD SEV-SNP (Genoa) | H100 CC | GA; first major cloud with GPU CC |
-| **GCP** | A3 Confidential | Intel TDX (Sapphire Rapids / EMR) | H100 CC | Preview as of late 2025 |
+| **Azure** | NCCadsH100v5 | AMD SEV-SNP (Genoa) | H100 CC | GA; first major cloud with GPU CC. An SEV-SNP + A100 variant remains in limited preview |
+| **GCP** | A3 Confidential / Confidential G4 | Intel TDX (Sapphire Rapids / EMR) | H100 CC; RTX PRO 6000 Blackwell (G4) | A3 GA; **Confidential G4 GA 2026-10-21**; Confidential Bare Metal announced for A4X Max (GB300 NVL72) |
 | **Oracle OCI** | BM.GPU.H100.CC | AMD SEV-SNP | H100 CC | GA |
-| **AWS** | (none GA for H100 CC as of early 2026) | Nitro + SEV-SNP | H100/H200 non-CC | Nitro Enclaves *do* attest but don't extend to GPU; AWS roadmap signals Trainium/Blackwell CC future |
-| **CoreWeave / Lambda / Crusoe** | Various H100/H200/B200 | TDX or SEV-SNP | CC optional | Early access / bring-your-own orchestration |
-| **Phala / Marlin / Tinfoil** | Decentralized | TDX / SEV-SNP | H100 CC | On-chain-attested GPU marketplaces |
+| **AWS** | (none — still no GPU CC SKU as of Nov 2026) | Nitro + SEV-SNP | H100/H200 non-CC | Nitro Enclaves attest vCPUs/memory only; the GPU stays outside the enclave. AWS's own 2026-10-31 guidance positions enclaves around an AI pipeline, not the GPU. Third-party audits found no NVIDIA CC SKU in AWS docs through 2026-11-07 |
+| **CoreWeave / Lambda / Crusoe / Nebius / IREN / Vultr / Nscale** | Various H100/H200/B200/B300 | TDX or SEV-SNP | CC optional | NVIDIA's 2026-10-21 announcement names all of these plus Google, Azure and Firmus/GMI as CC deployment partners |
+| **Phala / Marlin / Tinfoil / VoltageGPU** | Decentralized / boutique | TDX / SEV-SNP | H100/H200/RTX PRO 6000 CC | On-chain-attested GPU marketplaces; VoltageGPU publishes tenant-run attestation proofs per node |
+
+### Currency 2026-11-23
+
+Three changes since this note was written in April 2026, from NVIDIA's own release notes and blog:
+
+1. **Three deployment modes, not one.** NVIDIA's 2026-10-21 announcement converged CC into Confidential VMs, Confidential Containers and Confidential Bare Metal (the last lets a frontier lab own the host software stack on third-party/neocloud iron while keeping attestation). CC support now extends to Grace Blackwell NVL72 rack-scale systems and HGX/DGX **Rubin** NVL8, with DSX OS integrating CC as the AI-factory reference.
+2. **Confidential Containers Reference Architecture is GA and versioned.** 1.0.0 GA on 2026-04-29 validated H100/H200 (single-GPU and Protected-PCIe multi-GPU passthrough), B200 (both) and RTX PRO 6000 Blackwell Server Edition (single-GPU), on Kata Containers 3.29 + GPU Operator v26.3.1. 1.1.0 (2026-08-11) added **HGX B300** and Ubuntu 26.04. Two operational restrictions: containerd runtime only, and *all* GPUs on a node must be in CC mode — no subsets.
+3. **Two attestation gotchas now documented in the wild.** (a) Driver 620.70.06 has an ABI break in the attestation flow: it is incompatible with Attestation SDK versions before 2026.10.02 (NVIDIA driver release notes) — pin the SDK with the driver. (b) On Hopper nodes in Protected PCIe multi-GPU mode, tenant-verified NVSwitch attestation fails until `libnvidia-nscq` matching the driver is installed *inside the guest*; and Protected PCIe does not encrypt NVLink traffic between GPUs — only Blackwell's encrypted-NVLink CC mode covers inter-GPU fabric (independently verified by tenant-run proofs on 8x H100/H200 nodes, Sept–Nov 2026).
 
 ## Practical deployment checklist
 

@@ -106,4 +106,13 @@ For user-facing applications, the common stack is:
 - [Trautwein et al.: Design and Evaluation of IPFS](https://arxiv.org/abs/2208.05877)
 - [Filecoin protocol specification](https://spec.filecoin.io/intro/)
 
+## Currency (2026-11-05)
+
+The April 2026 note did not pin versions. Checked against primary sources on this date:
+
+- Kubo [v0.43.1](https://github.com/ipfs/kubo/releases/tag/v0.43.1) (2026-09-15) is the latest GitHub release. The release note says v0.43 is the last Kubo by Shipyard, and that their IPFS work ends 2026-09-30. Highlights that matter operationally: an empty `Bootstrap` list now disables all bootstrap dialing; `ipfs key export` writes are owner-only; telemetry is off by default.
+- Shipyard's [24 August 2026 post](https://ipshipyard.com/blog/2026-the-end-of-ipfs-at-shipyard/) (update 25 August): Protocol Labs did not renew their funding. Stated last day of Shipyard IPFS engineering and of the infrastructure they operated (ipfs.io, dweb.link, bootstrap nodes, and others) was 30 September 2026. That date has passed. The post says Protocol Labs decides what happens to those domains. It does not, by itself, prove the domains went dark.
+- Protocol Labs, [25 August 2026](https://blog.ipfs.tech/2026-08-beyond-sponsored-gateways/): browser visits to ipfs.io and dweb.link were to be handed a service worker at inbrowser.link; hotlink and backend traffic was being rate-limited; core maintainership was to move off subsidising one gateway. From this host on 2026-11-05, `GET /` on both ipfs.io and dweb.link followed a redirect to `https://about.ipfs.io/` (HTTP 200). A CID path on both hosts returned HTTP 429. That is rate-limiting, not a proof the gateway is gone, and not a successful retrieval. [about.ipfs.io](https://about.ipfs.io/) still describes the gateway as run by the IPFS Foundation, with a badbits denylist that returns 410, and an abuse address at abuse@ipfs.io. A public gateway remains a metadata observer and a censorable HTTP bridge. Prefer a local node.
+- Lotus [v1.38.3](https://github.com/filecoin-project/lotus/releases/tag/v1.38.3) (2026-10-21) rebuilds the node, miner, and worker with Go 1.26.10 so `crypto/x509` rejects known-compromised intermediates ([GO-2026-6809](https://pkg.go.dev/vuln/GO-2026-6809), CVE-2026-111943, published 2026-10-21). Operators still on an earlier 1.38 build should move for that denylist, not for a protocol change.
+
 Continue with [IPNS and DNSLink](/kb/ipns-dnslink/) for naming, [BitTorrent for Archive Distribution](/kb/bittorrent-archives/) for another distribution model, and [Choosing Decentralized Storage](/kb/compare-storage/) for the retention and privacy comparison.

@@ -11,6 +11,7 @@ origin: vault
 source: "04-Decentralized-Compute/Overview - Decentralized Compute.md"
 aliases: ["DePIN Compute", "P2P Compute"]
 tags: ["decentralized-compute", "akash", "golem", "render", "phala", "bacalhau", "confidential-inference", "aethir", "nosana", "gensyn"]
+related: ["local-ai-inference"]
 ---
 
 ## Why decentralize compute

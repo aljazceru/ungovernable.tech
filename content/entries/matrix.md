@@ -6,7 +6,7 @@ pillars: ["messaging"]
 readiness: battle-tested
 description: "Matrix, the federated communication protocol behind Element: how its end-to-end encryption works, and the metadata that federation exposes."
 dek: "Federated, decentralized, eventually-consistent communication. Large-group E2EE at the cost of richer metadata exposure than Signal or Nostr."
-updated: 2026-04-25
+updated: 2026-11-21
 created: 2026-04-25
 origin: vault
 source: "07-Encrypted-Messaging/Matrix and E2EE.md"
@@ -88,17 +88,19 @@ E2EE protects content; room participation, timing, and topology are not hidden a
 
 ### Servers
 
-- Synapse (reference, Python) — most-deployed; matures slowly.
-- Dendrite (Go, microservices) — more performant.
-- Conduit (Rust, single-binary) — community favorite for small homeservers.
-- MAS (Matrix Authentication Service, OIDC bridge) — replaces password login for newer Synapse.
+The reference implementation moved. `matrix-org/synapse` and `matrix-org/dendrite` are **both archived** (Synapse's last push 2024-04-26, Dendrite's 2024-11-25) — the live trees are `element-hq/synapse` and `element-hq/dendrite`. Anyone still pointing at the `matrix-org` paths is reading a two-year-old snapshot.
+
+- Synapse (reference, Python) — most-deployed; matures slowly. Now at `element-hq/synapse`; **v1.165.0 (2026-11-10)**, v1.166.0rc1 tagged 2026-11-17.
+- Dendrite (Go, microservices) — now at `element-hq/dendrite`; last tagged release **v0.15.2 (2025-08-15)**, repo pushed 2026-09-17. Slowest-moving of the three.
+- Conduit (Rust, single-binary) — the project **renamed and forked twice**: Conduit → Conduwuit → **Tuwunel** (`matrix-construct/tuwunel`, 2,798 stars, pushed 2026-11-21, described as "Official successor to conduwuit"). The `matrix-org/conduit` repo is gone.
+- MAS (Matrix Authentication Service, OIDC bridge) — replaces password login for newer Synapse. Now `element-hq/matrix-authentication-service`; **v1.29.0 (2026-11-10)**, v1.30.0-rc.0 on 2026-11-17.
 
 ### Clients
 
-- Element (web, desktop, iOS, Android) — reference client.
+- Element (web, desktop, iOS, Android) — reference client. `element-hq/element-web` at **v1.12.35 (2026-11-12)**, v1.12.36-rc.1 on 2026-11-19.
 - FluffyChat (Flutter) — multi-platform.
 - Cinny (web) — Discord-like UI.
-- Element X (Matrix Rust SDK) — newer, faster, sliding-sync-based.
+- Element X (Matrix Rust SDK) — newer, faster, sliding-sync-based. Android at **v26.11.1 (2026-11-17)**. The SDK itself is `matrix-org/matrix-rust-sdk` at **matrix-sdk-0.19.1 (2026-09-18)**; the JavaScript SDK `matrix-org/matrix-js-sdk` at **v45.1.0 (2026-11-11)**.
 
 ## Operational concerns
 
@@ -153,7 +155,32 @@ Cross-signing plus key backup means recovery is possible from a Recovery Key (es
 - Sliding Sync (MSC3575): dramatically faster client cold-start; deployed.
 - Element X stable releases: Rust SDK reaches feature parity.
 - MAS / OIDC: modern auth replacing password login.
-- Account migration spec (MSC4133): early draft.
+- Account migration spec: **still not MSC4133** — see the correction below.
+
+### Correction: MSC4133 is not the account-migration proposal
+
+The earlier version of this note cited "MSC4133" for account migration and account portability. That is wrong, and the citation did not survive a check against the proposal repository.
+
+**MSC4133 is "Extending User Profile API with Custom Key:Value Pairs"** — it adds arbitrary `key:value` fields to global user profiles, on the model of `avatar_url` and `displayname`. It has nothing to do with moving an account between homeservers.
+
+There is no account-migration proposal in the `matrix-org/matrix-spec-proposals` proposals directory. Of the **281** proposal filenames read on 2026-11-21, **none** is an account-migration proposal and no file's title contains "migrat". The number usually cited in the wild, **MSC4162**, is in fact "One-Time Key Reset Endpoint" — GitHub PR `matrix-org/matrix-spec-proposals#4162`, opened 2024-07-02 by kegsay, still **open** and never merged. The two proposals nearest the topic are both about *portable identities* rather than account migration, and both are also still open:
+
+- **MSC2787 "Portable Identities"** — PR #2787, opened 2020-09-23.
+- **MSC4348 "Portable and serverless accounts in rooms"** — PR #4348, opened 2025-09-09 by Gnuxie.
+
+The Foundation's own tracker is the clearest statement of the state of play. `matrix-org/matrix.org#3158` ("consider writing an account migration guide", opened 2026-01-15) and `matrix-org/matrix.org#3213` ("Add account migration guide", opened 2026-02-12) are **both still open**. The Matrix Foundation's 2024-03-14 post "Why matrix.org" explains why: "The Foundation will implement an account migration tool to allow people to migrate to another server. A proper portable identity mechanism would be better — however, the Foundation had to pause its development due to a lack of funding. Such a mechanism would also rely on a new room version. It would only allow migrating conversations that happened after a room upgrade to that hypothetical new version, which results in data loss." That post also notes "Portable identities are very desirable but will take time to materialise" and that "P2P Matrix depends on a portable identity mechanism and is further away in the future."
+
+Practical consequence: **"account portability" is still theoretical for Matrix.** The newest spec release, **v1.19 (2026-07-08)**, contains no account-migration endpoint, and any guide telling you to rebind `@old:A` to `@new:B` is describing something that does not exist in a shipped specification. The v1.19 changelog is where the real 2026 additions live:
+
+- `GET /_matrix/client/v1/mutual_rooms` (MSC2666) — new endpoint.
+- **Encrypted history sharing** (MSC4268) — the first spec-level work on letting a user share previously-sent encrypted history with a new device or new member. This is the direction the "Migration" heading above was really pointing at, and it is the relevant primitive for anyone who wants a successor device to read old messages.
+- `m.key_backup` account data (MSC4287) — key-backup state becomes user-controlled account data rather than a server-side opaque blob.
+- Image packs (MSC2545) — `m.room.image_pack` and `m.image_pack.rooms` for custom emoticons and stickers.
+- Room directory ordering (MSC4423) — the directory no longer returns rooms in a server-defined order rather than largest first.
+- `unsigned.replaces_state` specified in client-formatted events.
+- SAS commitment calculation for `m.key.verification.accept` clarified.
+
+The sliding-sync line is also broader than the note implied: MSC4186 (**simplified sliding sync**) and a family of sliding-sync extension MSCs landed in 2026 — 4508 (typing), 4538 (to-device), 4543 (E2EE), 4548 (account data) and 4551 (receipts) — with MSC4222 covering "sync v2 state after".
 
 ## Primary Sources
 

@@ -5,7 +5,7 @@ type: explainer
 pillars: ["cryptography"]
 description: "Fully homomorphic encryption lets a server compute on encrypted data without decrypting it: how it works, the main schemes, libraries and costs."
 dek: "Fully Homomorphic Encryption (FHE) is an encryption scheme that allows computation on encrypted data without decrypting it."
-updated: 2026-04-25
+updated: 2026-11-04
 created: 2026-04-15
 origin: vault
 source: "02-Cryptography/Overview - Fully Homomorphic Encryption.md"
@@ -196,5 +196,12 @@ In practice, FHE is often combined with:
 - TEEs (confidential computing) for better performance.
 - Secure enclaves for key management.
 - ZK proofs for integrity verification.
+
+## Library currency (verified 2026-11-04)
+
+- **OpenFHE v1.6.1** (published 2026-10-09) fixes decryption failures after CKKS bootstrapping with uniform ternary secrets. The release cites issue 1364. v1.6.0 was published 2026-09-28. Source: [openfhe-development v1.6.1](https://github.com/openfheorg/openfhe-development/releases/tag/v1.6.1).
+- **TFHE-rs 1.8.2** (published 2026-10-19) backports a `max_degree` removal so older releases stay consistent with later versions, and fixes a scalar rotate/shift edge case. Source: [tfhe-rs-1.8.2](https://github.com/zama-ai/tfhe-rs/releases/tag/tfhe-rs-1.8.2).
+
+These are library point releases. They do not change the scheme comparison above. No backlog row is discharged.
 
 Continue with [Compare fully homomorphic encryption libraries](/kb/compare-fhe-libraries/).

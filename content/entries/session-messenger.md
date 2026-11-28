@@ -5,7 +5,7 @@ type: deep-dive
 pillars: ["messaging"]
 readiness: usable
 description: "Session, a messenger that needs no phone number and routes messages over an onion network of nodes: how it works and its cryptographic trade-offs."
-dek: "A messenger that uses an X25519 keypair as the only identifier (no phone number, no email) and routes messages over the Oxen Service Node onion network. Storage relays hold encrypted messages for offline recipients. Originally a Signal Protocol fork; replaced X3DH with a simpler onion-routed key agreement; still uses Double Ratchet for direct conversations. Funded by the $OXEN token; that's both its strength (incentivized infrastructure) and its main critique (token economics, smaller deployment)."
+dek: "A messenger that uses an X25519 keypair as the only identifier (no phone number, no email) and routes messages over the Oxen Service Node onion network. Storage relays hold encrypted messages for offline recipients."
 updated: 2026-04-26
 created: 2026-04-26
 origin: vault

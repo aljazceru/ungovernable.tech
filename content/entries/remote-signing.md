@@ -133,7 +133,7 @@ Architecture:
 
 For Android Nostr users, Amber is the de-facto standard. UX is comparable to a password manager.
 
-iOS lacks an Amber equivalent (Apple's intent system is more locked-down); iOS users typically use NIP-46 to a web bunker or a desktop signer.
+iOS lacks an Amber equivalent (Apple's intent system is more locked-down); iOS users typically use NIP-46 to a web bunker or a desktop signer. As of 2026-10-25 that is still true for a production same-device signer: the Nostr WoT iOS draft has not been opened upstream (`nips/signing/PUBLISHING.md` still says nothing has been done). What did ship is an experimental local phone bridge (extension v0.8.14, Wi-Fi / Web Bluetooth, no fallback to local keys on disconnect). See [Identity and Pseudonymity Sunday — October 25 2026 Weekly Update](/briefings/identity/2026-10-25/).
 
 ## Hardware-wallet signing
 
@@ -200,7 +200,7 @@ A typical recommendation: hardware wallet for high-stakes events (profile change
 | Your laptop is compromised | NIP-46 to phone (Amber) or TEE bunker |
 | Your phone is compromised | Hardware wallet for high-value signatures |
 | Targeted attack against you specifically | TEE bunker + hardware wallet for cold ops |
-| Account takeover (key theft) | FROST threshold (when production-ready) |
+| Account takeover (key theft) | FROST threshold. Keep Android v1.3.2 (2026-10-21) is a consumer NIP-55 signer; the live risk is ceremony and bunker-grant bugs, not "no product". See [Identity and Pseudonymity Sunday — October 25 2026 Weekly Update](/briefings/identity/2026-10-25/) |
 | Coercion (someone forces you to sign) | Threshold with one party offline / abroad |
 | Mass surveillance of relay metadata | Use Tor / `.onion` relays for bunker traffic |
 
@@ -220,7 +220,7 @@ A typical recommendation: hardware wallet for high-stakes events (profile change
 - Latency. Every signature is a round-trip via relay.
 - Bunker compromise is identity compromise. Operational discipline matters.
 - UX is still rough for non-technical users.
-- iOS lacks an Amber equivalent.
+- iOS lacks a production Amber equivalent. An experimental phone bridge (Nostr WoT v0.8.14, 2026-10-21) is not that equivalent.
 - Hardware-wallet flow is too slow for active Nostr use.
 
 ## Attack surface

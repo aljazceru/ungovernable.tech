@@ -5,13 +5,14 @@ type: deep-dive
 pillars: ["identity", "naming"]
 readiness: experimental
 description: "Pubky, an open protocol for key-based identity and data built on PKARR and the Mainline DHT: homeservers, the social app and its status."
-dek: "An open protocol and identity platform built around PKARR (Public-Key-Addressable Resource Records) over the BitTorrent Mainline DHT. Pubky Core is the production-grade suite from Synonym that adds SDKs, homeservers, a semantic social graph, mobile key management, and indexing infrastructure. The result is a censorship-resistant, fee-free, key-rooted identity and data platform. See PKARR for the underlying naming primitive."
-updated: 2026-05-11
+dek: "An open protocol and identity platform built around PKARR (Public-Key-Addressable Resource Records) over the BitTorrent Mainline DHT. Pubky Core is the production-grade suite from Synonym that adds SDKs, homeservers, a semantic social graph, mobile key management, and indexing infrastructure."
+updated: 2026-11-10
 created: 2026-04-25
 origin: vault
 source: "11-Identity/Pubky.md"
 aliases: ["Pubky Core", "Pubky Network", "PKARR"]
 tags: ["pubky", "pkarr", "identity", "dht", "mainline", "deep-dive"]
+related: ["running-a-pubky-homeserver"]
 ---
 
 ## What Pubky Core is
@@ -98,7 +99,7 @@ The distinguishing application-layer feature. Tagged relationships enable:
 - **User-controlled filtering** — each user tags their relationships (friend, colleague, community) and filters content accordingly.
 - **Discovery and matching** — tagged graphs support algorithmic matching without centralized profiling.
 - **Coordination** — community organization through structured relationship metadata.
-- **Privacy-preserving** — the graph lives in user-controlled homeservers; Nexus aggregates only what users explicitly share.
+- **Not private by default** — `/pub/` is world-readable. Nexus bulk-indexes a primary homeserver and serves those bytes unless the client fetches the homeserver and checks them. `/priv/` is access control, not encryption. See [Running a Pubky Homeserver](/guides/running-a-pubky-homeserver/).
 
 The semantic social graph is distinct from both Nostr's flat relay event model and ActivityPub's server-federation model: each user owns structured, tagged relationship data that can be selectively shared or aggregated.
 
@@ -214,13 +215,12 @@ The systems are more complementary than competing. Many users hold both keys or 
 - Pubky security model — [docs.pubky.org/Explore/PubkyCore/SecurityModel](https://docs.pubky.org/Explore/PubkyCore/SecurityModel)
 
 ### Repositories
-- [pubky/pubky-core](https://github.com/pubky/pubky-core) — SDKs, homeserver, protocol specs (MIT)
-- [pubky/pkarr](https://github.com/pubky/pkarr) — the PKARR protocol library
-- [pubky/pkdns](https://github.com/pubky/pkdns) — DNS resolver bridging PKARR
-- [pubky/pubky-ring](https://github.com/pubky/pubky-ring) — mobile key manager (iOS/Android)
-- [pubky/pubky-nexus](https://github.com/pubky/pubky-nexus) — social graph indexing API
-- [pubky/pubky-app](https://github.com/pubky/pubky-app) — Pubky.app social PWA
-- [pubky/pubky-homeserver](https://github.com/pubky/pubky) — homeserver reference implementation
+- [pubky/pubky-homeserver](https://github.com/pubky/pubky-homeserver) — homeserver, SDKs, protocol docs (MIT). `pubky/pubky-core` redirects here. Tag `v0.18.0` (2026-11-09).
+- [pubky/pkarr](https://github.com/pubky/pkarr) — PKARR library. Tag `v9.0.0` (2026-11-09).
+- [pubky/pkdns](https://github.com/pubky/pkdns) — DNS resolver bridging PKARR. Pushed 2026-10-27.
+- [pubky/pubky-ring](https://github.com/pubky/pubky-ring) — mobile key manager. Tag `v2.0` (2026-10-05); `main` still moving as of 2026-11-09.
+- [pubky/pubky-nexus](https://github.com/pubky/pubky-nexus) — indexer. Last release tag `v0.3.1` (2025-02-20); `main` pushed 2026-11-09. Do not treat the tag as the production binary.
+- [pubky/pubky-app](https://github.com/pubky/pubky-app) — Pubky.app PWA. Tag `v1.13.0` (2026-11-04).
 
 ### Research and background
 - Aiello, Hartshorn et al., *PKARR — Public-Key-Addressable Resource Records*, 2023.

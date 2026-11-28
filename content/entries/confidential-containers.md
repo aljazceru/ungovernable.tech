@@ -132,6 +132,14 @@ Caveat: the OCI registry sees manifests, tags, and layer sizes. Traffic analysis
 - Jobs where the trust boundary is the VM, not the pod. Then Constellation (all-confidential cluster) may be cleaner.
 - FHE or MPC workloads where the whole point is no hardware trust. TEEs are the wrong tool.
 
+## Currency (2026-11-03)
+
+Latest tagged release is [v0.23.0](https://github.com/confidential-containers/confidential-containers/releases/tag/v0.23.0). The release notes are dated 2026-09-24; GitHub published the tag on 2026-09-28. The tag list through v0.23.0 has no 1.0. The early-2026 index line that said CoCo was moving from 0.x to 1.x is stale.
+
+v0.23.0 is based on Kata Containers 4.2.0. That Kata release adopts the Rust shim as the default for many runtime classes. Confidential Containers still uses the Go shim and says the transition is later. Trustee and the guest components in this release are v0.22.0. They use KBS protocol v0.4.0. The notes list experimental PQC support for Trustee attestation. Attestation is supported and tested on Intel TDX, AMD SEV-SNP, and IBM SEL. Not every feature is tested on every platform.
+
+Kata's own repository tagged 4.3.1 on 2026-10-21. That tag is not the pin in CoCo v0.23.0. Checked 2026-11-03: `confidential-containers/confidential-containers` had 408 stars and `pushed_at` 2026-10-28. `kata-containers/kata-containers` had 9,063 stars and `pushed_at` 2026-11-02.
+
 ## Primary sources
 
 - [Confidential Containers architecture](https://confidentialcontainers.org/docs/architecture/)

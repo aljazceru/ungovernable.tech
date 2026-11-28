@@ -178,7 +178,7 @@ The name *is* a public key. No blockchain, no registrar, just cryptographic iden
 
 Names are Ed25519 public keys. Signed DNS records are published to the BitTorrent Mainline DHT (around 10M nodes) under each key's hash. No blockchain, no registrar, no fees. The primary production stack is [Pubky](/kb/pubky/), which extends PKARR with homeservers, SDKs (Rust, JavaScript, Swift, Kotlin), semantic social graph, and RESTful HTTP APIs. See [PKARR](/kb/pkarr/) for the deep dive and [Pubky](/kb/pubky/) for the full system.
 
-**Iroh integration (FOSDEM 2026):** Iroh, a library for direct QUIC connections between peers, uses PKARR as one of its endpoint-ID discovery mechanisms alongside DNS, mDNS, and Mainline DHT. This means PKARR-based identities can serve as Iroh endpoint identifiers for peer-to-peer connections — the key's hash resolves to a relay URL and IP address, enabling NAT穿透 and direct connection establishment without address-based identities. See the [FOSDEM 2026 Iroh presentation](https://fosdem.org/2026/schedule/event/T9ACNE-iroh_p2p_connections/) and [Pubky Dev Call #2](https://www.youtube.com/watch?v=ZL-MxJtTIks) for the integration details.
+**Iroh integration (FOSDEM 2026):** Iroh, a library for direct QUIC connections between peers, uses PKARR as one of its endpoint-ID discovery mechanisms alongside DNS, mDNS, and Mainline DHT. This means PKARR-based identities can serve as Iroh endpoint identifiers for peer-to-peer connections — the key's hash resolves to a relay URL and IP address, enabling NAT traversal and direct connection establishment without address-based identities. See the [FOSDEM 2026 Iroh presentation](https://fosdem.org/2026/schedule/event/T9ACNE-iroh_p2p_connections/) and [Pubky Dev Call #2](https://www.youtube.com/watch?v=ZL-MxJtTIks) for the integration details.
 
 | Feature | Detail |
 |---------|--------|
@@ -279,25 +279,35 @@ UD is also ICANN-accredited — the only Web3 naming company with both a Web3 ch
 
 The lesson for an Ungovernable.tech stack: **blockchain-anchored ownership is not the same as decentralized governance.** True decentralized naming has no off-chain operator that can take the name down. ENS, Handshake, Namecoin, GNS, PKARR, Nomen, Tor, I2P, and Yggdrasil all satisfy this. UD does not. See [Unstoppable Domains](/kb/unstoppable-domains/) for the full case study.
 
+## Reveal Day collision audit (re-checked 2026-10-26)
+
+ICANN published the 2026 round on 7 October (1,615 applications). Full table: [Decentralized DNS Monday — October 19 2026 Weekly Update](/briefings/naming/2026-10-19/). Re-export after the Replacement Period close: [Decentralized DNS Monday — October 26 2026 Weekly Update](/briefings/naming/2026-10-26/). The findings that change this overview:
+
+- `.ens` has one applicant, **ENS REGISTRY LLC** (`ERL2641T-T94098`, brand, US). Not in a contention set. `.eth` was not applied for.
+- `.bit` has 11 active ICANN applicants. Namecoin is not one of them.
+- `.crypto` (5), `.wallet` (4), `.nft` (2), `.dao` (4), `.bitcoin` (2) are applied for by registry businesses. No applicant is named Unstoppable Domains. Matthew Gould said on 26 August that UD would not file and would refund buyers ([The Defiant](https://thedefiant.io/news/nfts-and-web3/unstoppable-skips-icann-round-refunds-web3-domains)). Reveal Day makes that checkable. The 26 October re-export shows the same application IDs.
+- Replacement Period closed 21 October 23:59 UTC. The public APS snapshot was still `lastPublishedAt` 7 October when re-exported on 26 October. Hair Apparent had not switched `.twin` to a primary in that file. String Confirmation Day is 17 November. This is not the final string map.
+- KSK-2024 has been signing the root since 11 October 14:00 UTC. The DNSSEC-oracle executable is still Draft. A gateway proof on key 20326 was warned to expire 22 October 00:00 UTC; that date has passed. ENS's DNS import stays broken until the DAO authorises the new registrar.
+
 ## Summary
 
-|| System | Type | TLD | Governance | Maturity | Status |
+| System | Type | TLD | Governance | Maturity | Status |
 |--------|------|-----|------------|----------|--------|
-|| [ENS](/kb/ens/) | Blockchain | .eth | DAO | Mature | Active, ENSv2 in progress (Role-Based Permissions live May 19 2026, Sepolia alpha testing) |
-|| [Handshake](/kb/handshake/) | Blockchain | Any | Permissionless | Niche | Active but strained; ViaBTC HNS pool closed Jun 1 (was ~50% hashrate); Namebase wound down Jun 2; 2nd halving ~Jul 22 2026 (2000→1000 HNS); resolver work continues; ecosystem shifting to smaller pools + self-hosted tools (BobWallet, ShakeDex) |
-|| [Namecoin](/kb/namecoin/) | Blockchain | .bit | Permissionless | Legacy-active | Namecoin Core nc31.1 (Jul 2026, tracks Bitcoin Core 31.x); ncp11 + ncdns + ncgencert end-to-end stack; FOSDEM 2026 + 39C3 talks |
-|| [PKARR](/kb/pkarr/) / [Pubky](/kb/pubky/) | DHT | Custom | None | Emerging | Active dev, Pubky Core suite (2025-26), Pubky Nexus pushed 2026-05-31 |
-|| Tor v3 `.onion` | Overlay | .onion | None | Mature | Stable; v2 fully retired 2021-12-15 |
-|| I2P `.b32.i2p` | Overlay | .b32.i2p | None | Mature | Stable; PQ migration in progress (Proposal 169) |
-|| [GNS](/kb/gnu-name-system/) | DHT | Custom | None | Experimental | RFC 9498, GNUnet 0.27.0 (Mar 2026) |
-|| [Nomen](/kb/nomen/) | Bitcoin + Nostr | Custom | Protocol only | Experimental | Low activity, useful design pattern |
-|| [Cardano DNS](/kb/cardano-dns/) | Handshake + Cardano | HNS-backed TLDs | Contract / marketplace rules | Experimental | Active `cdnsd`, Catalyst funded |
-|| [DNNS](/kb/dnns/) | Lithosphere L1 | Programmable | On-chain governance | Announced | No public repo yet |
-|| [Slashtags](/kb/slashtags/) | Hyperswarm DHT | Custom | None | Historical | Superseded by Pubky Core; design pattern lives on |
-|| [Mesh & Off-Grid Naming](/kb/mesh-naming/) (Yggdrasil) | Encrypted IPv6 overlay | 200::/8 / 300::/8 (IPv6) | None | Experimental | v0.5.12 Dec 2024; embedded Go library |
-|| [Mesh & Off-Grid Naming](/kb/mesh-naming/) (cjdns) | DHT-routed IPv6 overlay | fc00::/8 (IPv6) | None | Maintenance-mode | Hyperboria community; cryptoAuth |
-|| [Mesh & Off-Grid Naming](/kb/mesh-naming/) (Briar) | Local petname + transport fallback | Local petname | None | Mature | Briar 1.5.17 Mar 2026; Desktop 0.6.0-beta 2026 |
-|| [Unstoppable Domains](/kb/unstoppable-domains/) | Blockchain + company | .crypto, .wallet, .x, .bitcoin, … | Company + ICANN | Cautionary | 4.6M+ names; takedown patent filed 2024, published 2025 |
+| [ENS](/kb/ens/) | Blockchain | .eth | DAO | Mature | Active. `.ens` sole ICANN applicant (ENS REGISTRY LLC); `.eth` not applied. Activate ENSv2 **Queued**, eta 2026-10-27T06:01:47Z (1,689,763 For / 25 Against). |
+| [Handshake](/kb/handshake/) | Blockchain | Any | Permissionless | Niche | Active but strained; hsd core dormant since 2025-08-22 (v8.0.0); hns-rs v0.5.1 (24 Oct 2026) |
+| [Namecoin](/kb/namecoin/) | Blockchain | .bit | Permissionless | Legacy-active | nc31.1 (release published 2026-07-13). Reveal Day: `.bit` is an 11-applicant ICANN contention set; Namecoin did not apply. |
+| [PKARR](/kb/pkarr/) / [Pubky](/kb/pubky/) | DHT | Custom | None | Emerging | pubky-app v1.12.0 (22 Oct 2026); homeserver tag v0.16.2, breaking commits untagged on main. pkarr tag v8.1.0; Timestamp refactor (#335) still unreleased. |
+| Tor v3 `.onion` | Overlay | .onion | None | Mature | Stable; v2 fully retired 2021-12-15 |
+| I2P `.b32.i2p` | Overlay | .b32.i2p | None | Mature | Stable; PQ migration in progress (Proposal 169) |
+| [GNS](/kb/gnu-name-system/) | DHT | Custom | None | Experimental | RFC 9498, GNUnet 0.29.0 (20 Aug 2026). No 0.30 as of 26 Oct 2026. |
+| [Nomen](/kb/nomen/) | Bitcoin + Nostr | Custom | Protocol only | Experimental | Low activity, useful design pattern |
+| [Cardano DNS](/kb/cardano-dns/) | Handshake + Cardano | HNS-backed TLDs | Contract / marketplace rules | Experimental | Active `cdnsd`, Catalyst funded |
+| [DNNS](/kb/dnns/) | Lithosphere L1 | Programmable | On-chain governance | Announced | No public repo yet |
+| [Slashtags](/kb/slashtags/) | Hyperswarm DHT | Custom | None | Historical | Superseded by Pubky Core; design pattern lives on |
+| [Mesh & Off-Grid Naming](/kb/mesh-naming/) (Yggdrasil) | Encrypted IPv6 overlay | 200::/8 / 300::/8 (IPv6) | None | Experimental | v0.5.12 Dec 2024; embedded Go library |
+| [Mesh & Off-Grid Naming](/kb/mesh-naming/) (cjdns) | DHT-routed IPv6 overlay | fc00::/8 (IPv6) | None | Maintenance-mode | Hyperboria community; cryptoAuth |
+| [Mesh & Off-Grid Naming](/kb/mesh-naming/) (Briar) | Local petname + transport fallback | Local petname | None | Mature | Briar 1.5.17 Mar 2026; Desktop 0.6.0-beta 2026 |
+| [Unstoppable Domains](/kb/unstoppable-domains/) | Blockchain + company | .crypto, .wallet, .x, .bitcoin, … | Company + ICANN | Cautionary | 4.6M+ names; takedown patent filed 2024, published 2025 |
 
 ## Evidence at a glance
 

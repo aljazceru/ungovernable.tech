@@ -122,6 +122,22 @@ Without folding, recursive ZK was the right idea expressed in the wrong shape. W
 - zkVM comparisons must distinguish STARK recursion, lookup arguments and folding.
 - Folding-friendly curves become a research target. Fields chosen for cheap folding rather than just SNARK-friendliness.
 
+## Currency check (2026-11-14)
+
+The April note named the schemes and left versions unpinned. Checked against GitHub release objects and one ePrint title. No P2 row is discharged.
+
+| Repo | Signal | Date | What it is not |
+|------|--------|------|----------------|
+| [microsoft/Nova](https://github.com/microsoft/Nova) | 867 stars, pushed 2026-09-18, GitHub releases list empty | 2026-09-18 | Not a tagged release since the paper |
+| [SuccinctLabs/sp1](https://github.com/succinctlabs/sp1) v6.10.0 | Published 2026-10-23, not a prerelease. Notes: Tonic 0.14.6, an x86 JIT `remw` fix, core-shard recovery | 2026-10-23 | Not a new folding scheme |
+| [risc0/risc0](https://github.com/risc0/risc0) **v3.1.0** | Published 2026-11-10, stable (superseding the 2026-10-30 `v3.1.0-rc.1` prerelease). **Security release**: fixes a Groth16 receipt claim-substitution soundness break plus a non-permutation Poseidon254 S-box, a multi-execution trace and two range-check/zero-knowledge defects; advisories GHSA-g6qg-9j8p-7j87, GHSA-qvmf-qrrq-p2w4, GHSA-mm6c-35cm-g4x2. New Groth16 trusted setup 2026-10-20.1 and new on-chain verifier `RiscZeroGroth16Verifier` v3.1.0 (selector `0xe71e6620`); earlier receipts and crate versions invalidated | 2026-11-10 | Not a folding-scheme change |
+| [a16z/jolt](https://github.com/a16z/jolt) | Latest tagged release is still **v0.3.0-alpha** (2025-10-01, "RV64 support"); the 2026-10-01 feed entries are archive branches (`archive/fast-recursion-20260925`, `archive/fast-recursion-2pow26-local-20260914`), not releases. 1,064 stars | 2025-10-01 | Not a release |
+| [privacy-scaling-explorations/sonobe](https://github.com/privacy-scaling-explorations/sonobe) v0.1.0-alpha.1 | Experimental folding library, still alpha | 2026-07-26 | Not production Nova |
+
+ePrint 2026/2147, *ReedWeave: Faster Reed-Solomon Polynomial Commitments from Interleaving and Folding*, last updated 2026-10-29, uses "folding" for polynomial-commitment interleaving. It is not an IVC folding scheme and does not update the Nova / HyperNova / ProtoStar table above.
+
+Two 2026 ePrint items sit closer to this note than the table above records. ePrint 2026/2824, *Incrementally Verifiable Oracle Aided Computation* (received 2026-11-08, approved 2026-11-10), constructs incrementally verifiable computation for **oracle-aided** computations under LWE — with privately verifiable SNARGs and IVC for robust computations where a false input's accepting execution must contain at least an ε-fraction of incorrect oracle answers, and publicly verifiable constructions without a robustness assumption when the oracle digitally signs its query-answer pairs. It also gives a lower bound ruling out deterministic publicly verifiable SNARGs and IVC with public parameters of length o(n) and o(Q) verifier oracle queries. ePrint 2026/2805, *SNARKs from LWE via Non-black-box Reductions* (received 2026-11-06, approved 2026-11-09), constructs the first SNARKs from polynomial-hardness of LWE for a subclass of UP languages whose witness unambiguity has a polynomial-size Extended Frege proof, with infinitely-often soundness, via a non-black-box reduction and a new Cryptographic Extended Frege system. Neither changes the shipped Nova/SuperNova/HyperNova/ProtoStar state; both are the research line that an IVC-with-external-information story would build on.
+
 ## Primary sources
 
 - [Nova: Recursive Zero-Knowledge Arguments from Folding Schemes](https://eprint.iacr.org/2021/370)

@@ -125,14 +125,15 @@ They compose. FHE+MPC distributes the FHE secret key across parties so no single
 
 ## Production libraries
 
-| Library | Language | Focus |
-|---------|----------|-------|
-| **mp-spdz** | C++ | SPDZ-family research/benchmark suite |
-| **MP-SPDZ-style cloud** (e.g. Pyte, Sharemind) | Various | Honest-majority production analytics |
-| **frost-secp256k1**, **frost-ed25519** | Rust | RFC 9591 reference implementations |
-| **ZenGo / multi-party-ecdsa** | Rust | GG18/GG20 ECDSA threshold |
-| **CMP / Lit Protocol** | Rust + JS | ECDSA threshold for Web3 wallet custody |
-| **EMP-toolkit** | C++ | Garbled circuits, semi-honest 2PC |
+| Library | Language | Focus | Version anchor (checked 2026-11-16) |
+|---------|----------|-------|-------------------------------|
+| **mp-spdz** | C++ | SPDZ-family research/benchmark suite | v0.4.4 (2026-10-16); repo pushed 2026-11-16 |
+| **MP-SPDZ-style cloud** (e.g. Pyte, Sharemind) | Various | Honest-majority production analytics | — |
+| **frost-secp256k1**, **frost-ed25519** | Rust | RFC 9591 reference implementations | v3.0.0 across all curves (2026-04-23) |
+| **ZenGo / multi-party-ecdsa** | Rust | GG18/GG20 ECDSA threshold | — |
+| **CMP / Lit Protocol** | Rust + JS | ECDSA threshold for Web3 wallet custody | — |
+| **EMP-toolkit** | C++ | Garbled circuits, semi-honest 2PC | v1.0.0-alpha.2 (2026-11-11) |
+| **SecretFlow** | Python / C++ | Privacy-preserving ML on top of MPC | v1.14.0b0 (2025-09-26); repo pushed 2026-04-24 |
 
 ## Operational patterns
 
@@ -188,6 +189,20 @@ Fedimint distributes mint authority across guardians using threshold blind signa
 - Active-secure variants of FROST and GG20 with proven simulators.
 - Mobile MPC SDKs (ZenGo, Lit Protocol). Distributed wallets without hardware keys.
 - MPC-in-the-head signature schemes (such as Picnic) explored for PQ.
+
+## Currency update, 2026-11-16
+
+Version anchors re-verified against primary sources (GitHub releases API and repository metadata, checked 2026-11-16), plus the security items that changed what the tables above should say.
+
+**MP-SPDZ v0.4.4** (published 2026-10-16) is the current release; the repository was pushed on 2026-11-16, so the project is actively maintained rather than merely tagged. The release adds secure two-party binary shuffle (following Peceny et al., ePrint 2024/547), sparse matrix multiplication and graph cycle detection (both ePrint 2026/2457), a more efficient radix sort (Asharov et al., ePrint 2022/1595), and a more efficient two-party MUX following CrypTFlow2 (ePrint 2020/1002). More important for a threat model than the features is the bug-fix list, which names **five distinct security fixes** in one release: missing context in Fiat-Shamir, earlier checking in malicious replicated secret sharing, an insufficient length check in commitment open, a buffer overflow in malicious Shamir private output with a sub-maximal threshold, and removal of the secrets file in case of OT extension failure. Four of those five are ways a malicious party can extract or corrupt a secret during a protocol run — which is exactly the adversary class the "Implementation bugs" row of the attack-surface table above describes. The mitigation it implies is specific: pin a version at or above v0.4.4, and treat "we run a recent MP-SPDZ" as a verifiable claim rather than an aspiration.
+
+**EMP-toolkit v1.0.0-alpha.2** (published 2026-11-11) is the current release in the 1.0 development line, and its release notes carry a security finding worth recording in this library. The `MITCCRH` bucketed key reuse (default `ReuseShift` of 3) now carries the gate id into the cipher input as `H(x, i) = y ⊕ E_{S ⊕ (i >> ReuseShift)}(y)` with `y = σ(x) ⊕ T(i)` and `T(i) = makeBlock(i, 0)`. Previously, gate ids sharing a bucket key hashed a block to the same value, so a wire label fed to two AND gates of one bucket (or `AND(a, a)`) gave half-gate rows whose XOR was `0` or `Δ` — and the evaluator recovered `Δ`. **Affects v1.0.0-alpha.1 only**; the 0.3.x line keys every gate separately and is unaffected. Two operational consequences: both parties must upgrade together, because every MITCCRH-derived transcript changes and class layouts and wire transcripts change so every dependent must be rebuilt; and the release notes advise **pinning the tag**, since both alphas install as CMake package version `1.0.0`. The same alpha also fixes an `MITCCRH` instance that had hashed with more than one `K` reading past its key schedule, and moves deterministic test mode from an environment variable to a build option (`-DEMP_TEST_MODE=ON`) — because the old environment-variable form made every default PRG seed and EC scalar of any build, Release included, predictable. That last one is a good illustration of a general principle for this library: a testing convenience that leaks into production builds is a cryptographic defect, not a hygiene issue.
+
+**OpenFHE v1.6.1** (2026-10-09) fixes decryption failures after CKKS bootstrapping with uniform ternary secrets (issue #1364), following v1.6.0 (2026-09-28). The repository was pushed 2026-11-14. This matters for [FHE Bootstrapping and Verification](/kb/fhe-bootstrapping-and-verification/): a CKKS bootstrap that produces ciphertexts that will not decrypt is not a performance regression, it is a correctness failure, and the affected configuration was uniform ternary secrets — a common choice for small-secret-parameter deployments.
+
+**FROST v3.0.0** was released across all supported curves on 2026-04-23 (`frost-secp256k1/v3.0.0`, `frost-ristretto255/v3.0.0`, `frost-p256/v3.0.0`, `frost-ed448/v3.0.0`, `frost-secp256k1-tr/v3.0.0`, `frost-rerandomized/v3.0.0`). The RFC 9591 standardization line in "Recent developments" above remains accurate and is now a full major version behind the reference implementations.
+
+**SecretFlow** is the one entry to watch: v1.14.0b0 was published 2025-09-26 and the repository was last pushed 2026-04-24, with zero commits in the following seven months. The project is not dead, but it is the slowest-moving library in this table and should not be treated as the default choice for new MPC work without checking upstream.
 
 ## Primary sources
 

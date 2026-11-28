@@ -12,7 +12,7 @@ origin: vault
 source: "06-Financial-Sovereignty/CoinJoin Implementation.md"
 aliases: ["CoinJoin", "Wabisabi", "Payjoin"]
 tags: ["coinjoin", "bitcoin", "privacy", "payjoin", "wabisabi", "joinmarket", "deep-dive", "financial"]
-related: ["silent-payments", "zcash", "btcpay-server", "compare-p2p-bitcoin-acquisition"]
+related: ["silent-payments", "zcash", "btcpay-server", "compare-p2p-bitcoin-acquisition", "payjoin-and-ark"]
 ---
 
 ## Why CoinJoin
@@ -56,11 +56,11 @@ WabiSabi (Keyless Anonymous Credentials Scheme) replaced equal-output denominati
 
 ### 4. Whirlpool (Samourai, 2019–2024)
 
-Equal-output (5 denominations) with Tor-only registration. Strict no-link between rounds. Operationally separate from Wasabi. Status: a US DOJ enforcement action in April 2024 effectively shut down operations; users moved to alternatives.
+Equal-output (5 denominations) with Tor-only registration. Strict no-link between rounds. Operationally separate from Wasabi. Status: on 24 April 2024 the US Department of Justice, with Icelandic assistance, seized the Samourai servers and domain and removed the Android app from Google Play; founders Keonne Rodriguez and William Lonergan Hill were charged with conspiracy to commit money laundering and conspiracy to operate an unlicensed money-transmitting business, and the indictment alleged more than $2 billion in Bitcoin transactions.
 
 ### 5. Joinstr (2023–)
 
-Nostr-based coordinator-less CoinJoin. Uses Nostr relays for coordination; PSBT exchange happens over Nostr DMs. Early-stage but interesting for sovereignty: there is no single party to coerce.
+Nostr-based coordinator-less CoinJoin. Uses Nostr relays for coordination; PSBT exchange happens over Nostr DMs. Early-stage but interesting for sovereignty: there is no single party to coerce. **As of 2026-11-15 it is on mainnet**, per the project's own site, and ships more than a prototype: an Electrum plugin that needs no Bitcoin Core, a Flask web UI, a `joinstrd` daemon exposing a REST API, a `joinstr-cli`, a Sparrow Wallet fork, an Android app (`joinstr-kmp`) and a Rust library (`rust-joinstr`). The protocol is registered as NIP 2022 "Coinjoin Pool" in `nostr-protocol/nips`. Fees are the transaction fee plus an optional paid-relay fee — there is no coordinator taking a cut.
 
 ### 6. Payjoin (BIP-78, 2020–)
 
@@ -78,6 +78,8 @@ With Payjoin:
 
 Payjoin doesn't need a coordinator. The receiver runs a small endpoint. It disrupts the common-input-ownership heuristic, but additional inputs and outputs can increase transaction weight and fees.
 
+**Read this before using it.** The v1 shape above requires both parties to be online at once and the receiver to run a server; BIP 77 (v2) removes both by relaying end-to-end encrypted messages through a blind store-and-forward directory. And the implementation risk is now the dominant risk: a malicious receiver can exploit a sender that does not verify the signature-hash type and walk away with the whole payment. Wasabi removed Payjoin sending in v2.8.5 (2026-10-27) and JoinMarket was archived on 2026-11-04 with an explicit "you can lose all the funds" advisory. [Payjoin and Ark](/kb/payjoin-and-ark/) has the details, the current implementation list, and Ark as a different answer to the same problem.
+
 ## Privacy math
 
 For an equal-output CoinJoin with `n` participants, the per-output anonymity set is `n` *for that round*. Multi-round mixing (Whirlpool, Wasabi 2.0 cascades) compounds: 3 rounds × 100 users = 1M combinations.
@@ -94,14 +96,14 @@ Wallet hygiene matters as much as the join itself.
 
 ## Tools
 
-| Tool | Status (2026) | Notes |
-|------|---------------|-------|
-| Wasabi 2.0 | Active | WabiSabi, GUI desktop wallet |
-| JoinMarket | Active | CLI; runs over Tor; pays for joining |
-| Sparrow Wallet | Active | UI wrapper for Whirlpool (legacy) and Joinmarket |
-| Joinstr | Early-stage | Decentralized via Nostr |
-| Payjoin support | Spreading | BTCPay, Wasabi, Sparrow, Phoenix on roadmap |
-| Whirlpool | Frozen | Coordinator shutdown 2024 |
+| Tool | Status (2026-11-15) | Notes |
+|------|-------------------|-------|
+| Wasabi 2.8.x | Active, but **Payjoin removed** | v2.8.5 (2026-10-27) dropped sending BIP 78 payjoin to reduce attack surface, and added stricter transaction verification against malicious servers. WabiSabi itself is still there. See [Payjoin and Ark](/kb/payjoin-and-ark/). |
+| JoinMarket (`joinmarket-clientserver`) | **Archived 2026-11-04** | Final release v0.9.12. The repo is read-only and will not be fixed. Active successor: `joinmarket-ng`. See [Payjoin and Ark](/kb/payjoin-and-ark/). |
+| Sparrow Wallet | Active | 2.5.6 (2026-10-29) |
+| Joinstr | Mainnet | Electrum plugin, web UI, `joinstrd` daemon, Android app, Sparrow fork. See [Payjoin and Ark](/kb/payjoin-and-ark/). |
+| Payjoin support | Narrowing, not spreading | BIP 78 v1 and BIP 77 v2 both exist, but the two most-cited senders left in 2026: Wasabi dropped it, and JoinMarket shipped a fund-loss advisory. BTCPay Server, Bull Bitcoin, Cake Wallet and Bitcoin Core still implement it. See [Payjoin and Ark](/kb/payjoin-and-ark/). |
+| Whirlpool | Frozen | Coordinator and servers seized 2024-04-24; founders charged |
 
 ## Trade-offs
 

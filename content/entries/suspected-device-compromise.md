@@ -10,7 +10,7 @@ updated: 2026-10-25
 created: 2026-10-25
 origin: original
 level: intermediate
-related: [threat-modeling, grapheneos, tails-qubes-whonix, passkeys-and-security-keys, hardware-supply-chain-trust, encrypting-files-and-backups]
+related: [threat-modeling, grapheneos, tails-qubes-whonix, passkeys-and-security-keys, hardware-supply-chain-trust, encrypting-files-and-backups, phone-hardening, device-seizure-and-borders]
 tags: [incident-response, devices, forensics, recovery]
 ---
 

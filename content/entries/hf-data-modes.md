@@ -36,15 +36,16 @@ The CEPT system harmonizes amateur licensing across most of Europe and reciproca
 
 The crucial constraint for security work: **47 CFR §97.113(a)(4)** in the US, and equivalent rules in most ITU jurisdictions, prohibit "messages encoded for the purpose of obscuring their meaning" on amateur bands. Authentication signatures and obfuscation for compression are tolerated; symmetric or public-key encryption of message content is not.
 
-The US services have separate rules. GMRS explicitly prohibits coded messages or messages with hidden meanings, with an exception for “10 codes.” The cited FRS and MURS sections regulate other uses; neither section establishes a blanket permission to encrypt.
+This is fundamentally different from ISM or Part 15 unlicensed equipment, where encryption is permitted (or in some cases mandated by the carrier protocol). The US personal radio services are closer to the amateur rule than the marketing suggests: **47 CFR 95.381** denies equipment certification for any transmitter type that incorporates voice scrambling or other obscuring features in a Personal Radio Service that provides voice on shared channels, which covers FRS, GMRS, MURS and CBRS alike. In the US:
 
-| Service | What the cited rule says |
+| Service | Voice encryption? |
 |---------|--------------------|
-| Amateur HF/VHF/UHF (Part 97) | No (content obfuscation prohibited) |
-| GMRS — §95.1733(a)(3) | Prohibits coded messages and messages with hidden meanings; “10 codes” are permissible. |
-| FRS — §95.533 | Prohibits one-way communications except the listed exceptions; it does not state an encryption permission. |
-| MURS — §95.2733 | Prohibits repeater and signal-booster operation, including store-and-forward packet operation; it does not state an encryption permission. |
-| Citizens Band (Part 95) | No |
+| Amateur HF/VHF/UHF (Part 97) | No — content obfuscation prohibited (97.113(a)(4)) |
+| FRS / GMRS / MURS / CBRS (Part 95) | No — 95.381 bars certification of scrambling on shared-channel voice services |
+| PMR446 (EU/UK) | Optional and vendor-dependent; the licence exemption itself is unprotected |
+| ISM 433/868/915 MHz (Part 15) | Yes (LoRa, Meshtastic) |
+
+See [License-Free Radio](/kb/license-free-radio/) for the full Part 95 position, including which licence tiers require you to broadcast an identifier and what a GMRS call sign publishes.
 
 For privacy-sensitive traffic, the realistic threat model is: anyone within radio range, including state SIGINT, can read your HF data. Use HF for emergency coordination, position reports, and traffic that would already be plaintext on the public internet, not for confidential matter.
 

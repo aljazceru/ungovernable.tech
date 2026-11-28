@@ -6,7 +6,7 @@ pillars: ["cryptography"]
 readiness: research
 description: "Two problems that shape every real FHE deployment: bootstrapping to compute deeply on ciphertexts, and verifying that the server computed honestly."
 dek: "Two technical problems that shape every real FHE deployment: how to compute deeply (bootstrapping) and how to know the server didn't lie (verifiability). The Overview file explains why; this one explains how."
-updated: 2026-04-25
+updated: 2026-11-27
 created: 2026-04-25
 origin: vault
 source: "02-Cryptography/FHE Bootstrapping and Verification.md"
@@ -59,6 +59,14 @@ A TFHE variant where the bootstrap evaluates an arbitrary lookup table while ref
 | Programmable bootstrap (PBS) | tfhe-rs | ~10-30 ms for 4-bit LUT |
 
 These numbers improve year over year. The 2024 PRIO+ work and follow-ups have driven deep neural-net inference under FHE to seconds-per-image for small models.
+
+### Currency check (2026-11-27)
+
+From the release notes as published:
+
+- **tfhe-rs** `v1.8.2` (2026-10-19; crates.io 2026-10-19) is current, a backport branch refresh (`max_degree` removal, scalar rotate/shift edge-case fix) on top of `v1.8.0` (2026-09-17). `v1.8.0` added **transciphering** as an input mechanism (Kreyvium, AES-CTR: the client sends inputs encrypted under a symmetric primitive that is itself evaluated homomorphically, instead of LWE-encrypting every bit), 2x GPU PBS128 performance, and a matured HPU/FPGA backend whose 0.7.0 release runs IOps across clusters of up to x8 FPGAs on 25GbE, with ZHC (Zama's HPU compiler) generating the operation assembly. The ZK verification backend shipped experimental in `v1.5` (42% faster verify) and `v1.6` (2026-04-22) added GPU verification (49 ms → 32 ms on the benchmark case) plus re-randomization without keyswitch — meaning ZK proofs *over* TFHE ciphertexts are now a first-party library feature, not an external research artifact.
+- **OpenFHE** `v1.6.1` (2026-10-09) is current; `v1.6.0` (2026-09-28) added the CKKS-based **Fourier-extension functional bootstrapping** method from ePrint 2026/367 (EUROCRYPT '26), COMPOSITESCALING support for regular and functional CKKS bootstrapping (scaling factors above 60 bits), up-to-2x latency reduction across all bootstrapping flavors, and made sparse-secret encapsulation the recommended CKKS bootstrapping mode. `v1.6.1` fixes decryption failures after CKKS bootstrapping with uniform ternary secrets — a reminder that new bootstrapping modes still ship with follow-up correctness releases.
+- The ZK-verify trend matters for the verifiability sections below: the cheapest integrity add-on for a TFHE deployment is now the library's own proof-of-plaintext-knowledge/verification layer, while full vFHE over arbitrary circuits remains research.
 
 ## Why FHE doesn't give verifiability
 
@@ -159,8 +167,9 @@ Knowing which one you're picking, and why, is the discipline.
 - Fiore, Gennaro, Pastro, *Efficiently Verifiable Homomorphic Computations*, ePrint 2014.
 - Bois, Cascudo, Fiore, Kim, *Flexible and Efficient Verifiable Computation on Encrypted Data*, PKC 2021 (vFHE under PIOP).
 - Atapoor, Smart, Lopez, *Compact Verifiable Computation* and follow-ups.
-- OpenFHE: [openfhe.org](https://www.openfhe.org).
-- tfhe-rs (Zama Concrete): [github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs).
+- OpenFHE: [openfhe.org](https://www.openfhe.org). Release notes: [github.com/openfheorg/openfhe-development/releases](https://github.com/openfheorg/openfhe-development/releases) (v1.6.0 2026-09-28, v1.6.1 2026-10-09).
+- tfhe-rs (Zama Concrete): [github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs). Release notes: [docs.zama.org/tfhe-rs/changelog](https://docs.zama.org/tfhe-rs/changelog) (v1.6 2026-04-22, v1.7 2026-07-21, v1.8 2026-09-17, v1.8.2 2026-10-19).
+- OpenFHE functional-bootstrapping source paper: ePrint 2026/367 (CKKS Fourier-extension functional bootstrapping, EUROCRYPT '26).
 - HElib: [github.com/homenc/HElib](https://github.com/homenc/HElib).
 
 Continue with [Compare fully homomorphic encryption libraries](/kb/compare-fhe-libraries/).

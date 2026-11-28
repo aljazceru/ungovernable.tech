@@ -12,7 +12,7 @@ origin: vault
 source: "06-Financial-Sovereignty/Lightning Network Deep Dive.md"
 aliases: ["Lightning", "LN", "BOLT"]
 tags: ["lightning", "bitcoin", "layer-2", "payment-channels", "htlc", "financial", "deep-dive"]
-related: ["fedimint", "robosats", "btcpay-server", "cashu-ecash"]
+related: ["fedimint", "robosats", "btcpay-server", "cashu-ecash", "lnbits", "payjoin-and-ark"]
 ---
 
 ## Why Lightning matters

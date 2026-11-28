@@ -236,7 +236,7 @@ The significance: **NIP-05 works unchanged for agents**. The same JSON file, the
 The [Tiger Research KYA report](https://reports.tiger-research.com/p/2026-know-your-agent-eng) identifies a standards race:
 
 - **KYA vs KYC**: KYC is sufficient inside central platforms (the platform is the responsible party). KYA is needed where individually-deployed autonomous agents interact with DEXs, A2A payment systems, and merchant payments.
-- **Standardization race**: Multiple approaches competing — Nostr-native (Kind 30085, NIP-SA, AgentDex), platform-internal (Coinbase agent keys), and DID-based methods.
+- **Standardization race**: Multiple approaches competing — Nostr-native (Kind 30085, NIP-SA, AgentDex), platform-internal (Coinbase agent keys), and DID-based methods. As of 2026-11-01 the Nostr-native spec leg is stalled: [nips PR #2320](https://github.com/nostr-protocol/nips/pull/2320) is still untouched since 2026-04-26 (189 days, 0 comments). The status page's static subtitle still says Day 79; the same HTML computes day count from a 2026-02-04 birth date, which is 270 on this date, and this run did not execute that script. The implementation move this week is Keep v0.13.0's attested approver phone (Android Key Attestation on the pairing), not a new Kind. See [Identity and Pseudonymity Sunday — November 01 2026 Weekly Update](/briefings/identity/2026-11-01/).
 - **Key distinction from human identity**: Agents can be cloned, forked, and spawned at will. Uniqueness (proof-of-personhood) doesn't apply. What matters is **continuity** (is this the same agent that did X last week?) and **attestation provenance** (who says this agent is reliable, and are they reliable?).
 
 ### OpenAgents Agent Identity (Earlier Work)

@@ -11,7 +11,7 @@ origin: vault
 source: "05-Off-Grid-Networks/Overview - Off-Grid Networks.md"
 aliases: ["Mesh Networking", "Mesh Networks", "LoRa Mesh", "Delay Tolerant Networks", "DTN"]
 tags: ["off-grid", "mesh-network", "meshnet", "lora", "dtn", "reticulumm", "meshtastic", "yggdrasil"]
-related: ["meshtastic", "meshcore", "bitchat", "reticulum", "building-a-mesh"]
+related: ["meshtastic", "meshcore", "bitchat", "reticulum", "building-a-mesh", "lora-mesh-field-guide", "amateur-radio-resilience", "license-free-radio"]
 ---
 
 ## What this covers
@@ -40,7 +40,7 @@ Mesh networking research started in military and academic settings:
 - Yggdrasil (2018) — modern IPv6 overlay network.
 - Meshtastic (2019) — open-source LoRa mesh, broad adoption.
 - MeshCore (mid-2020s) — lightweight C++ multi-hop LoRa routing library + role-based firmware (Companion/Repeater/Room Server); MIT; explicit control for embedded and custom meshes.
-- Reticulum (2018+, RNS 0.x branches matured 2021-2024) — Markqvist's encrypted-by-default mesh stack.
+- Reticulum (2016 protocol, reference implementation current tag 1.5.5 on 2026-09-29) — Mark Qvist's encrypted-by-default stack. Operating notes: [Reticulum in Practice](/guides/reticulum-in-practice/).
 - Bitchat (2024) — phone-only BLE mesh with a Nostr fallback.
 - FIPS (2024+) — Nostr-keyed mesh routing protocol.
 - Nostr VPN (2026 releases) — application of FIPS + Nostr identity for full Tailscale-replacement mesh VPN (no central server, gift-wrapped discovery, dual encryption layers). See dedicated note.
@@ -78,7 +78,7 @@ The most widely used LoRa mesh platform:
 - Hardware: cheap ESP32-based radios ($20-50).
 - Software: open-source firmware.
 - Range: up to 10 km with stock antennas.
-- Features: GPS, encrypted messaging, sensor integration.
+- Features: GPS, channel encryption (default key is published; see [LoRa Mesh Field Guide](/guides/lora-mesh-field-guide/)), sensor integration.
 - Ecosystem: multiple clients, maps, tracking dashboards.
 
 [Ripple](https://github.com/ripple-lib/ripple) — experimental LoRa mesh.
@@ -92,12 +92,11 @@ Blackout Comms (chatters.io) is a parallel LoRa encrypted mesh effort with advan
 
 ### 2. Reticulum stack
 
-A full networking stack for secure mesh communication:
+A full networking stack for secure mesh communication. The cipher is X25519 plus AES-256-CBC and HMAC-SHA256, not WireGuard. See [Reticulum](/kb/reticulum/) and [Reticulum in Practice](/guides/reticulum-in-practice/).
 
-- Auto-discovery: nodes find each other on their own.
-- Encryption: all traffic encrypted with Wireguard-style keys.
-- Addressing: distributed addressing without DNS.
-- Protocols: includes LXMF (messaging) and NomadNet (client).
+- Addressing: 16-byte destination hashes. No DNS and no address plan.
+- Protocols: LXMF for messages, NomadNet for pages, RNode for raw LoRa.
+- Transport: optional. Do not turn every node into a forwarder.
 
 [NomadNet](https://github.com/markqvist/NomadNet) — encrypted chat over Reticulum.
 [Sideband](https://github.com/markqvist/Sideband) — mobile LXMF client.
@@ -140,14 +139,15 @@ When connectivity is intermittent, DTN protocols store and forward.
 
 | Network | Type | Range | Internet required | Encryption | Active development |
 |---------|------|-------|--------------------|------------|--------------------|
-| **Meshtastic** | LoRa | 2-10 km | No | Yes | Very active |
-| **MeshCore** | LoRa | 2-10+ km | No | App-level + examples | Active (growing 2026) |
+| **Meshtastic** | LoRa | 2-10 km | No | Payload yes; default key public | Very active |
+| **MeshCore** | LoRa | 2-10+ km | No | AES-128-ECB, 2-byte MAC | v1.18.0 |
 | **Reticulum** | WiFi/LoRa/BT | Varies | Optional | Yes | Active |
 | **Yggdrasil** | Overlay | N/A | Yes | Yes | Experimental |
 | **cjdns** | Overlay | N/A | Optional | Yes | Moderate |
 | **Nostr VPN (FIPS)** | Overlay + mesh (Nostr discovery) | N/A (global via relays + direct) | Optional (relays for signaling) | Yes (dual layer) | Active (rapid 2026 releases) |
 | **Briar** | BT/WiFi | 10-100m | No | Yes | Active |
 | **SSB** | P2P | N/A | Optional | No | Moderate |
+| **OpenMANET** | 802.11ah + batman-adv | Project phone speed test: under 3 Mbps inside 1.5 km, through Starlink | Optional (one NAT gate) | HaLow password optional; batman-adv none | 1.8.0 (2026-08-16) |
 
 ## Implementations
 
@@ -208,6 +208,7 @@ In areas with no internet infrastructure:
 | [Yggdrasil](/kb/yggdrasil/) | Experimental | The project describes itself as alpha-stage |
 | [Briar](/kb/briar/) | Maintenance mode | Essential security updates and bug fixes |
 | SSB | Beta | Active community |
+| OpenMANET | Beta image | GPL-3.0 OpenWrt image, release 1.8.0, no named audit. See [OpenMANET](/kb/openmanet/). |
 
 ## Trade-offs
 

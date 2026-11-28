@@ -8,7 +8,7 @@ dek: "Match the tool to the people and paths you can actually reach when connect
 updated: 2026-10-25
 created: 2026-10-25
 origin: original
-related: [meshtastic, meshcore, reticulum, briar, bitchat, hf-data-modes, satellite-iot, off-grid-networks, building-a-mesh]
+related: [meshtastic, meshcore, reticulum, briar, bitchat, hf-data-modes, satellite-iot, off-grid-networks, building-a-mesh, lora-mesh-field-guide, openmanet, reticulum-in-practice, amateur-radio-resilience, license-free-radio, off-grid-power-and-antennas]
 ---
 
 ## Summary

@@ -9,7 +9,7 @@ dek: "A satellite path can bypass a damaged terrestrial link while retaining com
 updated: 2026-10-25
 created: 2026-10-25
 origin: original
-related: ["satellite-iot", "blockstream-satellite", "community-networks", "internet-shutdown-preparedness"]
+related: ["satellite-iot", "blockstream-satellite", "community-networks", "internet-shutdown-preparedness", "starlink-risk", "satellite-datacasting"]
 ---
 
 ## Summary

@@ -5,7 +5,7 @@ type: deep-dive
 pillars: ["messaging"]
 readiness: usable
 description: "Messaging Layer Security (RFC 9420) brings efficient end-to-end encryption to large groups. How MLS works and how Wire deploys it in production."
-dek: "Wire is a Swiss / German enterprise messenger that has, alongside Cisco Webex, served as the canonical reference deployment of MLS (Messaging Layer Security, RFC 9420). Founded 2012 by ex-Skype engineers, Wire shipped MLS in production starting 2022, ahead of the RFC's final publication in July 2023. The interesting object here is less Wire-the-company and more Wire-the-MLS-implementation: the place where MLS first met real-world enterprise scale."
+dek: "Wire is a Swiss / German enterprise messenger that has, alongside Cisco Webex, served as the canonical reference deployment of MLS (Messaging Layer Security, RFC 9420). Founded 2012 by ex-Skype engineers, Wire shipped MLS in production starting 2022, ahead of the RFC's final publication in July 2023."
 updated: 2026-04-26
 created: 2026-04-26
 origin: vault

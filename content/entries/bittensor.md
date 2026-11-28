@@ -6,7 +6,7 @@ pillars: ["compute"]
 readiness: usable
 description: "Bittensor, a token-incentivised network of AI subnets where miners produce inference and validators score them: how it works and what it rewards."
 dek: "A token-incentivized network of \"subnets\" — specialized AI marketplaces where miners produce intelligence (inference, training, embeddings, datasets) and validators score the quality. The TAO token rewards the most-useful contributors. The most-traded decentralized-AI primitive in 2024-2026, with serious technical and economic gravity."
-updated: 2026-09-08
+updated: 2026-10-27
 created: 2026-04-25
 origin: vault
 source: "04-Decentralized-Compute/Bittensor.md"
@@ -177,7 +177,7 @@ For a vault focused on sovereignty primitives: Bittensor is interesting because 
 ## Primary sources
 
 - Bittensor whitepaper — [bittensor.com/whitepaper](https://bittensor.com/whitepaper).
-- Source — [github.com/opentensor/bittensor](https://github.com/opentensor/bittensor).
+- Source — [github.com/opentensor/bittensor](https://github.com/opentensor/bittensor) (archived; last push 2026-07-10 as of the 2026-10-27 API read). Live chain repo is [github.com/opentensor/subtensor](https://github.com/opentensor/subtensor) (runtime v486, published 2026-10-26, finalized on mainnet from block 9,369,470). v481 (2026-10-19) remains the emission-path change. Detail in [Decentralized Compute Tuesday — October 27 2026 Weekly Update](/briefings/compute/2026-10-27/).
 - Subnet documentation — [docs.bittensor.com](https://docs.bittensor.com).
 - Kamvar et al., *EigenTrust: A Stochastic Approach to Combating Spam in P2P Reputation*, WWW 2003 (Yuma's intellectual ancestor).
 - Dynamic TAO discussion — [forum.bittensor.com](https://forum.bittensor.com).

@@ -53,8 +53,25 @@ VAULT_LANG = [
     ('For the vault:', 'Why it matters:'),
     ('in the vault', 'in this library'),
     ('this vault', 'this library'),
+    ('This vault', 'This library'),
     ('the vault', 'this library'),
     ("vault's", "library's"),
+]
+
+# Vault process language that must not reach the site (gap IDs, backlog and
+# authoring notes). Regex, applied after VAULT_LANG, to body text only.
+_LEGAL_LINK = '[Legal Exposure of the Parallel Economy](/kb/legal-exposure-parallel-economy/)'
+INTERNAL_PROSE = [
+    (r'This note is (?:the|this) (?:vault|library) guide for gap G\d+\. ', ''),
+    (r'The gap this note closes is G\d+\. ', ''),
+    (r'The gap this note closes is G\d+, and the reason it exists is', 'This note exists because of'),
+    (r'\bThe vault already\b', 'This library already'),
+    (r'This (?:vault|library) treats legal exposure in its own right \u2014 G26 of the gap backlog \u2014 and this note takes',
+     'Legal exposure has its own note, ' + _LEGAL_LINK + '; this note takes'),
+    (r'That is a different note \(backlog G26\)\.', 'That is a different note: ' + _LEGAL_LINK + '.'),
+    (r"\(gap G26's future explainer covers it in detail\)", '(' + _LEGAL_LINK + ' covers it in detail)'),
+    (r"- Gap G26's future explainer `legal-exposure-parallel-economy` \u2014", '- ' + _LEGAL_LINK + ' \u2014'),
+    (r' Earlier vault notes recorded it as merged; that was wrong\.', ''),
 ]
 
 WIKILINK = re.compile(r'\[\[([^\]]+?)\]\]')
@@ -354,6 +371,56 @@ ENTRY_RELATED = {
     'coinjoin': ['silent-payments', 'zcash', 'btcpay-server',
                 'compare-p2p-bitcoin-acquisition'],
 }
+
+# Cross-links for the November 2026 gap-backlog notes: new entry -> related,
+# plus back-links from the vault-origin hubs that should point at them.
+_NOV2026_RELATED = {
+    'local-ai-inference': ['confidential-ai-inference', 'private-llm-inference-patterns', 'decentralized-compute'],
+    'amateur-radio-resilience': ['hf-data-modes', 'aprs', 'license-free-radio', 'meshtastic', 'compare-off-grid'],
+    'license-free-radio': ['amateur-radio-resilience', 'hf-data-modes', 'meshtastic', 'compare-off-grid'],
+    'lora-mesh-field-guide': ['meshtastic', 'meshcore', 'off-grid-power-and-antennas', 'openmanet', 'compare-off-grid'],
+    'off-grid-power-and-antennas': ['lora-mesh-field-guide', 'meshtastic', 'openmanet', 'reticulum-in-practice'],
+    'offline-maps-and-knowledge-kit': ['kiwix', 'internet-shutdown-preparedness', 'off-grid-networks'],
+    'openmanet': ['batman-adv-and-cjdns', 'meshtastic', 'lora-mesh-field-guide', 'compare-off-grid'],
+    'reticulum-in-practice': ['reticulum', 'off-grid-power-and-antennas', 'lora-mesh-field-guide'],
+    'starlink-risk': ['satellite-broadband', 'satellite-datacasting', 'blockstream-satellite', 'internet-shutdown-preparedness'],
+    'satellite-datacasting': ['blockstream-satellite', 'satellite-broadband', 'starlink-risk'],
+    'accepting-bitcoin-in-person': ['lnbits', 'btcpay-server', 'legal-exposure-parallel-economy', 'lightning-network'],
+    'bitcoin-contracts-and-escrow': ['p2p-markets-nostr-lightning', 'bitvm', 'threshold-signatures', 'lightning-network'],
+    'inheritance-and-dead-mans-switches': ['bitcoin-self-custody', 'hardware-wallets', 'nostr-key-custody', 'threshold-signatures'],
+    'lnbits': ['accepting-bitcoin-in-person', 'btcpay-server', 'lightning-network', 'value-for-value'],
+    'legal-exposure-parallel-economy': ['parallel-polis-and-agorism', 'stablecoin-issuer-risk', 'compare-p2p-bitcoin-acquisition', 'bitcoin-self-custody'],
+    'p2p-markets-nostr-lightning': ['bisq', 'robosats', 'bitcoin-contracts-and-escrow', 'compare-p2p-bitcoin-acquisition', 'value-for-value'],
+    'parallel-polis-and-agorism': ['legal-exposure-parallel-economy', 'financial-sovereignty', 'p2p-markets-nostr-lightning'],
+    'payjoin-and-ark': ['coinjoin', 'lightning-network', 'silent-payments', 'cashu-ecash'],
+    'stablecoin-issuer-risk': ['stablecoins-and-sovereignty', 'legal-exposure-parallel-economy', 'bitcoin-self-custody'],
+    'value-for-value': ['lightning-network', 'cashu-ecash', 'p2p-markets-nostr-lightning', 'lnbits'],
+    'running-a-nostr-relay': ['nostr-protocol', 'nostr-groups-and-git', 'metadata-resistance', 'nostr-identity'],
+    'globaleaks': ['securedrop', 'onionshare', 'tor', 'documenting-abuses'],
+    'modern-anti-dpi-protocols': ['censorship-circumvention', 'pluggable-transports', 'self-hosted-circumvention-server', 'ooni'],
+    'nostr-groups-and-git': ['nostr-protocol', 'running-a-nostr-relay', 'radicle', 'compare-social-protocols'],
+    'running-a-pubky-homeserver': ['pubky', 'pkarr', 'compare-social-protocols'],
+    'compare-social-protocols': ['nostr-identity', 'at-protocol', 'activitypub', 'pubky', 'secure-scuttlebutt'],
+    'escape-pir': ['pir-research-frontier', 'simplepir-doublepir', 'private-information-retrieval'],
+    'device-seizure-and-borders': ['phone-hardening', 'duress-and-plausible-deniability', 'grapheneos', 'suspected-device-compromise'],
+    'documenting-abuses': ['device-seizure-and-borders', 'street-and-protest-surveillance', 'sanitizing-documents', 'globaleaks'],
+    'duress-and-plausible-deniability': ['device-seizure-and-borders', 'phone-hardening', 'grapheneos', 'encrypting-files-and-backups'],
+    'phone-hardening': ['device-seizure-and-borders', 'grapheneos', 'mobile-location-privacy', 'street-and-protest-surveillance'],
+    'street-and-protest-surveillance': ['device-seizure-and-borders', 'phone-hardening', 'mobile-location-privacy', 'documenting-abuses'],
+    # existing vault-origin hubs pointing at the new notes
+    'meshtastic': ['lora-mesh-field-guide', 'off-grid-power-and-antennas'],
+    'reticulum': ['reticulum-in-practice'],
+    'lightning-network': ['lnbits', 'payjoin-and-ark'],
+    'coinjoin': ['payjoin-and-ark'],
+    'hardware-wallets': ['inheritance-and-dead-mans-switches'],
+    'nostr-protocol': ['running-a-nostr-relay', 'nostr-groups-and-git', 'value-for-value'],
+    'pubky': ['running-a-pubky-homeserver'],
+    'financial-sovereignty': ['parallel-polis-and-agorism', 'legal-exposure-parallel-economy', 'accepting-bitcoin-in-person'],
+    'off-grid-networks': ['lora-mesh-field-guide', 'amateur-radio-resilience', 'license-free-radio'],
+    'decentralized-compute': ['local-ai-inference'],
+}
+for _k, _v in _NOV2026_RELATED.items():
+    ENTRY_RELATED[_k] = list(dict.fromkeys(ENTRY_RELATED.get(_k, []) + _v))
 
 # glossary slug -> replacement definition_md / extra see-slugs
 GLOSSARY_DEF = {
@@ -763,6 +830,28 @@ def vault_lang(s):
     return s
 
 
+DEK_PROCESS = re.compile(
+    r'^Written \d{4}|Facts below were read|Versions below were read|was read on \d|'
+    r'This note is this library|from primary sources:')
+
+
+def tidy_dek(dek, first_para):
+    """Subtitles are one or two sentences. Drop authoring notes ('Facts below were
+    read on ...') and cap the length; fall back to the first paragraph."""
+    if not (DEK_PROCESS.search(dek) or len(dek) > 420):
+        return dek
+    for source in (dek, plain_md(first_para or '')):
+        keep = [x for x in split_sentences(source) if not DEK_PROCESS.search(x)]
+        out = ''
+        for x in keep:
+            if out and len(out) + len(x) > 320:
+                break
+            out = (out + ' ' + x).strip()
+        if out:
+            return out
+    return dek
+
+
 def plain_md(s):
     """Markdown-ish text -> plain text (links, marks, emphasis)."""
     s = re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', s)
@@ -875,6 +964,8 @@ def transform_body(body, index, drop_extra=None):
     text = '\n'.join(lines)
     for a, b in VAULT_LANG:
         text = text.replace(a, b)
+    for rx, rep in INTERNAL_PROSE:
+        text = re.sub(rx, rep, text)
     lines = text.split('\n')
     if dek:
         dek = vault_lang(dek)
@@ -895,6 +986,8 @@ def transform_body(body, index, drop_extra=None):
         if fence:
             out.append(l)
             continue
+        if re.match(r'^#\d', l):
+            l = '\\' + l  # '#338 ...' is an issue reference, not an ATX heading
         m = CALLOUT.match(l)
         if m and callout is None:
             callout = (m.group(1).lower(), m.group(2).strip(), [])
@@ -1095,6 +1188,8 @@ def emit_entry_fm(e):
         fm.append('readiness: %s' % e['readiness'])
     fm.append('description: %s' % yq(e['description']))
     fm.append('dek: %s' % yq(e['dek']))
+    if e.get('level'):
+        fm.append('level: %s' % e['level'])
     if e.get('updated'):
         fm.append('updated: %s' % e['updated'])
     if e.get('created'):
@@ -1236,6 +1331,10 @@ def main():
         first_para = first_paragraph(body)
         if not dek:
             dek = split_sentences(first_para)[0] if first_para else title
+        if spec.get('dek'):
+            dek = spec['dek']
+        elif spec['slug'] not in fixes:
+            dek = tidy_dek(dek, first_para)
         pool = [dek] + ([first_para] if plain_md(first_para) != plain_md(dek) else [])
         description = HAND_DESCRIPTIONS.get(spec['slug']) or \
             make_description([plain_md(p) for p in pool if p], synthesized, spec['slug'])
@@ -1245,6 +1344,7 @@ def main():
             'type': spec['type'],
             'pillars': spec['pillars'],
             'readiness': spec.get('readiness'),
+            'level': spec.get('level'),
             'description': description,
             'dek': dek,
             'updated': norm_date(fm.get('updated')) or norm_date(fm.get('created')),

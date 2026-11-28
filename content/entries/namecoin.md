@@ -5,7 +5,7 @@ type: deep-dive
 pillars: ["naming"]
 readiness: usable
 description: "Namecoin, the first fork of Bitcoin and the first blockchain naming system: how .bit names work, what it got right, and why adoption stayed small."
-dek: "The original blockchain DNS — the first Bitcoin fork (April 2011) and the first system to put human-meaningful names on a permissionless chain. Active development continues 15 years later, with Namecoin Core 28.0 released in December 2024; the user-facing ecosystem is small but the technical history runs through every chain-anchored name that followed. See Overview - Decentralized DNS for the comparative landscape; Handshake for the spiritual successor that replaced the DNS root zone."
+dek: "The original blockchain DNS — the first Bitcoin fork (April 2011) and the first system to put human-meaningful names on a permissionless chain. Active development continues 15 years later, with Namecoin Core nc31.1 (GitHub release published 2026-07-13, Bitcoin Core 31.1 base; 28.0 was December 2024); the user-facing ecosystem is small but the technical history runs through every chain-anchored name that followed. See Overview - Decentralized DNS for the comparative landscape; Handshake for the spiritual successor that replaced the DNS root zone."
 updated: 2026-10-25
 created: 2026-06-22
 origin: vault
@@ -99,7 +99,7 @@ This is the **interoperability magic of AIA and PKCS#11** that Jeremy Rand cites
 | `ncgencert` (renamed Sep 2025) | `github.com/namecoin/ncgencert` | Replaces `generate_nmc_cert`; current |
 | `sockstrace` | Active tooling | Major update Jul 2025 |
 
-**Interpretation**: Namecoin is a real, active project with a small but expert maintainer team and continuous upstream Bitcoin Core rebases. The 28.0 release in Dec 2024 is a major proof of life — the codebase is current and not abandoned.
+**Interpretation**: Namecoin is a real, active project with a small but expert maintainer team and continuous upstream Bitcoin Core rebases. Current tag is **nc31.1** (GitHub release published 2026-07-13, Bitcoin Core 31.1 base). The 28.0 release in Dec 2024 was the prior proof of life, not the current release.
 
 ## Use cases
 

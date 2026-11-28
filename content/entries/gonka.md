@@ -6,13 +6,15 @@ pillars: ["compute"]
 readiness: experimental
 description: "Gonka, an experimental Layer 1 that redesigns proof-of-work around transformer computation so that mining produces useful AI inference."
 dek: "A Cosmos-SDK L1 that rebuilds Proof-of-Work around transformer mathematics — the competitive \"Sprint\" proof phase occupies miners ~10 minutes per cycle, then the same hardware is released for paid AI inference and training. The first credible attempt at useful-proof-of-work at inference scale, independently measured at #2 among all tracked decentralized-AI networks — and still pre-production in stability terms."
-updated: 2026-08-25
+updated: 2026-10-27
 created: 2026-08-25
 origin: vault
 source: "04-Decentralized-Compute/Gonka.md"
 aliases: ["Gonka Network", "GNK"]
 tags: ["gonka", "gnk", "proof-of-work", "useful-work", "inference", "decentralized-compute", "deep-dive"]
 ---
+
+**Status, 2026-10-27.** v0.2.16 remains the mainnet upgrade. Digest #43 (2026-10-25) records only Devshard v6.0.0-rc1 (2026-10-22), a test build that asks nothing of regular users. Vote #114 still has no tally in Digest #42 or #43. H100-equivalent was not re-measured (last vault figure remains the September 29 1,013 / 1,102 read). Trusted Weight, the 1 ngonka/gas fee, and vote #115 are unchanged from the October 20 note. Detail in [Decentralized Compute Tuesday — October 27 2026 Weekly Update](/briefings/compute/2026-10-27/).
 
 ## Position
 

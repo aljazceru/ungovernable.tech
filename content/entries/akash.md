@@ -6,13 +6,15 @@ pillars: ["compute"]
 readiness: usable
 description: "Akash Network, an open-source decentralized cloud: a reverse-auction marketplace for container workloads and GPUs, its trust model and its limits."
 dek: "The most-deployed open-source decentralized cloud. A Cosmos-SDK chain coordinates a reverse-auction marketplace for Kubernetes-style workloads, with growing GPU support and a real production user base."
-updated: 2026-09-08
+updated: 2026-10-27
 created: 2026-04-25
 origin: vault
 source: "04-Decentralized-Compute/Akash.md"
 aliases: ["Akash Network"]
 tags: ["akash", "depin", "decentralized-compute", "kubernetes", "deep-dive"]
 ---
+
+**Status, 2026-10-27.** Governance proposal 346, "Migrate the Akash Protocol to Solana," is in the voting period until 2026-11-02T15:02:58Z. A YES authorizes an SPL AKT launch and a 2-year one-way portal after audits. It does not move the marketplace and does not set a cutover date. Live tally on 2026-10-27 already cleared the 33.40% quorum, with 97.89% of non-abstain votes YES. That is not a final result. The discussion draft still says a 3-day vote and 20% quorum; the chain says 7 days and 33.40%. AEP-85 Buildpacks is still Draft with no console PR, 27 days past the 2026-09-30 estimate. Console API: 58 providers online of 1,870 listed; sum of online `stats.gpu.total` is 362. Detail in [Decentralized Compute Tuesday — October 27 2026 Weekly Update](/briefings/compute/2026-10-27/).
 
 ## What Akash is
 

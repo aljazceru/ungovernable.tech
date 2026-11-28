@@ -50,12 +50,27 @@ Blind signatures protect the link between issuance and redemption; they do not p
 
 Running mint code in a TEE is a possible deployment pattern, not a guarantee supplied by Cashu. Attestation must be checked against a policy, and hardware, code, reserve custody and rollback behavior remain part of the threat model. See [Remote attestation](/kb/remote-attestation/) and [Confidential computing](/kb/confidential-computing/).
 
+## Nutshell 0.22.1 (2026-11-07)
+
+The June note did not pin a mint version. [Nutshell 0.22.1](https://github.com/cashubtc/nutshell/releases/tag/0.22.1) was published 2026-11-03. It is a version-bump reissue of the 0.22.0 notes. GitHub API on 2026-11-07: 503 stars, MIT, repo pushed 2026-11-06.
+
+Operator facts from those notes, not a full changelog:
+
+- Mint database migrations. Back up and stop older mint workers before upgrading. Spark operators should reconcile pending payments first.
+- `MINT_MNEMONIC` (BIP-39, CDK-compatible derivation) is the new seed. `MINT_PRIVATE_KEY` is deprecated and still accepted. Setting the mnemonic does not rotate existing keysets; that is an explicit `next-keyset` step. Back up the mnemonic and keep it configured once mnemonic-derived keysets exist.
+- NUT-19 response caching is in memory by default. Redis is still there for shared workers.
+- Wallet side: updated NUT-18 and NUT-26 payment requests (preferred mints, methods, fees).
+- The notes name security fixes across mint accounting, authentication, seed handling, logging, and request validation. They do not name a CVE in the text read here.
+- Python 3.12 is what they recommend for pip and pipx. They warn that Coincurve fails to build on 3.13 and 3.14.
+
+This does not change the TEE-mint status above. 0.22.1 is the reference mint's seed and cache release, not a published enclave measurement.
+
 ## Nostr integration (NIP-60 / 61)
 
 - **NIP-60**: Ecash wallet standard for Nostr. Wallet state and token records use encrypted Nostr events as specified by NIP-60.
 - **NIP-61**: Nutzaps — Cashu tips using kind 9321 events. Recipient tags, sender identity and proofs in these events are public; the proofs are locked for the recipient.
 - Clients (Amethyst v1.12+ etc.): unified balance across Lightning + on-chain + Cashu + NWC. Per-mint views.
-- Trade protocols (Mostro, Chama): use gift-wrapped transport + ecash/Fedimint settlement for P2P trades without leaking to public relays.
+- Mostro Cashu escrow is an operator `escrow_mode`, not gift wrap. Protocol v1 (NIP-59) was removed in mostrod v0.19.0 (2026-09-29). See [P2P Markets over Nostr and Lightning](/kb/p2p-markets-nostr-lightning/).
 
 This makes ecash first-class in the sovereign social + money stack.
 

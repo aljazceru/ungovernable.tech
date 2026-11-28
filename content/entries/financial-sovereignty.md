@@ -5,12 +5,13 @@ type: explainer
 pillars: ["money"]
 description: "Controlling your own money without banks or intermediaries: self-custody, running a node, payment privacy, ecash and censorship-resistant payments."
 dek: "Financial sovereignty means controlling your own money without depending on banks, governments, or other intermediaries."
-updated: 2026-04-25
+updated: 2026-11-11
 created: 2026-04-15
 origin: vault
 source: "06-Financial-Sovereignty/Overview - Financial Sovereignty.md"
 aliases: ["Bitcoin Privacy", "Financial Privacy", "Money"]
 tags: ["bitcoin", "lightning", "coinjoin", "financial", "privacy", "self-custody"]
+related: ["parallel-polis-and-agorism", "legal-exposure-parallel-economy", "accepting-bitcoin-in-person"]
 ---
 
 ## What this section is about
@@ -168,6 +169,6 @@ This section is practical. It covers patterns, tools, and operational guidance f
 - [bitcoinops.org](https://bitcoinops.org) — weekly Bitcoin Optech newsletter.
 - [learnmeabitcoin.com](https://learnmeabitcoin.com) — visual primer.
 
-What this section adds: self-custody operational practice, Lightning channel hygiene, CoinJoin discipline, hardware-wallet selection, and how Bitcoin combines with the rest of this library (mix networks, Nostr zaps, attested-TLS payment endpoints).
+What this section adds: self-custody operational practice, Lightning channel hygiene, CoinJoin discipline, hardware-wallet selection, P2P desks on Nostr, and how Bitcoin combines with the rest of this library (mix networks, Nostr zaps, attested-TLS payment endpoints).
 
 Continue with [Stablecoins and sovereignty](/kb/stablecoins-and-sovereignty/).

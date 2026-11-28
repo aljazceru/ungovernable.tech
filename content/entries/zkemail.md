@@ -5,7 +5,7 @@ type: deep-dive
 pillars: ["zk", "identity"]
 readiness: experimental
 description: "ZK Email proves facts about emails, such as who sent them, by verifying DKIM signatures inside a zero-knowledge proof without revealing the email."
-dek: "Verifying RSA-2048 DKIM signatures inside a SNARK. The construction lets a user prove \"this email landed in my inbox from `sender@domain`, with these specific contents matching this regex,\" without revealing the rest of the email or trusting any party other than the SMTP infrastructure that already exists. Originated by Sora Suegami and the zkEmail Project (Privacy & Scaling Explorations, Ethereum Foundation, 2023). Practical applications include account recovery, email-based identity proofs, and peer-to-peer fiat onramps using payment-confirmation emails."
+dek: "Verifying RSA-2048 DKIM signatures inside a SNARK. The construction lets a user prove \"this email landed in my inbox from `sender@domain`, with these specific contents matching this regex,\" without revealing the rest of the email or trusting any party other than the SMTP infrastructure that already exists."
 updated: 2026-04-26
 created: 2026-04-26
 origin: vault
