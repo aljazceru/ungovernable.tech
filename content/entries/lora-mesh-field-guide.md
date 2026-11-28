@@ -197,7 +197,7 @@ Group packets call `encryptThenMAC` with `channel.secret`, not with a per-messag
 
 Direct payloads use the long-term ECDH secret. Nothing in this path is an ephemeral session key, so there is no forward secrecy here. Adverts are signed. Control packets are documented as typically unencrypted. SECURITY.md puts physical extraction (JTAG, UART) out of scope, which matches the fact that `get prv.key` prints the key on the serial console. No independent audit is claimed in that file.
 
-The older vault line that MeshCore examples use Noise was not true of this tree. Do not configure a deployment from that sentence.
+The claim that MeshCore examples use Noise was not true of this tree. Do not configure a deployment from that sentence.
 
 ## Trade-offs
 

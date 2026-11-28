@@ -202,6 +202,6 @@ In practice, FHE is often combined with:
 - **OpenFHE v1.6.1** (published 2026-10-09) fixes decryption failures after CKKS bootstrapping with uniform ternary secrets. The release cites issue 1364. v1.6.0 was published 2026-09-28. Source: [openfhe-development v1.6.1](https://github.com/openfheorg/openfhe-development/releases/tag/v1.6.1).
 - **TFHE-rs 1.8.2** (published 2026-10-19) backports a `max_degree` removal so older releases stay consistent with later versions, and fixes a scalar rotate/shift edge case. Source: [tfhe-rs-1.8.2](https://github.com/zama-ai/tfhe-rs/releases/tag/tfhe-rs-1.8.2).
 
-These are library point releases. They do not change the scheme comparison above. No backlog row is discharged.
+These are library point releases. They do not change the scheme comparison above.
 
 Continue with [Compare fully homomorphic encryption libraries](/kb/compare-fhe-libraries/).

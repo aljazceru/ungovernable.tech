@@ -14,7 +14,7 @@ aliases: ["Gonka Network", "GNK"]
 tags: ["gonka", "gnk", "proof-of-work", "useful-work", "inference", "decentralized-compute", "deep-dive"]
 ---
 
-**Status, 2026-10-27.** v0.2.16 remains the mainnet upgrade. Digest #43 (2026-10-25) records only Devshard v6.0.0-rc1 (2026-10-22), a test build that asks nothing of regular users. Vote #114 still has no tally in Digest #42 or #43. H100-equivalent was not re-measured (last vault figure remains the September 29 1,013 / 1,102 read). Trusted Weight, the 1 ngonka/gas fee, and vote #115 are unchanged from the October 20 note. Detail in [Decentralized Compute Tuesday — October 27 2026 Weekly Update](/briefings/compute/2026-10-27/).
+**Status, 2026-10-27.** v0.2.16 remains the mainnet upgrade. Digest #43 (2026-10-25) records only Devshard v6.0.0-rc1 (2026-10-22), a test build that asks nothing of regular users. Vote #114 still has no tally in Digest #42 or #43. H100-equivalent was not re-measured (the last figure remains the September 29 1,013 / 1,102 read). Trusted Weight, the 1 ngonka/gas fee, and vote #115 are unchanged from the October 20 note. Detail in [Decentralized Compute Tuesday — October 27 2026 Weekly Update](/briefings/compute/2026-10-27/).
 
 ## Position
 
@@ -53,7 +53,7 @@ The Bitfury investment (Dec 2025) is the signal that matters: a Bitcoin-mining i
 
 ## Measured Output — the DeAI Dashboard numbers
 
-The reason Gonka earns a vault note now is independent measurement:
+The reason Gonka earns an entry now is independent measurement:
 
 - **72.34B tokens/day across 626 GPUs** — **#2 among all tracked entities** (behind only Bittensor's Chutes at 425B), **#1 among standalone networks**, roughly matching io.net's 71.45B on a fraction of the silicon (io.net's B200 index: 402.20 vs Gonka's 626 tracked GPUs).
 - Institutional backing alongside a CertiK audit; Bitfury's $50M (Dec 2025) plus Coatue.

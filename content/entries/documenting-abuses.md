@@ -4,7 +4,7 @@ slug: documenting-abuses
 type: guide
 pillars: ["endpoint", "circumvention"]
 description: "How to capture, protect and verify evidence of abuses: on-device encryption, provenance and metadata, chain of custody and the limits of each."
-dek: "Footage that gets deleted, stripped of metadata, or dismissed as AI does not document anything. This is this library guide for capturing, protecting, and verifying evidence of abuses: on-device encryption for the capture window, cryptographic provenance for the verification window, and chain of custody for the courtroom window. Not legal advice, and not a guarantee that any court accepts any of it."
+dek: "Footage that gets deleted, stripped of metadata, or dismissed as AI does not document anything. This guide covers capturing, protecting, and verifying evidence of abuses: on-device encryption for the capture window, cryptographic provenance for the verification window, and chain of custody for the courtroom window. Not legal advice, and not a guarantee that any court accepts any of it."
 level: intermediate
 updated: 2026-11-12
 created: 2026-11-12
@@ -89,13 +89,13 @@ eyeWitness (a partnership between the International Bar Association and LexisNex
 2. **Custodial chain on receipt** — when footage is submitted, LexisNexis hosts the repository with an access record: who has touched the information from that point forward.
 3. **Dossier submission** — eyeWitness catalogues footage and compiles it into dossiers for international and national investigators, including UN bodies and courts.
 
-The trade-off is structural and worth naming in a vault that prizes sovereign infrastructure: the custody guarantee rests on a centralized corporate repository. The evidence is strongest in court exactly because a trusted institution vouches for the chain, which is the opposite of self-custody. A filmer choosing eyeWitness is choosing courtroom admissibility over independence; one choosing ProofMode is choosing the reverse. Tella can bridge toward eyeWitness-style workflows through its server connections, but the custody record quality depends on the receiving organization.
+The trade-off is structural and worth naming for a site that prizes sovereign infrastructure: the custody guarantee rests on a centralized corporate repository. The evidence is strongest in court exactly because a trusted institution vouches for the chain, which is the opposite of self-custody. A filmer choosing eyeWitness is choosing courtroom admissibility over independence; one choosing ProofMode is choosing the reverse. Tella can bridge toward eyeWitness-style workflows through its server connections, but the custody record quality depends on the receiving organization.
 
 ## Trade-offs
 
 | Choice | Gain | Cost |
 |--------|------|------|
-| Capture in Tella rather than the native camera | Encrypted, hidden, deletable under raid | Native camera features (computational photography, night modes) may be weaker; this library is app-level, not OS-level |
+| Capture in Tella rather than the native camera | Encrypted, hidden, deletable under raid | Native camera features (computational photography, night modes) may be weaker; Tella's vault is app-level, not OS-level |
 | ProofMode always-on background capture | Proof exists for *everything*, including the unplanned moment | Continuous sensor logging builds a location profile in the proof files; battery/storage cost is the project's stated goal to minimize but not zero |
 | PGP pseudonymous signing | No account, no identity leak at capture | Verification depends on the key being held and continuous; no court precedent |
 | CAWG verified-identity signing (2026) | Stronger attribution for the footage | Converts pseudonymous proof into identified authorship — a targeted risk if the device is seized |
@@ -110,7 +110,7 @@ The trade-off is structural and worth naming in a vault that prizes sovereign in
 - **The upload moment.** Tella-to-server and eyeWitness submission both expose network metadata. TLS hides content, not the fact and destination of the connection; route sensitive submissions through Tor or a trusted VPN.
 - **Key custody events.** Seizure of a device with an active ProofMode identity hands the adversary the ability to sign future media as the filmer. Key rotation after any compromise event is part of the workflow, not an optional extra.
 - **Audit-confirmed class of bug: key and certificate handling.** Tella's 2025–2026 audit found keys in an accessible directory and certificate validation skipped. Both were fixed, but the class is the right thing to watch in every app in this note.
-- **Platform stripping is the silent failure.** Evidence that authenticates on the phone can die at the upload button. Keep the original file plus sidecars/manifests in this library; treat every platform copy as unproven.
+- **Platform stripping is the silent failure.** Evidence that authenticates on the phone can die at the upload button. Keep the original file plus sidecars/manifests in your own offline backup; treat every platform copy as unproven.
 
 ## Evidence at a Glance
 
@@ -128,3 +128,10 @@ The trade-off is structural and worth naming in a vault that prizes sovereign in
 | C2PA: >6,000 members/affiliates with live applications; conformance program late 2025 | c2pa.org 2.3 announcement | 2026-02-09 | Adoption scale |
 | Google Credentio: open-source on-device C2PA 2.2/2.4 validator | Google Developers Blog | 2026-08-13 | Local verification is possible without cloud |
 | eyeWitness: IBA + LexisNexis; metadata at capture; custody record at LexisNexis-hosted repository; dossiers to investigators | lexisnexisrolfoundation.org; eyewitness.global; IBA ten-year piece | 2025-07-28 (10 years) | Custody model and institutional backing |
+
+## Primary sources
+
+- [Tella](https://tella-app.org/)
+- [ProofMode (Guardian Project)](https://guardianproject.info/apps/org.witness.proofmode/)
+- [C2PA Content Credentials](https://www.c2pa.org/)
+- [eyeWitness to Atrocities](https://www.eyewitness.global/)

@@ -99,7 +99,7 @@ Wallet hygiene matters as much as the join itself.
 | Tool | Status (2026-11-15) | Notes |
 |------|-------------------|-------|
 | Wasabi 2.8.x | Active, but **Payjoin removed** | v2.8.5 (2026-10-27) dropped sending BIP 78 payjoin to reduce attack surface, and added stricter transaction verification against malicious servers. WabiSabi itself is still there. See [Payjoin and Ark](/kb/payjoin-and-ark/). |
-| JoinMarket (`joinmarket-clientserver`) | **Archived 2026-11-04** | Final release v0.9.12. The repo is read-only and will not be fixed. Active successor: `joinmarket-ng`. See [Payjoin and Ark](/kb/payjoin-and-ark/). |
+| JoinMarket (`joinmarket-clientserver`) | **Archived** (last push 2026-11-04) | Final release v0.9.12. The repo is read-only and will not be fixed. Active successor: `joinmarket-ng`. See [Payjoin and Ark](/kb/payjoin-and-ark/). |
 | Sparrow Wallet | Active | 2.5.6 (2026-10-29) |
 | Joinstr | Mainnet | Electrum plugin, web UI, `joinstrd` daemon, Android app, Sparrow fork. See [Payjoin and Ark](/kb/payjoin-and-ark/). |
 | Payjoin support | Narrowing, not spreading | BIP 78 v1 and BIP 77 v2 both exist, but the two most-cited senders left in 2026: Wasabi dropped it, and JoinMarket shipped a fund-loss advisory. BTCPay Server, Bull Bitcoin, Cake Wallet and Bitcoin Core still implement it. See [Payjoin and Ark](/kb/payjoin-and-ark/). |

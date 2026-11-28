@@ -5,7 +5,7 @@ type: deep-dive
 pillars: ["pqc"]
 readiness: research
 description: "The dihedral coset problem and the line of quantum attacks on lattice cryptography it inspires: what has been claimed, refuted and still matters."
-dek: "Deep-dive companion to Post-Quantum Saturday — August 22 2026 Weekly Update and Overview - Post-Quantum Cryptography. This note consolidates the twenty-year research program connecting the Dihedral Coset Problem to lattice problems and LWE — Regev 2004 → BKSW 2018 → Chen 2024 → Bai et al. 2025 → Wen–Zheng 2026 → Simon 2026 → GRZ 2026 — including what was claimed, what survived, and where the live edges are. Flagged as a needed deep-dive in the August 15 update (§Next Steps #4)."
+dek: "Deep-dive companion to Post-Quantum Saturday — August 22 2026 Weekly Update and Overview - Post-Quantum Cryptography. This note consolidates the twenty-year research program connecting the Dihedral Coset Problem to lattice problems and LWE — Regev 2004 → BKSW 2018 → Chen 2024 → Bai et al."
 updated: 2026-10-25
 created: 2026-08-22
 origin: vault

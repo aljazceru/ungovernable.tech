@@ -172,9 +172,9 @@ LND's disaster-recovery guide is blunt about the shape of the operation: "Follow
 
 For a plan, the practical reading is: **Lightning balances should not be treated as inheritance assets.** They are spendable-now assets that need a live node and a cooperative peer. The LND release line at the time of writing was v0.21.8-beta (2026-11-11), with the v0.20.x line maintained in parallel.
 
-## Part 8 — Data inheritance: the file, this library, and the timer
+## Part 8 — Data inheritance: the file, the key, and the timer
 
-The gap this note fills explicitly asked for a **data** dead man's switch. The pattern is the same everywhere: encrypt the payload, and give the *key* to something that releases on a trigger.
+This section covers a **data** dead man's switch. The pattern is the same everywhere: encrypt the payload, and give the *key* to something that releases on a trigger.
 
 ### The primitive: encrypt now, release later
 
@@ -200,7 +200,7 @@ The gap between the two is instructive. A dead man's switch that **sends a messa
 
 **Proton Emergency Access.** "Up to five emergency contacts," and a wait time chosen from "30 days, 14 days, 7 days, 3 days, 2 days, 1 day." "The waiting period ensures that nobody can access your account without your permission. We notify you whenever a request is made, so you can deny the request if it's not a real emergency." Both parties must have a Proton Mail address, and it is a paid-plan feature. The one-day minimum is the sharpest illustration of the coercion trade-off in the whole note: one day is enough to survive a hospital admission, and one day is also not enough to stop someone who has your phone.
 
-**1Password** has no emergency contact with a wait time; the mechanism is the printable **Emergency Kit** generated at `my.1password.com`, plus a family recovery plan for 1Password Families members. (This one is documented from the vendor's own support pages rather than a primary source fetched in full during this run — treat the details as less firm than the others.)
+**1Password** has no emergency contact with a wait time; the mechanism is the printable **Emergency Kit** generated at `my.1password.com`, plus a family recovery plan for 1Password Families members. (This one is documented from the vendor's own support pages rather than a primary source fetched in full during this update — treat the details as less firm than the others.)
 
 ### Comparing the data-side options
 
@@ -222,7 +222,7 @@ For the part of any portfolio that sits on an exchange, the plan is not cryptogr
 
 **Coinbase**: "Coinbase doesn't currently support naming a beneficiary for individual accounts. Estate planning documents or state intestate laws dictate the ownership transfer of a Coinbase account." The claim runs through an "Executor Services" form and requires the official death certificate, probate documents (the page lists Probate, Letters Testamentary, Letters of Administration, Affidavit for Collection, or Small Estate Affidavit), government photo ID, and a signed instruction letter naming the destination account and its email.
 
-**Binance** runs a distinct product rather than a probate workflow: its support centre lists "Inheritance of assets in decedent's Binance account" and a "Legacy Inheritance" claim flow reachable from the main support menu. *Coverage note: the FAQ page itself timed out on repeated retrieval during this run, so the mechanics of that flow are recorded here from the support-centre listing rather than from the article body — verify directly before relying on it.*
+**Binance** runs a distinct product rather than a probate workflow: its support centre lists "Inheritance of assets in decedent's Binance account" and a "Legacy Inheritance" claim flow reachable from the main support menu. *Coverage note: the FAQ page itself timed out on repeated retrieval during this update, so the mechanics of that flow are recorded here from the support-centre listing rather than from the article body — verify directly before relying on it.*
 
 **Casa** takes the opposite approach again: rather than waiting for a claim, it runs one continuously. Recipients complete "health checks" — the page shows "Mobile Key Recipient's last health check 03/09/2026 … Check due" — and a claim triggers a "**6-month verification period** [that] starts when the claim is filed." Vaults are shared (3-Key, 5-Key, 6-Key in the examples) and structured around named recipients and, in one example, a trustee holding a family-trust vault.
 

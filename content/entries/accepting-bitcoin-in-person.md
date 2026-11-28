@@ -122,3 +122,11 @@ Legal exposure has its own note, [Legal Exposure of the Parallel Economy](/kb/le
 - [Cashu and Chaumian Ecash](/kb/cashu-ecash/) — ecash mints as an alternative till technology with better customer privacy
 - [P2P Markets over Nostr and Lightning](/kb/p2p-markets-nostr-lightning/) — protocol-level trade (Mostro, NIP-99) rather than counter-level
 - [Value for Value](/kb/value-for-value/) — the tip-jar/LNURL patterns at internet scale
+
+## Primary sources
+
+- [LNbits documentation](https://docs.lnbits.com/)
+- [arcbtc/LNURLPoS on GitHub](https://github.com/arcbtc/LNURLPoS)
+- [BTCPay Server apps documentation](https://docs.btcpayserver.org/Apps/)
+- [BTCPay Server apps FAQ](https://docs.btcpayserver.org/FAQ/Apps/)
+- [LNbits news (1.7.0 security update)](https://news.lnbits.com/)

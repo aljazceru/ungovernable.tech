@@ -379,7 +379,7 @@ By contrast, `draft-ietf-tls-mldsa-05` was approved and announced **July 8, 2026
 
 ### Corrected status: Merkle Tree Certificates are earlier-stage than previously recorded
 
-`draft-ietf-plants-merkle-tree-certs-05` is **WG Document / I-D Exists** — no shepherd, no responsible AD, no intended RFC status, last revision 2026-07-06. Earlier vault entries recorded "WG Last Call," which overstated its position. Let's Encrypt's staging-late-2026 / production-2027 commitment is unchanged. See [Merkle Tree Certificates](/kb/merkle-tree-certificates/).
+`draft-ietf-plants-merkle-tree-certs-05` is **WG Document / I-D Exists** — no shepherd, no responsible AD, no intended RFC status, last revision 2026-07-06. Earlier entries recorded "WG Last Call," which overstated its position. Let's Encrypt's staging-late-2026 / production-2027 commitment is unchanged. See [Merkle Tree Certificates](/kb/merkle-tree-certificates/).
 
 Meanwhile `draft-ietf-lamps-pq-composite-sigs-19` (composite ECDSA+ML-DSA in one X.509 certificate) reached the **RFC Editor queue** (RFC-Ed-Ack, First Edit, Proposed Standard) as of 2026-08-26 — the enterprise/private-PKI path will likely publish before any public-web PQ authentication document.
 

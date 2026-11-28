@@ -160,7 +160,7 @@ With masking parameters off, the docs say the configuration is wire-compatible w
 
 ## Per-censor comparison
 
-Rows are dated measurements or explicit project claims. "No measurement in this note" means this run did not find a primary measurement, not that the protocol works.
+Rows are dated measurements or explicit project claims. "No measurement in this note" means this update did not find a primary measurement, not that the protocol works.
 
 | Censor fact | Date | What it hits | What it does not decide |
 |-------------|------|--------------|-------------------------|
@@ -226,7 +226,7 @@ A comparison that ranks the four as "best for China / Iran / Russia" would be in
 | Shadowsocks 2022 is a random byte stream, PSK, no forward secrecy, mandatory replay protection, BLAKE3 subkeys, AES-GCM required | [SIP022](https://shadowsocks.org/doc/sip022.html) | Spec, read 2026-11-04 | Protocol facts. Not a claim that random bytes evade a 2021-or-later GFW |
 | GFW probed Shadowsocks from May 2019 using first-packet length and entropy, then seven probe types; thousands of source IPs, centralized timestamp sequences | [IMC 2020 page](https://gfw.report/publications/imc20/en/) | Paper 2020; experiments 2019 | Active probing exists and is not the same as immediate blocking |
 | From November 2021 the GFW passively blocks fully encrypted TCP via Ex1–Ex5; 180-second residual censorship on (client IP, server IP, server port); 26% of connections, popular datacenters; ~0.6% collateral on a university tap | [USENIX Security 2023 page](https://gfw.report/publications/usenixsecurity23/en) | Release 2023-04-28; phenomenon from 2021-11 | Why "looks like nothing" on TCP is the victim class, and why a TLS header is an exemption |
-| REALITY redirects unknown Client Hellos to a target site; client distinguishes temporary cert, real cert (spider), invalid cert (alert) | [REALITY README.en.md](https://github.com/XTLS/REALITY/blob/main/README.en.md), [REALITY.ENG.md](https://github.com/XTLS/Xray-examples/blob/main/VLESS-TCP-XTLS-Vision-REALITY/REALITY.ENG.md) | Read 2026-11-04 | Active-probe fall-through and the TLS-in-TLS warning. "Security exceeds TLS" is their claim, not a vault conclusion |
+| REALITY redirects unknown Client Hellos to a target site; client distinguishes temporary cert, real cert (spider), invalid cert (alert) | [REALITY README.en.md](https://github.com/XTLS/REALITY/blob/main/README.en.md), [REALITY.ENG.md](https://github.com/XTLS/Xray-examples/blob/main/VLESS-TCP-XTLS-Vision-REALITY/REALITY.ENG.md) | Read 2026-11-04 | Active-probe fall-through and the TLS-in-TLS warning. "Security exceeds TLS" is their claim, not our conclusion |
 | VLESS is UUID-authenticated and must have an outer security layer or VLESS Encryption; encryption handshake listed as `mlkem768x25519plus` | [VLESS inbound docs](https://xtls.github.io/en/config/inbounds/vless.html) | Read 2026-11-04 | Encryption is not REALITY. `decryption: none` on a public listener is outside the warning |
 | Xray-core v26.10.31 disables MPTCP by default after a Linux kernel IPv4 MPTCP remote-root bug; Go 1.24+ had MPTCP on | [Release v26.10.31](https://github.com/XTLS/Xray-core/releases/tag/v26.10.31) | Published 2026-10-31 | Operator attack surface, not a protocol change |
 | Hysteria 2 is QUIC + HTTP/3; auth is `POST /auth` and status 233; failure must look like a normal web server | [Protocol spec](https://v2.hysteria.network/docs/developers/Protocol/) | Read 2026-11-04 | Masquerade and the auth tell (status 233 is not a normal web status) |

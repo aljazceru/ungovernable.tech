@@ -113,3 +113,11 @@ The advisory also coined the operating rule this note endorses: keep **only day-
 - [Value for Value](/kb/value-for-value/) — NWC Provider is the extension that turns LNbits into a Nostr Wallet Connect service
 - [Cashu and Chaumian Ecash](/kb/cashu-ecash/) — the other way to give customers a spendable balance without a custodian
 - [P2P Markets over Nostr and Lightning](/kb/p2p-markets-nostr-lightning/) — where merchant tools meet P2P trade protocols
+
+## Primary sources
+
+- [LNbits documentation](https://docs.lnbits.com/)
+- [LNbits extensions index](https://docs.lnbits.com/extensions/)
+- [arcbtc/LNURLPoS on GitHub](https://github.com/arcbtc/LNURLPoS)
+- [LNPoS web installer](https://lnpos.lnbits.com/)
+- [LNbits news (security updates)](https://news.lnbits.com/)

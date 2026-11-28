@@ -154,7 +154,7 @@ Wi-Fi scanning is throttled and permission-gated, and the throttling numbers are
 
 ## The SIM, the eSIM, and the idea of a burner phone
 
-The gap this note closes is not just "turn on some settings". Most readers have never asked what their SIM card knows about them, and the answer is more than the phone number.
+The point of this note is not just "turn on some settings". Most readers have never asked what their SIM card knows about them, and the answer is more than the phone number.
 
 ### Real-name registration is now the norm
 

@@ -27,7 +27,7 @@ Quoted from the ePrint `og:description` fetched 2026-10-21 (page `article:modifi
 
 > ESCAPE radically reduces end-to-end latency to under a second for 1-8 TiB database sizes and 8-16 KiB entries, achieving up to two orders of magnitude lower bandwidth and up to three orders of magnitude lower computation than state-of-the-art PIR.
 
-The September vault reading of this paper was "2× lower bandwidth / 3× lower compute". That sentence is not what the live abstract says. This note does not retract the older figure — the PDF tables were not re-extracted on 2026-10-21 — but the live abstract is the orders-of-magnitude wording above. Comparisons named in the repository README are lattice PIR (SimplePIR, InsPIRe, VIA) and online-offline PIR (Piano, RMS).
+An earlier reading of this paper was "2× lower bandwidth / 3× lower compute". That sentence is not what the live abstract says. This note does not retract the older figure — the PDF tables were not re-extracted on 2026-10-21 — but the live abstract is the orders-of-magnitude wording above. Comparisons named in the repository README are lattice PIR (SimplePIR, InsPIRe, VIA) and online-offline PIR (Piano, RMS).
 
 ## Implementation
 

@@ -3,6 +3,7 @@ title: "Duress and Plausible Deniability"
 slug: duress-and-plausible-deniability
 type: deep-dive
 pillars: ["endpoint"]
+readiness: usable
 description: "Hidden volumes and duress PINs are not the same thing: what VeraCrypt deniability proves, what phone wipe PINs do, and where each fails."
 dek: "Two different features that get called \"deniability\". One is a data structure that hides the existence of a hidden volume inside another encrypted volume. The other is a PIN on a phone that destroys the phone. Readers over-trust both."
 updated: 2026-11-13
@@ -166,15 +167,15 @@ The honest conclusion of everything above is that deniability is a weak control 
 
 ## Primary sources
 
-- VeraCrypt, "Hidden Volume", "Plausible Deniability", "Security Requirements and Precautions Pertaining to Hidden Volumes", "Data Leaks" and "FAQ" — veracrypt.io/en/
+- VeraCrypt, "Hidden Volume", "Plausible Deniability", "Security Requirements and Precautions Pertaining to Hidden Volumes", "Data Leaks" and "FAQ" — [veracrypt.io](https://veracrypt.io/en/Plausible%20Deniability.html)
 - Czeskis, St. Hilaire, Koscher, Gribble, Kohno, Schneier, "Defeating Encrypted and Deniable File Systems: TrueCrypt v5.1a and the Case of the Tattling OS and Applications", USENIX Security 2008.
 - Kedziora, Chow, Susilo, "Threat Models for Analyzing Plausible Deniability of Deniable File Systems", Journal of Software Networking 241–264, 2017.
-- Anzuoni, Gagliardoni, "Shufflecake: Plausible Deniability for Multiple Hidden Filesystems on Linux", ePrint 2023/1529, ACM CCS 2023.
+- Anzuoni, Gagliardoni, "Shufflecake: Plausible Deniability for Multiple Hidden Filesystems on Linux", [ePrint 2023/1529](https://eprint.iacr.org/2023/1529), ACM CCS 2023.
 - Peters, Gondree, Peterson, "DEFY: A Deniable, Encrypted File System for Log-Structured Storage", NDSS 2015.
 - Fraunhofer Institute for Secure Information Technology, "Security Evaluation of VeraCrypt", prepared for the German Federal Office for Information Security, 2020.
-- cryptsetup FAQ, section 5.18 "What about Plausible Deniability?" — gitlab.com/cryptsetup/cryptsetup.
-- GrapheneOS, "Features overview" (duress PIN/password; auto-reboot; memory zeroing) — grapheneos.org/features.
+- cryptsetup FAQ, section 5.18 "What about Plausible Deniability?" — [cryptsetup FAQ on GitLab](https://gitlab.com/cryptsetup/cryptsetup/-/wikis/FrequentlyAskedQuestions).
+- GrapheneOS, "Features overview" (duress PIN/password; auto-reboot; memory zeroing) — [grapheneos.org/features](https://grapheneos.org/features).
 - Terzian, "Forced Decryption as a Foregone Conclusion", California Law Review Circuit, 2015.
 - Price and Simonetti, "Defending Device Decryption Cases", NACDL The Champion, July 2019.
 - Sullivan, "Compelled Decryption in the Military Justice System", 230 Military Law Review 1.
-- BlueWallet documentation, "Plausible Deniability - Duress" — bluewallet.io/docs/plausible-deniability.
+- BlueWallet documentation, "Plausible Deniability - Duress" — [bluewallet.io/docs/plausible-deniability](https://bluewallet.io/docs/plausible-deniability/).

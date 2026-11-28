@@ -306,8 +306,8 @@ ICANN published the 2026 round on 7 October (1,615 applications). Full table: [D
 | [Slashtags](/kb/slashtags/) | Hyperswarm DHT | Custom | None | Historical | Superseded by Pubky Core; design pattern lives on |
 | [Mesh & Off-Grid Naming](/kb/mesh-naming/) (Yggdrasil) | Encrypted IPv6 overlay | 200::/8 / 300::/8 (IPv6) | None | Experimental | v0.5.12 Dec 2024; embedded Go library |
 | [Mesh & Off-Grid Naming](/kb/mesh-naming/) (cjdns) | DHT-routed IPv6 overlay | fc00::/8 (IPv6) | None | Maintenance-mode | Hyperboria community; cryptoAuth |
-| [Mesh & Off-Grid Naming](/kb/mesh-naming/) (Briar) | Local petname + transport fallback | Local petname | None | Mature | Briar 1.5.17 Mar 2026; Desktop 0.6.0-beta 2026 |
-| [Unstoppable Domains](/kb/unstoppable-domains/) | Blockchain + company | .crypto, .wallet, .x, .bitcoin, … | Company + ICANN | Cautionary | 4.6M+ names; takedown patent filed 2024, published 2025 |
+| [Mesh & Off-Grid Naming](/kb/mesh-naming/) (Briar) | Local petname + transport fallback | Local petname | None | Maintenance mode (Jul 2026) | Briar 1.5.24 Oct 2026; Desktop 0.6.5 beta |
+| [Unstoppable Domains](/kb/unstoppable-domains/) | Blockchain + company | .crypto, .wallet, .x, .bitcoin, … | Company + ICANN | Cautionary | 4.6M+ names; takedown patent filed 2024, published 2025; skipped the 2026 ICANN round |
 
 ## Evidence at a glance
 
@@ -342,7 +342,7 @@ ICANN published the 2026 round on 7 October (1,615 applications). Full table: [D
 | "[Unstoppable Domains](/kb/unstoppable-domains/) 'Deactivation of decentralized domains' patent filed Feb 2024, published Aug 2025 | Domain Name Wire, Sept 2 2025 | Major Web3 domain company files patent for takedown mechanism; explicit contradiction of "unstoppable" branding |
 | Oxford Info Labs + AFNIC blockchain domains study | oxil.uk 2025 mapping report | 31 blockchain domain providers studied; only Freename and Unstoppable Domains are ICANN-accredited; blockchain domains = 0.5% of total DNS in Q4 2023 |
 | Yggdrasil `yggdrasil-go` v0.5.12 (Dec 18 2024) | pkg.go.dev deps.dev 2025-11-30 | Reference Go implementation current; embedded Go library released 2024 |
-| Briar 1.5.17 (Mar 12 2026), Briar Desktop 0.6.0-beta (2026) | briarproject.org front page | Active Briar development; Bluetooth/Wi-Fi/Tor transport stack |
+| Briar 1.5.24 (2026-10-30), Briar Desktop 0.6.5 beta | [Briar maintenance-mode announcement, 9 July 2026](https://briarproject.org/news/2026-maintenance-mode/) | Maintenance mode since 9 July 2026: dependency and security updates only; Bluetooth/Wi-Fi/Tor transport stack |
 | Slashtags → Pubky Core transition | slashtags.to redirects to Pubky Core; UD synonyms | Slashtags is formally superseded; PKARR is the modern primitive |
 
 ## Trade-offs

@@ -79,7 +79,7 @@ Not TEE-based at all: homomorphic encryption, secure multi-party computation, or
 
 Run the model on the user's own hardware: Apple Neural Engine, Qualcomm Hexagon, local llama.cpp on M-series or 5090. No confidentiality problem because the user is the trusted party.
 
-- Gold standard for privacy when the model fits. Always ask "can this run locally?" before reaching for a TEE.
+- Gold standard for privacy when the model fits. Always ask "can this update locally?" before reaching for a TEE.
 - See [Overview - Confidential Computing](/kb/confidential-computing/) §Use Cases.
 
 ## Production and near-production systems

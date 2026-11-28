@@ -15,7 +15,7 @@ tags: ["financial", "privacy", "self-custody", "threat-model"]
 related: ["stablecoins-and-sovereignty", "legal-exposure-parallel-economy", "bitcoin-self-custody"]
 ---
 
-The gap this note fills is the one the site's `stablecoins-and-sovereignty` entry kept thin: **issuer freezes need concrete detail.** Not "centralization is a risk" — the actual mechanism, the actual contractual language, the actual numbers, and the actual regulatory floor.
+This note goes deeper than [Stablecoins and Sovereignty](/kb/stablecoins-and-sovereignty/) on one point: **issuer freezes need concrete detail.** Not "centralization is a risk" — the actual mechanism, the actual contractual language, the actual numbers, and the actual regulatory floor.
 
 The short version. A stablecoin is not a bank deposit, not crypto in the Bitcoin sense, and not self-custody in the way a hardware wallet is self-custody. It is a **claim on a private company** that the company can cancel, at its discretion, in a way that no on-chain mechanism can undo. The tokens are bearer instruments against a balance sheet you do not hold and cannot audit in real time. Everything else in this note is the detail behind that sentence.
 

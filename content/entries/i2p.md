@@ -234,7 +234,7 @@ See [Mix Networks Friday — October 23 2026 Weekly Update](/briefings/mix-netwo
 
 2.14.0 remains the latest tag. No 2.15.0 target in the master history head. The new fact is [i2p#180](https://github.com/i2p/i2p.i2p/issues/180) (closed 2026-10-23T14:23:25Z): on 2.12.0–2.14.0, an outbound NTCP2 connection to a peer advertising `pq=3|4|5` never completes, because `OutboundNTCP2State` still uses non-PQ message sizes. The issue titles this as proposal 169. That supersedes the "NTCP2 PQ in production" sentence higher in this file for the **outbound** handshake. It is a connectivity failure, not a claim this note can make about confidentiality of sessions that do complete.
 
-The fix is commit `52456c82` (2026-10-25) and the master history.txt line the same day. [CoreVersion.java](https://raw.githubusercontent.com/i2p/i2p.i2p/master/core/java/src/net/i2p/CoreVersion.java) is still `2.14.0` / API `0.9.71`. A download of the release tag does not include the fix. SSU2-PQ is still absent from release notes. Proposal-169 spec URLs 404'd this run.
+The fix is commit `52456c82` (2026-10-25) and the master history.txt line the same day. [CoreVersion.java](https://raw.githubusercontent.com/i2p/i2p.i2p/master/core/java/src/net/i2p/CoreVersion.java) is still `2.14.0` / API `0.9.71`. A download of the release tag does not include the fix. SSU2-PQ is still absent from release notes. Proposal-169 spec URLs 404'd this update.
 
 i2pd remains 3.0.0. No Java follow-up for SAM 3.3 or offline LeaseSet keys in this window's commit subjects.
 

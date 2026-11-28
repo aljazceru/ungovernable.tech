@@ -174,3 +174,12 @@ The pragmatic stack for a small group: a hackerspace-style physical or online-ve
 - [Inheritance and Dead Man's Switches](/guides/inheritance-and-dead-mans-switches/) — succession for parallel institutions
 - [Accepting Bitcoin In Person](/guides/accepting-bitcoin-in-person/) — the retail edge of the parallel economy
 - [Legal Exposure of the Parallel Economy](/kb/legal-exposure-parallel-economy/) — the enforcement record in detail
+
+## Primary sources
+
+- [Konkin, New Libertarian Manifesto](https://theanarchistlibrary.org/library/samuel-edward-konkin-iii-new-libertarian-manifesto)
+- [Paralelni Polis on the Hackerspaces wiki](https://wiki.hackerspaces.org/Paralelni_Polis)
+- [ICA: Cooperative identity](https://www.ica.coop/en/cooperatives/cooperative-identity)
+- [ICA: Facts and figures](https://www.ica.coop/en/cooperatives/facts-and-figures)
+- [MONDRAGON Corporation](https://www.mondragon-corporation.com/en/)
+- [Platform Cooperativism Consortium](https://platform.coop/)

@@ -140,7 +140,7 @@ NIP-17 + NIP-59 is a three-layer envelope: unsigned rumor → kind-13 seal (encr
 
 ### Relay-side censorship and the NIP-17 recipient tag
 
-The gap row this note discharges flagged "relay censorship and the NIP-17 recipient tag". The concrete mechanics:
+The concern is "relay censorship and the NIP-17 recipient tag". The concrete mechanics:
 
 - A relay can refuse to store your kind-10002 or kind-10050 lists (write policy), breaking discovery of your outbox — the mitigation is spreading those lists to many relays, which both NIP-65 and NIP-17 instruct clients to do.
 - A relay hosting your DM inbox can silently drop kind-1059 events addressed to you (censorship of receipt). You cannot detect this directly — no read receipts exist. Mitigations: run your own inbox relay (the sovereign option), or use two independent inbox relays and compare delivery.

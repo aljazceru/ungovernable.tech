@@ -276,3 +276,9 @@ In several jurisdictions, possession or use of radio equipment requires a permit
 | Ofcom CB consultation — UK-only channels 27.60125–27.99125 MHz plus CEPT 26.965–27.405; IR 2027 conditions | ofcom.org.uk | 2026-11-18 | The two-band UK CB plan and its type-approval condition |
 | DMR Association / vendor docs — Tier I is the licence-free 0.5 W PMR446 tier; optional ARC4 / DES / AES over-the-air encryption | dmrassociation.org; Hytera EU | 2026-11-18 | The one encryption option in the family and its limits (vendor secondary) |
 | 47 CFR 95.2763 / 95.2767 / 95.2731 / 95.2733 / 95.2707 — MURS five VHF channels, 2 W, no repeaters or store-and-forward, no airborne use | eCFR Part 95 Subpart J | 2026-11-18 | The fifth US personal service, for completeness |
+
+## Primary sources
+
+- [47 CFR Part 95 (Personal Radio Services), eCFR](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-95)
+- [47 CFR Part 95 Subpart B (FRS), eCFR](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-95/subpart-B)
+- [47 CFR Part 95 Subpart D (CB), eCFR](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-95/subpart-D)

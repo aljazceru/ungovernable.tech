@@ -5,7 +5,7 @@ type: deep-dive
 pillars: ["naming"]
 readiness: usable
 description: "Handshake replaces the DNS root zone with a permissionless blockchain auction of top-level domains: how it works, how to resolve names, and its adoption."
-dek: "The most ambitious decentralized naming project: replace the DNS root zone itself with a permissionless blockchain. Niche in adoption, distinctive in design, and architecturally relevant beyond its market footprint. As of August 2026: post-halving landscape (block reward halved Jul 22, 1000 HNS/block), Namecheap exited all HNS TLD support (Jun 10), token down 99.8% from ATH ($0.85 → ~$0.002), 62% weekly bounce from ATL on low volume. Community views the halving + infrastructure exits as opportunity for decentralization, but the browser integration gap remains the fundamental barrier."
+dek: "The most ambitious decentralized naming project: replace the DNS root zone itself with a permissionless blockchain. Niche in adoption, distinctive in design, and architecturally relevant beyond its market footprint."
 updated: 2026-10-25
 created: 2026-04-25
 origin: vault

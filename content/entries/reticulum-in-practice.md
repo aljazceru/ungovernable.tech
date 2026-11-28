@@ -215,7 +215,7 @@ Limits:
 | Ratchets are optional, 32 extra announce bytes, 30-minute minimum rotation, 30-day peer memory | `RNS/Destination.py`, `RNS/Identity.py` in the 1.5.5 tree | Tree of tag 1.5.5 | Forward secrecy is not one switch |
 | Propagation nodes peer and sync by default; `lxmd -p` is the daemon | LXMF README and `lxmd --help` as published on GitHub | Page read 2026-11-05; tag 1.2.0 | Store-and-forward is optional infrastructure you run |
 | Stamps are HKDF workblocks plus a hash-cost search | `LXMF/LXStamper.py` at tag 1.2.0 | 2026-09-30 | Anti-spam, not anonymity |
-| Sideband 2.2.0 platforms are Android, Linux, macOS, Windows; bundles LXST 0.5.4 | Sideband README and 2.2.0 release notes | 2026-10-01 | Corrects the older vault claim of an iOS Sideband |
+| Sideband 2.2.0 platforms are Android, Linux, macOS, Windows; bundles LXST 0.5.4 | Sideband README and 2.2.0 release notes | 2026-10-01 | Corrects an earlier claim of an iOS Sideband |
 | MeshChat v2.4.0 pins RNS 1.3.7 and LXMF 1.0.1 | MeshChat v2.4.0 release notes | 2026-07-06 | Do not assume client interoperability at the voice layer |
 | RNode is raw LoRa, firmware 1.86, listed boards as in the hardware chapter | RNode 1.86 release; *Communications Hardware*, manual 1.5.5 | Firmware 2026-04-24; manual 2026-09-29 | Hardware path, and the gap between tag and later repo pushes |
 | No external audit stated by the LXMF authors | LXMF README, Caveat Emptor | Page read 2026-11-05 | `audits: none` |

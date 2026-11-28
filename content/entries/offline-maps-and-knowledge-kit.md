@@ -73,7 +73,7 @@ Wikipedia comes in three sizes, and the publisher's own definitions are the ones
 
 The published percentages reproduce from the sizes: 13 GB is 89% below 119 GB and 49 GB is 59% below it. The middle of the range is where most groups should sit. Two smaller cuts exist for the same reason: `wikipedia_en_top_maxi_2026-09.zim` at 6.5 GB and `wikipedia_en_100_2026-08.zim` at 318 MB.
 
-**The medical reference the gap asked about is a topical ZIM, not a Wikipedia-wide file.** `wikipedia_en_medicine` is published in the same three variants: mini 166 MB, nopic 1.0 GB, maxi 1.7 GB (2026-10 builds). At 166 MB it is the single most useful thing in this note for a group that expects injuries, and it fits on a phone.
+**The medical reference is a topical ZIM, not a Wikipedia-wide file.** `wikipedia_en_medicine` is published in the same three variants: mini 166 MB, nopic 1.0 GB, maxi 1.7 GB (2026-10 builds). At 166 MB it is the single most useful thing in this note for a group that expects injuries, and it fits on a phone.
 
 Other archives worth pulling, with the sizes the directory listed on 2026-11-15:
 

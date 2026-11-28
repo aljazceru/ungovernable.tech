@@ -5,7 +5,7 @@ type: deep-dive
 pillars: ["money"]
 readiness: experimental
 description: "Payjoin (BIP 78 and 77) and Ark compared: two ways to pay in Bitcoin that are not a simple one-input spend, with their privacy and trust limits."
-dek: "Two ways to pay in Bitcoin that are not \"one person spends, one person receives\": a two-party (now multiparty) protocol that folds the receiver's own inputs into the payment, and a layer 2 built on shared UTXOs rather than channels. Facts below were read on 2026-11-15 from BIP 78 and BIP 77 in the `bitcoin/bips` repository, the Payjoin Dev Kit release feed, the `joinmarket-clientserver` v0.9.12 release notes and archive banner, the `joinmarket-ng` tag feed, the Wasabi Wallet v2.8.5 release notes, joinstr.xyz and the GitLab and GitHub repositories it links, ark-protocol.org, docs.second.tech, the `arkade-os` GitHub organisation, and Bitcoin Optech's payjoin topic page. Not legal advice. Not investment advice."
+dek: "Two ways to pay in Bitcoin that are not \"one person spends, one person receives\": a two-party (now multiparty) protocol that folds the receiver's own inputs into the payment, and a layer 2 built on shared UTXOs rather than channels. Not legal advice. Not investment advice."
 updated: 2026-11-15
 created: 2026-11-15
 origin: vault

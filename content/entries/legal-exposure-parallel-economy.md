@@ -4,7 +4,7 @@ slug: legal-exposure-parallel-economy
 type: explainer
 pillars: ["money"]
 description: "Where the AML and tax rules bind people trading outside regulated finance, what has been enforced and what each observer can see. Not legal advice."
-dek: "Anyone trading value outside the regulated financial system is subject to two regimes at once: an AML regime that makes the plumbing a crime scene, and a tax regime that makes the plumbing a reporting source. This note maps who the rules bind, where they bind, what has actually been enforced as of 2026-11-27, and what is visible to which observer. It is not legal advice; jurisdictions differ and enforcement is discretionary."
+dek: "Anyone trading value outside the regulated financial system is subject to two regimes at once: an AML regime that makes the plumbing a crime scene, and a tax regime that makes the plumbing a reporting source."
 updated: 2026-11-27
 created: 2026-11-27
 origin: vault

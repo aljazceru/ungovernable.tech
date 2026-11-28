@@ -106,7 +106,7 @@ Six independent audits since 2013, all published in full, plus a seventh in 2024
 
 ## The 2026 audit: LLMs as the adversary
 
-The 30 July 2026 ISGroup report, "What Can an Attacker Find With an LLM?", is the most methodologically interesting document in the whistleblowing-software space, and this library should record it carefully.
+The 30 July 2026 ISGroup report, "What Can an Attacker Find With an LLM?", is the most methodologically interesting document in the whistleblowing-software space, and worth reading in full.
 
 **The premise.** Classical source-code auditing models a particular opponent: an expert, working by hand, bounded by time. ISGroup's engagement measured a second figure — an adversary whose capacity to read and reason about code is rented through commercial LLMs, who can hold an entire repository in view at once and iterate across dozens of vulnerability classes for the cost of a modest cloud bill. The assumed attacker has nothing an ordinary member of the public lacks: full read access to a public repository, an account with a frontier-model provider, time measured in hours to days, and a budget measured in API usage.
 
@@ -209,9 +209,9 @@ The honest summary: **SecureDrop buys separation with hardware and operational l
 | Users matrix, anonymity matrix, communication-security matrix, identity-disclosure matrix, data-security matrix | docs.globaleaks.org/en/stable/technical/security/threat-model.html | Current | The project's own trust model |
 | No metadata stripping by default; mat2 recommended; print-and-hand advice | same | Current | Metadata stance |
 | Reverse proxies discouraged; advanced traffic analysis not mitigated | same | Current | Documented limits |
-| SealedBox / SecretBox / SecretStream; Argon2id 128 MB, 1 s; per-user and per-report keys; 16-digit receipt | docs.globaaks.org/en/stable/technical/security/encryption-protocol.html | Current | Encryption design |
+| SealedBox / SecretBox / SecretStream; Argon2id 128 MB, 1 s; per-user and per-report keys; 16-digit receipt | docs.globaleaks.org/en/stable/technical/security/encryption-protocol.html | Current | Encryption design |
 | Key recovery key; optional key escrow, with the project advising against it for recipient-only access | same | Current | Key-management trade-off |
-| No cookies; 256-bit session ID in X-Session header; 30-minute timeout; DPoP binding per RFC 9449 | docs.globaaks.org/en/stable/technical/security/application-security.html | Current | Session design and hardening |
+| No cookies; 256-bit session ID in X-Session header; 30-minute timeout; DPoP binding per RFC 9449 | docs.globaleaks.org/en/stable/technical/security/application-security.html | Current | Session design and hardening |
 | Argon2 passwords 16 iterations / 128 MB; TOTP RFC 6238; 60-second failed-login slowdown; hashcash PoW Argon2id 1 iteration / 1 MB; 5 req/s | same | Current | Authentication and DoS controls |
 | SQLite hardening: secure_delete, auto_vacuum FULL, trusted_schema OFF, DEFENSIVE ON, triggers/views off | same | Current | Storage hardening |
 | Client-side voice vocoder; best-effort against strong adversaries | same | Current | Voice anonymisation limits |
@@ -226,11 +226,11 @@ The honest summary: **SecureDrop buys separation with hardware and operational l
 
 ## Primary sources
 
-- GlobaLeaks project documentation — docs.globaleaks.org (stable): threat model, application security, encryption protocol, features, roadmap, security audits.
-- GlobaLeaks CHANGELOG — raw.githubusercontent.com/globaleaks/globaleaks-whistleblowing-software/stable/CHANGELOG.
-- ISGroup, "What Can an Attacker Find With an LLM? An LLM-Assisted Source-Code Review of GlobaLeaks Whistleblowing Software", version 1.0, public release, 30 July 2026 — globaleaks.org/docs/pt/2026-isgroup.pdf.
-- Radically Open Security, "Penetration Test Report — GlobaLeaks", for Open Technology Fund, 13 December 2019 — globaleaks.org/docs/pt/2019-radicallyopensecurity.pdf.
-- Radically Open Security, "Penetration Test Report — GlobaLeaks", 18 August 2022 — globaleaks.org/docs/pt/2022-radicallyopensecurity.pdf.
-- GlobaLeaks home page and anti-corruption use-case page — globaleaks.org.
+- GlobaLeaks project documentation — [docs.globaleaks.org](https://docs.globaleaks.org/en/stable/) (stable): threat model, application security, encryption protocol, features, roadmap, security audits.
+- GlobaLeaks CHANGELOG — [CHANGELOG on GitHub](https://github.com/globaleaks/globaleaks-whistleblowing-software/blob/stable/CHANGELOG).
+- ISGroup, "What Can an Attacker Find With an LLM? An LLM-Assisted Source-Code Review of GlobaLeaks Whistleblowing Software", version 1.0, public release, 30 July 2026 — [globaleaks.org/docs/pt/2026-isgroup.pdf](https://www.globaleaks.org/docs/pt/2026-isgroup.pdf).
+- Radically Open Security, "Penetration Test Report — GlobaLeaks", for Open Technology Fund, 13 December 2019 — [globaleaks.org/docs/pt/2019-radicallyopensecurity.pdf](https://www.globaleaks.org/docs/pt/2019-radicallyopensecurity.pdf).
+- Radically Open Security, "Penetration Test Report — GlobaLeaks", 18 August 2022 — [globaleaks.org/docs/pt/2022-radicallyopensecurity.pdf](https://www.globaleaks.org/docs/pt/2022-radicallyopensecurity.pdf).
+- GlobaLeaks home page and anti-corruption use-case page — [globaleaks.org](https://www.globaleaks.org/).
 - European Commission, Interoperable Europe portal, "GlobaLeaks empowers whistleblowers".
-- Freedom of the Press Foundation, SecureDrop documentation, "Hardware" — docs.securedrop.org.
+- Freedom of the Press Foundation, SecureDrop documentation, "Hardware" — [docs.securedrop.org](https://docs.securedrop.org/en/stable/).

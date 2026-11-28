@@ -156,7 +156,7 @@ GPU acceleration (Cysic, Ingonyama) reduces these by 10-50x for supported pipeli
 | GPT-2 | 512 tokens | 7.6 min | 1.3 s | 10.7 MiB | 67 tokens/min |
 | Gemma 3 | 512 tokens | 19 min | 4.3 s | 27 MiB | 27 tokens/min |
 
-24-core / 504 GB CPU server, single machine. Distributed proving scales throughput to 1855 tokens/min per the ePrint paper. See the Currency section.
+24-core / 504 GB CPU server, single machine. These throughputs (512 tokens divided by prove time) are lower than the headline 174 and 86 tokens/min in the ePrint abstract, and the sources do not state a common configuration, so do not mix the two sets of figures. Distributed proving scales throughput to 1855 tokens/min per the ePrint paper. See the Currency section.
 
 ## Trade-offs
 

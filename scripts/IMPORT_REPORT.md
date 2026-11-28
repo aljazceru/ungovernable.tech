@@ -40,7 +40,7 @@ Re-running the importer refreshes this file.
 ### By readiness
 
 - battle-tested: 16
-- usable: 66
+- usable: 67
 - experimental: 34
 - research: 9
 - historical: 2
@@ -51,19 +51,9 @@ Re-running the importer refreshes this file.
 Vault links with no site target; rendered as plain text (0 occurrences).
 
 
-## Synthesised descriptions (1)
+## Synthesised descriptions (0)
 
 Entries whose meta description could not be taken verbatim from the dek (first sentence too long or too short; cut at a clause boundary instead):
 
-- PIR Wednesday — October 28 2026 Weekly Update (2026-10-28)
 
-## Entries with no external links in the body (8)
-
-- Accepting Bitcoin In Person
-- Bitcoin Contracts and Escrow
-- Documenting Abuses
-- Duress and Plausible Deniability
-- GlobaLeaks
-- LNbits
-- License-Free Radio: FRS, GMRS, PMR446 and CB
-- Parallel Polis and Agorism
+## Entries with no external links in the body (0)

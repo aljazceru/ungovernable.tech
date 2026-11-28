@@ -5,7 +5,7 @@ type: threat-model
 pillars: ["mesh", "endpoint"]
 readiness: cautionary
 description: "Starlink and other LEO broadband as a lifeline and a liability: terminal location records, billing, per-terminal and regional shutoff, and compelled access."
-dek: "Low-Earth-orbit broadband is the only way to get the real internet when the ground network is gone — and it is also the most legible service in the off-grid world. Starlink keeps a physical record of where every dish on earth is, bills it, can switch it off per-terminal, and can be compelled to switch it off per-region. This note is the honest accounting: what the service actually is, what the operator can do to you, and what the hardware's own attack surface looks like. For the one-way broadcast picture, see Satellite Datacasting."
+dek: "Low-Earth-orbit broadband is the only way to get the real internet when the ground network is gone — and it is also the most legible service in the off-grid world. Starlink keeps a physical record of where every dish on earth is, bills it, can switch it off per-terminal, and can be compelled to switch it off per-region."
 updated: 2026-11-19
 created: 2026-11-19
 origin: vault

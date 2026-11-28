@@ -58,6 +58,21 @@ VAULT_LANG = [
     ("vault's", "library's"),
 ]
 
+# Raw vault phrases where "the vault" means something else (Tella's vault, the
+# Keep vault, a password vault) or where the sentence is authoring voice. Applied
+# BEFORE VAULT_LANG so the blind substitution cannot garble them.
+PRE_SCRUB = [
+    ('This is the vault guide for capturing', 'This guide covers capturing'),
+    ('worth naming in a vault that prizes sovereign infrastructure', 'worth naming for a site that prizes sovereign infrastructure'),
+    ('the vault is app-level, not OS-level', "Tella's vault is app-level, not OS-level"),
+    ('sidecars/manifests in the vault;', 'sidecars/manifests in your own offline backup;'),
+    ('the file, the vault, and the timer', 'the file, the key, and the timer'),
+    ('is the vault note for what a taken phone exposes', 'covers what a taken phone exposes'),
+    ('still recovers the vault', 'still recovers the Keep vault'),
+    ('Once an SSH key exists in the vault,', 'Once an SSH key exists in the Keep vault,'),
+    ('the gateway holds the vault as its own', 'the gateway holds the Keep vault as its own'),
+]
+
 # Vault process language that must not reach the site (gap IDs, backlog and
 # authoring notes). Regex, applied after VAULT_LANG, to body text only.
 _LEGAL_LINK = '[Legal Exposure of the Parallel Economy](/kb/legal-exposure-parallel-economy/)'
@@ -72,7 +87,39 @@ INTERNAL_PROSE = [
     (r"\(gap G26's future explainer covers it in detail\)", '(' + _LEGAL_LINK + ' covers it in detail)'),
     (r"- Gap G26's future explainer `legal-exposure-parallel-economy` \u2014", '- ' + _LEGAL_LINK + ' \u2014'),
     (r' Earlier vault notes recorded it as merged; that was wrong\.', ''),
+    (r' ?No backlog row is discharged\.', ''),
+    (r'\(last vault figure remains', '(the last figure remains'),
+    (r'earns a vault note', 'earns an entry'),
+    (r"The gap this note fills is the one the site's `stablecoins-and-sovereignty` entry kept thin:",
+     'This note goes deeper than [Stablecoins and Sovereignty](/kb/stablecoins-and-sovereignty/) on one point:'),
+    (r'The gap row this note discharges flagged ', 'The concern is '),
+    (r'The gap this note fills explicitly asked for a ', 'This section covers a '),
+    (r'The gap this note closes is not just ', 'The point of this note is not just '),
+    (r'The medical reference the gap asked about is', 'The medical reference is'),
+    (r'The September vault reading of this paper', 'An earlier reading of this paper'),
+    (r'The older vault line that MeshCore', 'The claim that MeshCore'),
+    (r'(?:the|an) (?:older|earlier) vault claim', 'an earlier claim'),
+    (r'not a vault conclusion', 'not our conclusion'),
+    (r'(September 30|Sep 23) vault (read|reading)', r'\1 \2'),
+    (r'\b([Pp]rior|[Ee]arlier) vault (entries|notes)', r'\1 \2'),
+    (r'corrects prior vault claim', 'corrects prior claim'),
+    (r'worth a vault page', 'worth its own page'),
+    (r'\*Vault note: this update', '*Note: this update'),
+    (r'and a Vault Correction', 'and a Correction'),
+    (r'and this library should record it carefully', 'and worth reading in full'),
+    (r"in the vault's 19 October read", 'in the 19 October read'),
 ]
+
+# "this run" is authoring voice in the research notes; the site calls it an update.
+def scrub_run(text):
+    text = re.sub(r"\bThis run\b", 'This update', text)
+    return re.sub(r"\bthis run\b", 'this update', text)
+
+# Anything matching this after scrubbing is an import failure, not a style nit.
+LEAK_GUARD = re.compile(
+    r'\bgap G\d+|\bbacklog G\d+|\bbacklog row\b|\bgap row\b|\bthe gap this note\b|\bthis run\b|\bThis run\b|'
+    r'\b(?:older|earlier|prior|Prior|Earlier|September|Sep \d+) vault (?:line|claim|read|reading|entries|notes?|conclusion|figure)\b|'
+    r"\bvault's\b|\bVault note:")
 
 WIKILINK = re.compile(r'\[\[([^\]]+?)\]\]')
 
@@ -90,7 +137,7 @@ WIKILINK_OVERRIDES = {
     'nostr-wot-extension': '/kb/nostr-web-of-trust/',
     'bunker 1.0.0': '/kb/remote-signing/',
     'ENS Foundation': '/kb/ens/',
-    'Cryptographic Agility': '/kb/hybrid-kem-migration/',
+    'Cryptographic Agility': '/guides/hybrid-kem-migration/',
     'nym.com/blog/nymvpn-network-upgrade': 'https://nym.com/blog/nymvpn-network-upgrade',
     'Identity': '/pillars/identity/',
     'Migration Plan — PQ Encryption for Existing Nostr-Clients': '/pillars/pqc/',
@@ -832,7 +879,8 @@ def vault_lang(s):
 
 DEK_PROCESS = re.compile(
     r'^Written \d{4}|Facts below were read|Versions below were read|was read on \d|'
-    r'This note is this library|from primary sources:')
+    r'This note is this library|from primary sources:|This is (?:the|this) (?:vault|library) guide|'
+    r'\bwas \d[\d,]* on \d{4}-')
 
 
 def tidy_dek(dek, first_para):
@@ -962,6 +1010,10 @@ def transform_body(body, index, drop_extra=None):
 
     # vault-internal language
     text = '\n'.join(lines)
+    for a, b in PRE_SCRUB:
+        text = text.replace(a, b)
+        if dek:
+            dek = dek.replace(a, b)
     for a, b in VAULT_LANG:
         text = text.replace(a, b)
     for rx, rep in INTERNAL_PROSE:
@@ -1120,6 +1172,14 @@ def briefing_description(body, window, date, log, key):
     if not first:
         first = title
     d = 'Weekly briefing for %s: %s' % (win, first)
+    if len(d) < 70 and tldr:
+        # headline too short to be a description: borrow the next sentence
+        for nxt in split_sentences(tldr)[1:3]:
+            nxt = re.sub(r'^[-*]\s*|^\d{1,2}\.\s+', '', nxt)
+            if len(d) + 1 + len(nxt) <= 160:
+                d += ' ' + nxt
+            if len(d) >= 70:
+                break
     if len(d) > 160:
         # trim the headline sentence at a word boundary
         room = 160 - len('Weekly briefing for %s: ' % win) - 1
@@ -1326,6 +1386,7 @@ def main():
         fm, raw = parse_note(vault.notes[path])
         body, dek, unresolved = transform_body(raw, index)
         body = re.sub(r'\b([Aa])s of this run\b', lambda m: ('A' if m.group(1) == 'A' else 'a') + 't last review', body)
+        body = scrub_run(body)
         unresolved_all.update(unresolved)
         title = clean_title(spec.get('title') or fm.get('title') or os.path.basename(path)[:-3])
         first_para = first_paragraph(body)
@@ -1333,7 +1394,7 @@ def main():
             dek = split_sentences(first_para)[0] if first_para else title
         if spec.get('dek'):
             dek = spec['dek']
-        elif spec['slug'] not in fixes:
+        elif not any(it['old'] in dek for it in fixes.get(spec['slug'], {}).get('replace', [])):
             dek = tidy_dek(dek, first_para)
         pool = [dek] + ([first_para] if plain_md(first_para) != plain_md(dek) else [])
         description = HAND_DESCRIPTIONS.get(spec['slug']) or \
@@ -1385,6 +1446,7 @@ def main():
         body = '\n\n'.join(
             p for p in re.split(r'\n\n+', body)
             if not re.search(r'\bthis run\b|\bcontract for this run\b', p))
+        body = scrub_run(body)
         window = fm.get('window')
         title = str(fm.get('title') or stem)
         desc_log = []
@@ -1462,6 +1524,16 @@ def main():
     state = {'vault_head': vault.head, 'entries': len(index.entries),
              'briefings': sum(stats['briefings'].values()),
              'glossary_terms': len(terms)}
+    leaks = []
+    for rel, content in sorted(writes.items()):
+        if rel.startswith(('content/entries/', 'content/briefings/')):
+            for m in LEAK_GUARD.finditer(content):
+                leaks.append('%s: %r' % (rel, content[max(0, m.start() - 40):m.end() + 40]))
+    if leaks:
+        print('WARN: internal vault language survived the scrub (extend PRE_SCRUB/INTERNAL_PROSE or add a vault fix):', file=sys.stderr)
+        for l in leaks[:40]:
+            print('  ' + l, file=sys.stderr)
+        return 1
     writes[os.path.join('scripts', 'vault_state.json')] = json.dumps(state, indent=2) + '\n'
 
     report = build_report(vmap, stats, unresolved_all, synthesized, no_sources,

@@ -113,3 +113,12 @@ The construction has passed through a decade of implementation reality: Suredbit
 - [Inheritance and Dead Man's Switches](/guides/inheritance-and-dead-mans-switches/) — the same relative-timelock primitives used for refund paths
 - [Value for Value](/kb/value-for-value/) — Lightning payment patterns without an escrow step
 - [Payjoin and Ark](/kb/payjoin-and-ark/) — shared-UTXO construction, a different shape of cooperative transaction
+
+## Primary sources
+
+- [Bitcoin Optech: Discreet Log Contracts](https://bitcoinops.org/en/topics/discreet-log-contracts/)
+- [Dryja, Discreet Log Contracts (paper)](https://adiabat.github.io/dlc.pdf)
+- [discreetlogcontracts/dlcspecs](https://github.com/discreetlogcontracts/dlcspecs)
+- [LND invoices.proto (hold invoices)](https://github.com/lightningnetwork/lnd/blob/master/lnrpc/invoicesrpc/invoices.proto)
+- [lnd PR #2022: hold invoices](https://github.com/lightningnetwork/lnd/pull/2022)
+- [BIP 11: M-of-N standard transactions](https://github.com/bitcoin/bips/blob/master/bip-0011.mediawiki)

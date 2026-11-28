@@ -5,7 +5,7 @@ type: deep-dive
 pillars: ["zk", "identity"]
 readiness: usable
 description: "Semaphore lets a member of a group send a signal, such as a vote, proving membership in zero knowledge without revealing which member they are."
-dek: "A small, focused ZK primitive: prove \"I am a member of this group, and here is a fresh signal\" without revealing which member you are. Built by Privacy & Scaling Explorations (PSE) at the Ethereum Foundation. The construction is two pieces — a Merkle inclusion proof of group membership and a nullifier that prevents the same identity from signaling twice on the same topic. Almost every \"anonymous voting\" or \"sybil-resistant pseudonym\" system on Ethereum traces back to Semaphore."
+dek: "A small, focused ZK primitive: prove \"I am a member of this group, and here is a fresh signal\" without revealing which member you are. Built by Privacy & Scaling Explorations (PSE) at the Ethereum Foundation."
 updated: 2026-10-25
 created: 2026-04-26
 origin: vault

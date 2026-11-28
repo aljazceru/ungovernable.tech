@@ -49,7 +49,7 @@ The Oxford Information Labs and AFNIC study examines blockchain-domain providers
 
 ## 2026 ICANN round
 
-On 26 August 2026 Matthew Gould said Unstoppable Domains would not file its web3 TLDs in the ICANN round and would refund buyers, as quoted in [The Defiant](https://thedefiant.io/news/nfts-and-web3/unstoppable-skips-icann-round-refunds-web3-domains). A February promise had named `.ZIL`, `.Crypto`, `.Wallet`, `.NFT`, `.Bitcoin` and `.DAO`. The 7 October 2026 [ICANN Reveal Day announcement](https://www.icann.org/en/announcements/details/icann-reveals-2026-round-applications-for-new-generic-top-level-domains-07-10-2026-en) lists no applicant named Unstoppable Domains or Gould in the vault's 19 October read of the applications export; the strings are either absent (`.zil`, `.x`) or contested among other registries.
+On 26 August 2026 Matthew Gould said Unstoppable Domains would not file its web3 TLDs in the ICANN round and would refund buyers, as quoted in [The Defiant](https://thedefiant.io/news/nfts-and-web3/unstoppable-skips-icann-round-refunds-web3-domains). A February promise had named `.ZIL`, `.Crypto`, `.Wallet`, `.NFT`, `.Bitcoin` and `.DAO`. The 7 October 2026 [ICANN Reveal Day announcement](https://www.icann.org/en/announcements/details/icann-reveals-2026-round-applications-for-new-generic-top-level-domains-07-10-2026-en) lists no applicant named Unstoppable Domains or Gould in the 19 October read of the applications export; the strings are either absent (`.zil`, `.x`) or contested among other registries.
 
 For a censorship-resistance assessment, inspect the current contracts, resolver path and client behavior. Marketing language, a token record and a patent filing each describe different parts of that assessment.
 
