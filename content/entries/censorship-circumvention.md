@@ -10,7 +10,7 @@ created: 2026-10-17
 origin: original
 level: intermediate
 time: "30 minutes"
-related: [pluggable-transports, outline, psiphon, wireguard, ooni, self-hosted-circumvention-server, using-tor-safely, tor, internet-shutdown-preparedness, map-censorship-resistance, decentralized-dns]
+related: [pluggable-transports, outline, psiphon, wireguard, ooni, self-hosted-circumvention-server, using-tor-safely, tor, internet-shutdown-preparedness, map-censorship-resistance, decentralized-dns, modern-anti-dpi-protocols]
 ---
 
 There is no single best circumvention tool. Each one is a disguise, and a disguise works only until the censor learns to see through it. The useful question is not "which app is best?" but "how is my network being censored right now, and what does that rule out?"

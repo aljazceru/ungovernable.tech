@@ -14,16 +14,16 @@ aliases: ["Cloud CC Comparison"]
 tags: ["cloud", "azure", "aws", "gcp", "oracle", "confidential-computing", "comparison"]
 ---
 
-State: early 2026. This space moves quarterly; verify before committing.
+State: November 2026. This space moves quarterly; verify before committing.
 
 ## Capability matrix
 
 | Capability                                           | Azure                              | AWS                                                                    | GCP                                              | Oracle OCI             | IBM Cloud              | Alibaba          |
 | ---------------------------------------------------- | ---------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------ | ---------------------- | ---------------------- | ---------------- |
 | **Intel SGX (app enclaves)**                         | DCsv3 (GA)                         | — (deprecated in cloud)                                                | —                                                | —                      | —                      | ECS ebmre6p (GA) |
-| **Intel TDX (CVM)**                                  | DCesv5 (GA)                        | Roadmap                                                                | c3-standard-* (TDX)                                    | —                      | LinuxONE-adjacent only | ECS g8i (GA)     |
+| **Intel TDX (CVM)**                                  | DCesv5 (GA)                        | Roadmap                                                                | c3-standard-* (TDX), c3-*-lssd (GA 2026-09-02), c4-standard-* (GA 2026-09-23) | —                      | LinuxONE-adjacent only | ECS g8i (GA)     |
 | **AMD SEV-SNP (CVM)**                                | DCasv5 / ECasv5 (GA)               | Selected M6a/C6a/R6a sizes; check tenancy and region requirements | N2D Milan (GA June 2024); C3D uses SEV (not SNP) | E5 (GA)                | — | ECS g7a (GA)     |
-| **NVIDIA H100 CC**                                   | NCC H100 v5 (GA)                   | — (roadmap)                                                            | A3 Confidential (preview as of late 2025)        | BM.GPU.H100.CC (GA)    | —                      | —                |
+| **NVIDIA H100 CC**                                   | NCC H100 v5 (GA)                   | — (roadmap; no NVIDIA CC SKU found in AWS docs 2026-09-12)            | A3 Confidential (GA 2025-07-31)                  | BM.GPU.H100.CC (GA)    | —                      | —                |
 | **Nitro Enclaves (non-DRAM-encrypted VM isolation)** | —                                  | Supported Nitro instance types, with exclusions                                               | —                                                | —                      | —                      | —                |
 | **Attestation service**                              | Microsoft Azure Attestation (MAA)  | KMS attestation conditions + Nitro attestation                         | Confidential Space attestation                   | OCI attestation (beta) | HPVS attestation       | Alibaba-specific |
 | **Key release service**                              | Azure Key Vault Secure Key Release | AWS KMS with attestation conditions                                    | GCP KMS + Confidential Space                     | OCI Vault              | HPCS                   | KMS              |
@@ -45,14 +45,22 @@ State: early 2026. This space moves quarterly; verify before committing.
 - Nitro Enclaves are AWS's in-house solution: isolated mini-VMs carved out of a parent EC2 instance, with signed attestation documents. Not encrypted DRAM. Isolation is hypervisor- and silicon-level via Nitro, not memory encryption. For many threat models this is enough because the Nitro hypervisor is smaller and more trusted than a general-purpose hypervisor, but it is a different model than SGX/TDX/SEV-SNP.
 - AWS documents SEV-SNP support for selected M6a, C6a and R6a configurations, with separate requirements for Shared, Dedicated Instance and Dedicated Host tenancy.
 - KMS plus Nitro attestation conditions is the cleanest KMS-gated-key pattern in the industry. A single IAM policy clause can enforce "only release key to enclave with PCR0=X."
-- No GA H100 CC yet. Watch Trainium and Inferentia; AWS is building in-house confidential accelerators.
+- **EC2 Instance Attestation** (announced at re:Invent 2025) brings attestation to the EC2 instance itself, not only to a Nitro Enclave carved out of it.
+- No GA H100 CC yet. **A search of AWS documentation on 2026-09-12 found no NVIDIA Confidential Computing SKU** — Nitro Enclaves pass no GPU through into an enclave at all, so tensors crossing PCIe into GPU memory stay outside the enclave boundary. That is a design property of Nitro, not a defect. Watch Trainium and Inferentia; AWS is building in-house confidential accelerators.
 
 ### Google Cloud
 
 - Pioneered public-cloud SEV-based Confidential VMs in 2020.
 - Confidential Space is a serverless-style product that packages a hardened Confidential VM, attestation, and workload identity federation to GCP APIs. A good default for multi-party computation and attested workloads.
-- GKE Confidential Nodes provides SNP nodes at scale; TDX is in preview.
-- A3 Confidential is the main offering for confidential LLM inference with H100 CC.
+- GKE Confidential Nodes provides SNP nodes at scale. **TDX is no longer preview**: `c3-standard-*` was GA in September 2024, `c3-standard-*-lssd` went GA on 2026-09-02, and `c4-standard-*` (6th Gen Intel Xeon) went GA on 2026-09-23.
+- **A3 Confidential is GA**, not preview — `a3-highgpu-1g` (Sapphire Rapids + Intel TDX + 1 NVIDIA H100) reached GA on 2025-07-31 after a Preview since 2025-04-25. It is available in three zones (europe-west4-c, us-central1-a, us-east5-a).
+- **A second GPU path opened in August 2026**: `g4-standard-48` went GA on 2026-08-07 with 5th Gen AMD EPYC Turin, AMD SEV, and 1 NVIDIA RTX PRO 6000 — a workstation-class Blackwell GPU under a confidential-VM host, in Preview from 2026-06-16. Confidential G4 VMs and Confidential GKE Nodes on the same hardware are in preview.
+- **Confidential Space on H100 is GA** (image 260400, 2026-04-29); **H100 with Intel Trust Authority attestation is GA** (image 260800, 2026-09-15), and ITA became an independent attestation verifier in image 260500 (2026-05-20). Confidential Space on Intel TDX (C3) went GA on 2025-03-31.
+- **Live migration is GA** on C3D-based Confidential VMs (2026-04-07) — planned hardware maintenance without interrupting workloads or exposing encrypted guest memory.
+- **TPU 8tx is the first cloud TPU with hardware-enforced confidential computing** (AMD announcement, 2026-11-09): 5th Gen AMD EPYC hosts, with AMD SEV extending protection from CPU memory across the PCIe path to the accelerator. This is the item that changes the "no confidential accelerator outside a GPU box" assumption.
+- **Apple Private Cloud Compute now runs on Google Cloud**, combining Intel TDX, NVIDIA Confidential Computing on Blackwell, the Titanium security architecture and a co-engineered open-source host stack.
+- Security bulletins to watch: GCP-2026-053 (Intel TDX firmware, 2026-08-11), GCP-2026-021 (AMD SEV-SNP, 2026-04-14), GCP-2026-008 (Intel TDX firmware, 2026-02-10). Also note the **v4 attestation report** change for SEV-SNP after the October 2025 firmware update — parsers built for v3 can break; `go-sev-guest` v0.14.0 or above is required.
+- Known issue: from August 2026, AMD SEV-SNP Confidential VMs may have longer boot times and performance changes from a guest kernel migration, expected to resolve by November 2026. AMD SEV and Intel TDX are unaffected.
 
 ### Oracle OCI
 

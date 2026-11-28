@@ -9,7 +9,7 @@ dek: "An exchange can avoid identity registration and still expose you through c
 updated: 2026-10-25
 created: 2026-10-25
 origin: original
-related: [bisq, robosats, bitcoin-self-custody, monero, lightning-network, coinjoin, silent-payments]
+related: [bisq, robosats, bitcoin-self-custody, monero, lightning-network, coinjoin, silent-payments, p2p-markets-nostr-lightning, legal-exposure-parallel-economy]
 tags: [bitcoin, peer-to-peer, exchanges, acquisition, privacy, comparison]
 ---
 

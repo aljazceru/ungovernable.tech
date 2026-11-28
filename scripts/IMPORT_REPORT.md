@@ -5,45 +5,46 @@ Re-running the importer refreshes this file.
 
 ## Counts
 
-- Entries: **150**
-- Briefings: **100**
+- Entries: **182**
+- Briefings: **115**
 - Glossary terms: **124**
 
 ### By pillar
 
-- anonymity: 17
-- circumvention: 2
-- messaging: 15
-- mesh: 14
-- naming: 15
-- identity: 27
-- money: 9
+- anonymity: 20
+- circumvention: 6
+- messaging: 16
+- mesh: 23
+- naming: 16
+- identity: 32
+- money: 19
 - storage: 7
-- compute: 15
-- confidential: 16
-- cryptography: 22
+- compute: 16
+- apps: 1
+- confidential: 17
+- cryptography: 23
 - zk: 13
 - pqc: 12
-- endpoint: 6
+- endpoint: 15
 
 ### By type
 
-- explainer: 40
-- deep-dive: 96
-- comparison: 1
-- threat-model: 2
-- guide: 2
+- explainer: 44
+- deep-dive: 109
+- comparison: 2
+- threat-model: 4
+- guide: 14
 - reference: 5
 - map: 4
 
 ### By readiness
 
-- battle-tested: 14
-- usable: 61
-- experimental: 29
-- research: 8
+- battle-tested: 16
+- usable: 67
+- experimental: 34
+- research: 9
 - historical: 2
-- cautionary: 3
+- cautionary: 5
 
 ## Unresolved wikilinks
 

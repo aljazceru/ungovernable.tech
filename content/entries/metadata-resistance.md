@@ -145,6 +145,43 @@ For ultra-high-stakes work (whistleblowing, journalism in repressive regimes), t
 | Hardware fingerprinting | Tails / amnesic systems |
 | Forced device unlock | Hidden volumes, duress wallets, plausible deniability |
 
+## Currency — 2026-11-21: SimpleX Trail of Bits audit, and current version anchors
+
+*Facts read 2026-11-21 from the `simplex-chat/simplex-chat` release feed and GitHub API, the SimpleX blog permalink dated 2026-11-21, simplex.chat, `session-foundation/session-desktop` releases, `session-foundation/session-android`, `waku-org/nwaku` releases, `briar/briar` tags, and the getsession.org FAQ.*
+
+### SimpleX: a new Trail of Bits audit, and a fix that demands an upgrade
+
+**SimpleX Chat v7.1.4 (published 2026-11-14T22:45:04Z)** is a security release, and the release notes are unusually direct: "New security audit by Trail of Bits! The report and our comments about fixes will be published soon… **Please ask your contacts to upgrade.**" The commit list includes a fix that reads as a security boundary rather than a crash: "core: accept group file chunks only from the member who sent the file (#8057)" — a group-file-chunk acceptance rule — plus "core: update simplexmq (prevent hanging on closed PostgreSQL store)" and a core protocol update to `simplexmq`.
+
+The permalink for the audit, `simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html`, is dated **2026-11-21** and is a placeholder page that states it is "To be published: Nov 21, 2026" and will cover three things: "the fixes in SimpleX Chat app — please upgrade to **v7.1.4+**, and ask your contacts to upgrade too"; "the new security audit of SimpleX Chat apps and SimpleX Network protocols by Trail of Bits"; and "our security process: how we manage security reports, **Anthropic's OSS Scanner**, and vulnerability disclosure process."
+
+This is the most significant currency event in this folder since the note was written, and it is a *privacy-protocol* audit rather than a chat-app audit — the SimpleX Network protocols are in scope, which is the part that carries the SMP server and XFTP server trust model described above.
+
+Two things a reader should note. First, this note's four-month-old claim that SimpleX is the most architecturally radical design still holds, and the audit's existence is evidence the project treats that architecture as something worth paying for. Second, the project's own homepage now carries usage figures that were not there in April: "**3M Downloads, 600K Monthly users**", "Tens of millions of messages delivered privately every day", and "More than 3 million people downloaded SimpleX apps." The roadmap block shows "2026: Scale to Large Communities", "Jun 2027: Sustainable Communities & Servers — Launching Community Credits", "Dec 2027: Make Your Communities Grow — Tools to promote your communities", with "the equity crowdfunding live" and a "Now 2026" marker. The `simplex-chat/simplex-chat` repository reads **19,729 stars**, pushed 2026-11-20.
+
+### Version anchors for the other designs in this note
+
+| Project | Current | Note |
+|---|---|---|
+| SimpleX Chat | **v7.1.4**, 2026-11-14 | Trail of Bits audit; 19,729 stars |
+| Session (desktop) | **v1.18.5**, 2026-11-19 | `session-foundation/session-desktop`, 617 stars |
+| Session (Android) | **1.33.9**, 2026-11-18 | `session-foundation/session-android`, 960 stars, pushed 2026-11-19 — actively maintained. The `oxen-io/session-android` repo is a **frozen legacy tree** (1,927 stars, last release 1.20.2 on 2024-10-14, last push 2025-03-20) and should not be cited as the current client |
+| Session (iOS) | `session-foundation/session-ios`, 180 stars, pushed 2026-11-19 | Active |
+| Waku | **v0.40.0**, 2026-11-13 (`waku-org/nwaku`, nightly the same day) | The "Status / Waku v2" section above is now a Nim implementation in `waku-org/nwaku`, 248 stars, pushed 2026-11-20 |
+| Briar | `briar/briar`, 722 stars, pushed 2026-11-20; newest tag `release-1.5.24` | Releases are tagged but the repo publishes no GitHub release objects, so tag dates — not release dates — are the available anchor |
+
+### One correction to the Session description
+
+The Session entry above says it "Uses onion requests through its service-node network." The current Session FAQ describes the routing differently and more precisely: messages travel "through a decentralised onion routing network similar to Tor (with a few key differences), using a system we call **onion requests**." The FAQ states the guarantee as: "Onion requests protect user privacy by ensuring that no single server ever knows a message's origin and destination." Two other facts from the same FAQ are worth carrying into this note:
+
+- **Session does not roll its own cryptography.** "Session uses Libsodium, a highly tested, widely used, and highly-regarded crypto library," and the answer to "Is Session rolling its own cryptography?" is a flat "No." The FAQ also states that contributors "are currently working on **Session Protocol V2**," whose plans "include support for post-quantum cryptography" and which will "re-implement perfect forward secrecy." So the PFS and PQ properties that this note's comparison table credits to Signal are, for Session, **planned rather than shipped** — a distinction the table does not currently draw.
+- Audits: the FAQ states that "Session's desktop, Android, and iOS clients have been audited by **Quarkslab**."
+- Local-at-rest protection: "Session allows users to encrypt their local Session database with a PIN code or password on Desktop."
+
+### What did not change
+
+The four structural claims in this note are untouched by any of the above, because they are architectural rather than versioned: SimpleX still has no user identifiers, only per-relationship queue IDs on SMP servers; Session still has no phone number and routes through onion requests; Cwtch is still Tor-v3-onion-only with blind untrusted queue nodes; and Briar still requires the peer to be reachable. The audits and version bumps change the risk surface, not the threat model.
+
 ## Primary sources
 
 - [SimpleX Messaging Protocol](https://github.com/simplex-chat/simplexmq/blob/master/protocol/simplex-messaging.md)

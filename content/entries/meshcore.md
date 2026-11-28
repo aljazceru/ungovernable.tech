@@ -9,7 +9,7 @@ dek: "Meshtastic's closest sibling: the same cheap LoRa radios, but only dedicat
 updated: 2026-10-23
 created: 2026-06-22
 origin: original
-related: [meshtastic, building-a-mesh, off-grid-networks, off-grid-messaging, reticulum, bitchat, internet-shutdown-preparedness, running-freedom-infrastructure]
+related: [meshtastic, building-a-mesh, off-grid-networks, off-grid-messaging, reticulum, bitchat, internet-shutdown-preparedness, running-freedom-infrastructure, lora-mesh-field-guide, off-grid-power-and-antennas]
 aliases: ["Mesh Core", "MeshCore LoRa"]
 tags: ["meshcore", "lora", "mesh", "off-grid", "deep-dive"]
 ---

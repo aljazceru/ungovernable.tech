@@ -150,6 +150,14 @@ Two or more independent TEEs (different vendors, e.g. TDX + SEV-SNP) must both a
 - Skipping collateral refresh. Yesterday's TCB info will not flag today's CVE.
 - Logging the quote. Quotes contain `report_data`; if that includes a session key, do not log it.
 
+## Currency (2026-11-10)
+
+GitHub releases, read 2026-11-10. No new TDX Module tag since the 2026-11-06 line in [TEE-Side-Channel-Attacks](/kb/tee-side-channel-attacks/): `TDX_MODULE_2.0.18` and `TDX_MODULE_1.5.34` are still the latest public tags, both published 2026-08-12.
+
+Intel [SGXDataCenterAttestationPrimitives](https://github.com/intel/SGXDataCenterAttestationPrimitives) latest release is `DCAP_1.27.1`, published 2026-08-11. The repo was last pushed 2026-10-19. The 1.27.1 notes say `mpa_registration_tool` no longer requires `/etc/environment`, also reads `/usr/etc/environment`, and that PCCS moved to the 1.27 package. This file previously named DCAP with no version.
+
+NVIDIA [nvtrust](https://github.com/NVIDIA/nvtrust) latest release is `2026.10.02.001`, published 2026-10-16. The repo was last pushed 2026-10-24. [NVIDIA-GPU-TEE](/kb/nvidia-gpu-tee/) links the repo and does not record that tag.
+
 ## Primary sources
 
 - [RFC 9334: Remote ATtestation procedureS Architecture](https://www.rfc-editor.org/rfc/rfc9334.html)

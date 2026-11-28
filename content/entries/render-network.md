@@ -6,13 +6,15 @@ pillars: ["compute"]
 readiness: usable
 description: "Render Network, a decentralized GPU rental market that grew from 3D rendering into AI compute: how jobs, nodes and payments work."
 dek: "The oldest decentralized GPU compute network. A Solana-based GPU rental market (RNDR token) that started as a rendering farm and expanded to AI/ML compute. Founded 2017, the original decentralized GPU primitive."
-updated: 2026-06-09
+updated: 2026-10-27
 created: 2026-04-28
 origin: vault
 source: "04-Decentralized-Compute/Render Network.md"
 aliases: ["Render Network", "RNDR", "OctaneRender"]
 tags: ["render", "rndr", "gpu", "decentralized-compute", "depin", "deep-dive"]
 ---
+
+**Status, 2026-10-27.** RNP-024 is still Draft. Commit `8568e90` (2026-10-26) adds a separate marketing budget of up to 150,000 RENDER, not performance-gated and not subject to the incentive program's caps. The 500,000 RENDER incentive is unchanged and still unauthorized. Forth is not live and is not a throughput measurement. The October 8 Node Bonus claims window still had no public distribution report. Detail in [Decentralized Compute Tuesday — October 27 2026 Weekly Update](/briefings/compute/2026-10-27/).
 
 ## Position
 

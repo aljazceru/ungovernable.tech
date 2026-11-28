@@ -4,7 +4,7 @@ slug: proof-of-personhood
 type: explainer
 pillars: ["identity", "zk"]
 description: "Proving one person, one account without a government ID: social graphs, biometrics, ceremonies and zero-knowledge approaches to Sybil resistance."
-dek: "Cryptographic mechanisms that establish \"one person, one identity, one vote\" without requiring a government ID, a phone number, or a centralized identity provider. The 2026 PoP landscape is the most active research area in the identity stack: Worldcoin's World ID has reached billions of impressions through consumer app integrations, the IACR eprint 2026/333 framework has given the field its first formal security definitions, and the practical deployment story has moved from \"every airdrop is Sybil-farmed\" to \"a few major PoP systems are now load-bearing for fair-launch distribution.\" This file is the deep-dive companion to the Proof of Personhood section in Overview - Identity & Pseudonymity."
+dek: "Cryptographic mechanisms that establish \"one person, one identity, one vote\" without requiring a government ID, a phone number, or a centralized identity provider."
 updated: 2026-08-16
 created: 2026-06-21
 origin: vault

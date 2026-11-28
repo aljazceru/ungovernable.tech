@@ -6,13 +6,15 @@ pillars: ["compute"]
 readiness: usable
 description: "Aethir, an enterprise-oriented decentralized GPU cloud: how its marketplace works, who supplies the hardware, and what users actually have to trust."
 dek: "An enterprise-leaning DePIN GPU cloud — substantial commercial GPU inventory, partnerships with traditional AI, gaming, and robotics companies, and a tokenized infrastructure financing model."
-updated: 2026-09-08
+updated: 2026-10-27
 created: 2026-04-25
 origin: vault
 source: "04-Decentralized-Compute/Aethir.md"
 aliases: ["Aethir Cloud"]
 tags: ["aethir", "depin", "gpu", "decentralized-compute", "ath", "deep-dive"]
 ---
+
+**Status, 2026-10-27.** No Q3 2026 transparency report. The October 21 tokenomics post says daily ATH burns, funded by network fees, start in November 2026, with a floating network fee read off a TWAP and a public burn address still to come. Cloud Host emissions are unchanged. DefiLlama fees, read 2026-10-27: 7d $3,752,771, 30d $4,008,877, cumulative $187,147,076.27. Detail in [Decentralized Compute Tuesday — October 27 2026 Weekly Update](/briefings/compute/2026-10-27/).
 
 ## Position
 

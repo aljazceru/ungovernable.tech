@@ -5,7 +5,7 @@ type: deep-dive
 pillars: ["naming", "identity"]
 readiness: historical
 description: "Slashtags, Synonym's earlier protocol for key-rooted identity and peer-to-peer data sharing: what it attempted and why it was superseded by Pubky."
-dek: "The original Synonym-dev protocol for key-rooted, peer-to-peer identity, hyperdrive-backed data sharing, and Slashtags-as-DNS-names. Slashtags is the predecessor and conceptual parent of Pubky Core and PKARR — the same engineering team, the same DHT and cryptographic identity pattern, but earlier, narrower in scope, and now formally superseded. Slashtags itself is best understood as a historical artifact that explains why Pubky Core looks the way it does. See PKARR for the modern production stack; Overview - Decentralized DNS for the comparative landscape."
+dek: "The original Synonym-dev protocol for key-rooted, peer-to-peer identity, hyperdrive-backed data sharing, and Slashtags-as-DNS-names."
 updated: 2026-10-25
 created: 2026-06-22
 origin: vault

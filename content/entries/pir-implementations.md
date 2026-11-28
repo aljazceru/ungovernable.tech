@@ -5,7 +5,7 @@ type: reference
 pillars: ["cryptography"]
 description: "A tracker of private information retrieval implementations and libraries: single-server and multi-server schemes, performance and maturity."
 dek: "Comprehensive tracker of all known PIR implementations, libraries, and codebases. Organized by era, maturity, and access method."
-updated: 2026-10-14
+updated: 2026-10-28
 created: 2026-08-05
 origin: vault
 source: "13-Private-Information-Retrieval/PIR Implementations and Libraries.md"
@@ -495,19 +495,23 @@ This is Google's implementation of the hintless PIR paradigm. The `private_infer
 | Kohaku roadmap | https://notes.ethereum.org/@niard/KohakuRoadmap |
 | EF Q1 2026 Allocations | https://blog.ethereum.org/2026/04/29/allocation-q1-26 |
 
-## Repo Watch Snapshot (verified 2026-10-14)
+## Repo Watch Snapshot (verified 2026-10-28)
 
 | Repo | Stars | Last Push | Note |
 |------|------:|-----------|------|
-| ethereum/kohaku | 402 | 2026-10-07 | W42 cycle: only new PR is **#316 (Oct 7) "feat(privacy-pools): account history"**; open PRs: #316 + #312 (Oct 3 zipcoin deployment) + #258 (Sep 17 PP v2 SDK); 7 PRs/commits in W42 window, none PIR-tagged |
-| apple/swift-homomorphic-encryption | 655+ | 2026-10-12 | **5-PR merge cluster on main Sep 25 → Oct 12 (largest of 2026)**: #332 Sep 25 + #335 + #337 + #333 Oct 7 + #334 + #336 Oct 12. All 4 substantive W41 PRs by `@deadcaf3` (Karl Tarbe, GPG `9AAD1BD8BE87E79A` = same engineer as `@karulont`). **No v1.0.8 release tag yet (day 133 since v1.0.7 Jun 3)** |
-| google/hintless_pir | 23 | 2026-07-23 | steady maintenance |
-| menonsamir/spiral-rs | 18 | 2026-03-19 | dormant since March |
-| itzmeanjan/ChalametPIR | 16 | 2025-07-11 | dormant 13+ months |
-| brave-experiments/frodo-pir | 78 | 2024-01-10 | deployment reference, frozen |
-| ahenzinger/simplepir | 101 | 2023-01-13 | research reference |
-| ahenzinger/finite-diffs-pir | 0 | 2026-05-01 | EUROCRYPT 2026 IT-PIR reference |
-| a16z/helios | 2,175+ | 2026-06-26 | Kohaku reference wallet's verified-reads client |
-| **orochi-network/orochimaru** | 80 | **2026-07-10** | **95 days silent** as of Oct 14; last commit `95f95bd` "constraints/permutation_circuit.rs: PermutationCircuit::new_with_seeds" by `bao-ninh-orochi` + `on-unknown-fish`; **RisePIR source code still not publicly auditable** (the orochimaru release that Sep 23 / Sep 30 / Oct 7 sweeps predicted has not materialized) |
-| **orochi-network/cuckoo-filter-rs** | — | — | **404 (no public repo)** as of Oct 14 — the RisePIR paper's primary artifact |
-| **sidsabh/sandwichpir** | 2 | 2026-08-28 | **47 days silent since reference implementation**; 2 stars / 0 forks / 0 issues / 0 PRs; v0.1.0 tag Aug 25 the only release; hardware moat (CUDA 12.4 + L40S + CUTLASS 3.5.1 + saturating-int8 patch) unchanged |
+| ethereum/kohaku | 416 | 2026-10-27 | 85 forks. 27 commits since 2026-10-21, all Privacy Pools / Tornado / plugins / version-packages. Issue search `PIR` returned 0. **No PIR-tagged PR.** #312 closed unmerged 2026-10-22. `@kohaku-eth/provider@0.1.0-alpha.13` (2026-10-22) is receipt-waiting (#317), not PIR. |
+| apple/swift-homomorphic-encryption | 661 | 2026-10-21 | 52 forks. **No 1.0.8** (latest tag `1.0.7`, 2026-06-03, day 147). In-window commits are Dependabot #339 and #340 only. **#338 closed unmerged 2026-10-27** (`hamishun`: not moving forward with Android). Last PIR commit `76fddecbfb` (2026-10-12). |
+| google/hintless_pir | 24 | 2026-07-23 | steady; no commits since 2026-10-21 |
+| menonsamir/spiral-rs | 19 | 2026-03-19 | dormant since March |
+| itzmeanjan/ChalametPIR | 17 | 2025-07-11 | dormant |
+| brave-experiments/frodo-pir | 78 | 2024-01-10 | frozen deployment reference |
+| ahenzinger/simplepir | 103 | 2023-01-13 | research reference |
+| a16z/helios | 2192 | 2026-10-05 | 471 forks. 0 commits since 2026-10-21. |
+| **orochi-network/IKPIR** | 0 | **2026-09-05** | RisePIR paper implementation. 1 fork. **No commit in the Oct 21–28 window.** |
+| **orochi-network/private-eth-getbalance** | 0 | **2026-09-30** | Mainnet PoC. 2 forks. **No commit in the Oct 21–28 window.** `demo.risepir.org` timed out from this host and six check-host nodes on 2026-10-28. |
+| **orochi-network/orochimaru** | 80 | **2026-07-27** | Last commit `a5fd49e850`. 93 days silent as of 2026-10-28. Not the RisePIR artifact. |
+| **orochi-network/cuckoo-filter-rs** | — | — | **404** as of 2026-10-28. Wrong search target for RisePIR source. |
+| **nhdvn/Escape** | 1 | 2026-10-06 | ESCAPE author repo (IEEE S&P 2027). 1 fork. No commit in the Oct 21–28 window. See [ESCAPE](/kb/escape-pir/). |
+| **sidsabh/sandwichpir** | 2 | 2026-08-28 | **61 days** since reference commit. 0 forks, 0 issues. Only release `v0.1.0` (2026-08-25). |
+| OpenMined/PIR | 46 | 2021-04-03 | 10 forks, 16 open issues. Silent. 2034 days as of 2026-10-28. |
+| valargroup/vote-nullifier-pir | 4 | 2026-10-25 | In-window commits are supply-chain CI, not protocol. ZIP #1198 closed unmerged 2026-08-09. |

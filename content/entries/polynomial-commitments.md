@@ -5,7 +5,7 @@ type: explainer
 pillars: ["zk", "cryptography"]
 readiness: usable
 description: "Polynomial commitment schemes such as KZG, FRI and IPA sit underneath every modern proof system. What they are and how they trade off."
-dek: "Underneath every modern proof system is a polynomial commitment scheme (PCS). The PCS lets a prover commit to a polynomial and later open it at a verifier-chosen point with a short proof. Most of the trade-offs that distinguish SNARKs from STARKs — proof size, prover time, trusted setup, post-quantum security — actually come from the PCS layer, not from the polynomial IOP on top. Pick the PCS and the proof system's properties largely follow."
+dek: "Underneath every modern proof system is a polynomial commitment scheme (PCS). The PCS lets a prover commit to a polynomial and later open it at a verifier-chosen point with a short proof."
 updated: 2026-10-25
 created: 2026-04-26
 origin: vault

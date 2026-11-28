@@ -12,7 +12,10 @@ origin: vault
 source: "05-Off-Grid-Networks/Reticulum.md"
 aliases: ["Reticulum Stack", "RNS", "LXMF"]
 tags: ["reticulum", "rns", "lxmf", "mesh", "off-grid", "encryption", "deep-dive"]
+related: ["reticulum-in-practice"]
 ---
+
+Operating detail — interfaces, LXMF propagation, RNode, and client versions as of 2026-11-05 — is in [Reticulum in Practice](/guides/reticulum-in-practice/). This note is the stack sketch. Where the two disagree, the practice note is the one checked against the 1.5.5 manual.
 
 ## Position in the stack
 
@@ -43,9 +46,9 @@ This is the same general pattern as Tor v3 hidden services or Nostr npubs: the a
 
 ## Cryptography
 
-- Forward secrecy via per-link X25519 ECDH and ratcheted symmetric keys.
-- AES-256 for bulk encryption.
-- Ed25519 / Curve25519 for identity and signatures.
+- Forward secrecy on links via an ephemeral X25519 exchange at link setup. Packet forward secrecy is a separate, optional destination ratchet (not on by default).
+- AES-256-CBC with HMAC-SHA256 for bulk encryption since RNS 0.9.6. AES-128 handlers were removed in RNS 1.0.0.
+- Ed25519 signatures and X25519 key agreement. The authoritative list is in [Reticulum in Practice](/guides/reticulum-in-practice/).
 - Token-based authentication: a destination can require knowledge of a pre-shared secret without revealing it.
 
 Encryption is not optional. There is no "plain Reticulum" mode. Every link establishes a key during path setup; bulk traffic uses derived per-link keys.
@@ -93,7 +96,7 @@ It is what makes Reticulum usable as messaging without a central server. LXMF ru
 
 Because RNS is transport-agnostic, hardware choices are flexible:
 
-- LoRa via RNode: Markqvist's hardware with explicit RNS firmware. ~20-50 km range; ~1 kbit/s.
+- LoRa via RNode: open firmware on a supported board, raw LoRa, not LoRaWAN. The 1.5.5 hardware chapter does not state a range. Spreading factor and terrain dominate. See [Reticulum in Practice](/guides/reticulum-in-practice/).
 - HF via packet modem: RNS over AX.25. Continental range; very slow.
 - Serial / KISS: wired connections, debugging, mesh seeding.
 - TCP / I2P: internet overlay; combine with `.i2p` for anonymity.
@@ -170,11 +173,7 @@ NomadNet pages served from a rnsd-equipped node. Forum-style content delivered o
 
 ## Recent developments (2024-2026)
 
-- Sideband’s official README lists Android, Linux, macOS and Windows; it does not list an iOS app.
-- MeshChat: friendlier web UX, raising the floor for new users.
-- rnsd packaging improvements for OpenWrt and embedded.
-- Performance: LoRa throughput optimizations under specific channel models.
-- Increasing Reticulum-over-TCP-over-Tor deployments.
+Version pins, the Sideband platform list, and the MeshChat/RNS skew are in [Reticulum in Practice](/guides/reticulum-in-practice/), checked 2026-11-05. Sideband 2.2.0 is Android, Linux, macOS, and Windows. It is not an iOS app. Do not use the older "iOS native" line.
 
 ## Primary sources
 

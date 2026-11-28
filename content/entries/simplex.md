@@ -5,7 +5,7 @@ type: deep-dive
 pillars: ["messaging"]
 readiness: usable
 description: "SimpleX Chat, a messenger with no user identifiers at all: one-way message queues on relays you can choose or run, and what that hides."
-dek: "A messenger built on a bet that the user-identifier is the wrong primitive: instead of \"user has a phone number / npub / pubkey, contacts route to that,\" each conversation gets its own pair of unidirectional queue addresses on relay servers, and a user has no global identifier at all. Relays cannot link conversations to a single user. Double Ratchet still encrypts content; the architectural innovation is what's removed, not what's added."
+dek: "A messenger built on a bet that the user-identifier is the wrong primitive: instead of \"user has a phone number / npub / pubkey, contacts route to that,\" each conversation gets its own pair of unidirectional queue addresses on relay servers, and a user has no global identifier at all."
 updated: 2026-10-25
 created: 2026-04-26
 origin: vault

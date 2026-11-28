@@ -5,8 +5,8 @@ type: deep-dive
 pillars: ["mesh"]
 readiness: usable
 description: "Narrowband data over satellite constellations and direct-to-phone links: short messages and telemetry from anywhere, and who controls them."
-dek: "Narrowband data over commercial satellite constellations: short text messages, position pings, telemetry. The category covers Iridium Short Burst Data, Globalstar (powering Apple Emergency SOS), Swarm (about to be decommissioned), Astrocast, and Lacuna Space. Distinct from satellite broadband (Starlink, OneWeb) and from amateur HF data — the niche is \"a few hundred bytes per message, anywhere on Earth, no terrestrial infrastructure required.\""
-updated: 2026-04-26
+dek: "Narrowband data over commercial satellite constellations: short text messages, position pings, telemetry. The category covers Iridium Short Burst Data, Globalstar (powering Apple Emergency SOS), Swarm (commercial service ended March 2025), Astrocast, and Lacuna Space."
+updated: 2026-11-19
 created: 2026-04-26
 origin: vault
 source: "05-Off-Grid-Networks/Satellite IoT.md"
@@ -57,11 +57,10 @@ Swarm Technologies launched a constellation of small (sandwich-sized) satellites
 
 - Aggressive pricing: $5/month for ~750 short messages, $119 for the M138 ground modem.
 - Tiny ground modules, low power, simple UART interface.
-- Acquired by SpaceX in **August 2021**.
+- Acquired by SpaceX in **August 2021** for a reported $524M, mostly in stock.
+- **Commercial service ended in March 2025.** The operator's own notice said the existing constellation would provide connectivity "until March 2025", that latencies would climb gradually and then **roughly double in November 2024**, that data-plan renewals would not be charged for active devices, and that **no further launches were planned** to support the service. Swarm had already stopped accepting new VHF customers around its final launch in June 2023, which completed the 150-satellite constellation.
 
-In **April 2024 SpaceX announced Swarm would be decommissioned**, with service ending in stages through 2025-2026. Existing satellites are being deorbited, gateways are being shut down. The customer story is migration to Starlink direct-to-cell or to other narrowband providers.
-
-If you read older off-grid documentation that recommends Swarm, that recommendation is no longer current. The constellation is going away.
+If you read older off-grid documentation that recommends Swarm, that recommendation is no longer current. The constellation is gone; SpaceX has since advertised the successor path as Starlink IoT and direct-to-cell, which is a different product with a different identity model — see [Satellite Broadband and Starlink Risk](/kb/starlink-risk/).
 
 ### Astrocast
 
@@ -93,7 +92,7 @@ Project: [lacuna.space](https://lacuna.space).
 | Iridium SBD | Global incl. poles | ~10-20 s | ~$0.12 | Modules available (RockBLOCK) |
 | Globalstar (iPhone SOS) | Most populated | ~30-60 s | Bundled with iPhone | Closed |
 | Globalstar SPOT | Most populated | ~minutes | $15-30/mo | Consumer hardware only |
-| Swarm | Was global ex-poles | ~hours | $5/mo (DEPRECATED) | Was open |
+| Swarm | Was global ex-poles | ~hours | $5/mo (SERVICE ENDED MARCH 2025) | Was open |
 | Astrocast | Most populated | ~minutes-hours | <$1/mo low volume | Modules available |
 | Lacuna Space | Most populated | ~hours | LoRaWAN economics | Yes (LoRaWAN standard) |
 
@@ -137,8 +136,8 @@ If your threat model is "I want a state-resistant communication channel," satell
 - **Two-way messaging in the global backcountry, including poles:** Iridium SBD via Garmin inReach or ZOLEO. The reference choice for serious expedition use.
 - **Emergency SOS from a smartphone you already own:** Apple iPhone 14+ (Globalstar) or, increasingly, Android phones with Snapdragon Satellite (Iridium-backed) and Samsung's emerging direct-to-cell. Free or cheap, low-friction.
 - **Battery-powered sensor reporting once or twice a day:** Astrocast (custom modem) or Lacuna Space (LoRaWAN modem). Cheaper than Iridium per-message at low volume.
-- **You were planning to use Swarm:** don't. Pick another provider (constellation winding down).
-- **You need broadband, not narrowband:** Starlink Mini or Iridium Certus, depending on power budget and latency tolerance.
+- **You were planning to use Swarm:** don't. Commercial service ended in March 2025; no launches were planned to support it. Pick another provider.
+- **You need broadband, not narrowband:** Starlink Mini or Iridium Certus, depending on power budget and latency tolerance — but read [Satellite Broadband and Starlink Risk](/kb/starlink-risk/) first, because broadband means an operator who knows where you are and can switch you off.
 
 ## Combining with other off-grid tools
 
@@ -174,7 +173,7 @@ For HF as an alternative (no per-message fee, no operator dependence, but no enc
 - RockBLOCK 9603 module — [rock7.com](https://www.rock7.com).
 - Globalstar — [globalstar.com](https://www.globalstar.com).
 - Apple Emergency SOS via satellite — [apple.com/newsroom/2022/11/emergency-sos-via-satellite-makes-its-debut-today-on-the-iphone-14-lineup](https://www.apple.com/newsroom).
-- Swarm acquisition by SpaceX (August 2021) and decommissioning announcement (April 2024) — [spacenews.com](https://spacenews.com) coverage; Swarm operator notices.
+- Swarm acquisition by SpaceX (August 2021, reported $524M) and end of commercial service (March 2025) — Swarm operator end-of-life notices and NewSpace Index constellation record; see also [Satellite Datacasting](/kb/satellite-datacasting/) for the Othernet precedent and [Satellite Broadband and Starlink Risk](/kb/starlink-risk/) for the successor product.
 - Astrocast — [astrocast.com](https://astrocast.com).
 - Lacuna Space — [lacuna.space](https://lacuna.space). LoRaWAN spec — [lora-alliance.org](https://lora-alliance.org).
 - Inmarsat BGAN, Orbcomm, Sateliot — operator websites.

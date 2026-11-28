@@ -12,6 +12,7 @@ origin: vault
 source: "06-Financial-Sovereignty/Hardware Wallet Guide.md"
 aliases: ["Hardware Wallets", "Cold Storage", "Signing Devices"]
 tags: ["hardware-wallet", "self-custody", "bitcoin", "security", "financial", "deep-dive"]
+related: ["inheritance-and-dead-mans-switches"]
 ---
 
 ## What a hardware wallet does
@@ -104,6 +105,8 @@ Tools: Sparrow Wallet, Specter Desktop, Nunchuk, Liana.
 ### Inheritance and succession
 
 Multisig with one cosigner held by a service (Casa, Unchained) or a trusted person, plus time-locked recovery (Liana, Miniscript-based) for "if you don't sign within 1 year, the beneficiary can spend".
+
+See [Inheritance and Dead Man's Switches](/guides/inheritance-and-dead-mans-switches/) for the full treatment — the on-chain relative-timelock design, the platform-key alternative, the data side, and the Coldcard entropy flaw of 2026-08-01, which is the case study for why an inheritance key's *provenance* matters as much as its threshold.
 
 ### Hot/warm/cold tiers
 

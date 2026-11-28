@@ -5,7 +5,7 @@ type: deep-dive
 pillars: ["zk", "money"]
 readiness: experimental
 description: "BitVM lets Bitcoin verify arbitrary computation through fraud proofs, without a soft fork: how it works, what it enables for bridges, and its costs."
-dek: "A way to express and verify arbitrary computation on Bitcoin without consensus changes. Robin Linus's October 2023 white paper \"BitVM: Compute Anything on Bitcoin\" showed that existing Bitcoin Script primitives — bit commitments, hash locks, and the limited operators in Tapscript — are enough to build a fraud-proof game where an off-chain prover and verifier interactively challenge each other and Bitcoin only adjudicates the disputed step. Subsequent designs (BitVM2, BitVM-X, ZK-BitVM) compress the interaction down to single-round dispute and integrate SNARK verifiers, making trust-minimized BTC bridges and expressive smart contracts plausibly buildable on Bitcoin without a soft fork."
+dek: "A way to express and verify arbitrary computation on Bitcoin without consensus changes."
 updated: 2026-04-26
 created: 2026-04-26
 origin: vault

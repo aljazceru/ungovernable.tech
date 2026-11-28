@@ -6,13 +6,13 @@ pillars: ["mesh"]
 readiness: usable
 description: "Meshtastic turns inexpensive LoRa boards into an encrypted, self-organising text mesh with kilometres of range and no infrastructure. How it works."
 dek: "Open-source LoRa mesh firmware that turns commodity ESP32 / RAK / nRF52 boards into a self-organizing, kilometers-range, encrypted text and telemetry mesh. No cell network, no internet, no subscription."
-updated: 2026-04-27
+updated: 2026-11-06
 created: 2026-04-25
 origin: vault
 source: "05-Off-Grid-Networks/Meshtastic.md"
 aliases: ["Meshtastic LoRa"]
 tags: ["meshtastic", "lora", "mesh", "off-grid", "deep-dive"]
-related: ["meshcore", "building-a-mesh", "bitchat", "reticulum", "off-grid-networks", "off-grid-messaging"]
+related: ["meshcore", "building-a-mesh", "bitchat", "reticulum", "off-grid-networks", "off-grid-messaging", "lora-mesh-field-guide", "off-grid-power-and-antennas"]
 ---
 
 ## What it is
@@ -71,9 +71,11 @@ Newer features:
 
 ### Encryption
 
-Per-channel symmetric AES-256-CTR with a pre-shared key. The default channel uses a well-known key (`AQ==`) that is broadcast-readable by intent so newcomers can join. Private channels use a user-generated 256-bit key shared out-of-band.
+Checked against the version 2.8 docs on 2026-11-06. Operating detail is in [LoRa Mesh Field Guide](/guides/lora-mesh-field-guide/). Short form:
 
-v2.5+ direct messages add public-key encryption: each node advertises a public key in NodeInfo, and DMs are encrypted to the recipient's key. Forward secrecy is not provided; keys are long-term. Public keys can be manually verified, and the protocol reports unrecognized, duplicate, low-entropy, or unauthorized keys as routing errors.
+Channel payloads use AES-CTR under a pre-shared key. A 16-byte key is AES-128. A 32-byte key is AES-256. The default primary key is the published byte `0x01` (`AQ==`). `random` generates a 256-bit key. Firmware 2.8.1 and later can switch a channel to AES-CCM (`use_aead`); every node on that channel must match. The packet header is never encrypted.
+
+Direct messages, since the v2.5 PKC work, use X25519 and AES-256-CCM. They are not separately signed. Traceroute, NodeInfo, position, and ordinary acks still use the channel key. Firmware 2.8 and later can sign broadcasts with XEdDSA. The default signature policy still accepts unsigned packets. There is no forward secrecy. Do not put a private channel key on an unattended router: relays do not need the key, and physical access extracts it.
 
 ### Channel hash and utilization
 
@@ -111,8 +113,8 @@ A node is typically operated headless (battery + radio) and paired to a phone vi
 
 | Property | Status |
 |----------|--------|
-| Content confidentiality (with channel key) | Yes (AES-256-CTR) |
-| Sender authentication | v2.5+ (Curve25519 signatures on packets) |
+| Content confidentiality (with channel key) | AES-CTR if you hold the key. Default key is published, so the default channel is not confidential |
+| Sender authentication | DMs: the X25519 shared key. Broadcasts: XEdDSA only on firmware 2.8+, and the default policy still accepts unsigned packets |
 | Forward secrecy | No; channel keys static, DM keys long-term |
 | Metadata privacy | No; packet headers carry node IDs in plaintext |
 | Direction-finding resistance | No; active radios are triangulable |
@@ -132,11 +134,11 @@ A LILYGO T-Beam or Station G2 with a 5 W solar panel and 18650 cells is autonomo
 
 ### MQTT bridge to internet
 
-One node with a Wi-Fi or cell uplink and the MQTT bridge enabled connects the local mesh to the global Meshtastic MQTT topic. Useful for cross-region monitoring; breaks the off-grid model if compromised.
+Off unless `mqtt.enabled` is set. The default broker is `mqtt.meshtastic.org`, and `mqtt.encryption_enabled` defaults to false, so an enabled gateway uploads decrypted packets even when the channel has a key. Map reporting is a separate unencrypted report. See [LoRa Mesh Field Guide](/guides/lora-mesh-field-guide/). Do not enable this on a field node.
 
 ### Position privacy
 
-The `want_position` flag is on by default. Disable it for adversarial environments. A beacon transmitting position every minute is a homing signal.
+Periodic position uses the primary channel key. On the default key the firmware caps precision at 15 bits (729 m). That is a neighborhood, not a hidden radio. Set channel `position_precision` to 0 on any channel you do not want to locate you. GPS smart broadcast defaults on, with a 15-minute broadcast interval. The old `want_position` sentence in this note was not in the 2.8 position page.
 
 ## Trade-offs
 

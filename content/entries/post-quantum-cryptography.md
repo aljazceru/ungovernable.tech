@@ -379,7 +379,7 @@ By contrast, `draft-ietf-tls-mldsa-05` was approved and announced **July 8, 2026
 
 ### Corrected status: Merkle Tree Certificates are earlier-stage than previously recorded
 
-`draft-ietf-plants-merkle-tree-certs-05` is **WG Document / I-D Exists** — no shepherd, no responsible AD, no intended RFC status, last revision 2026-07-06. Earlier vault entries recorded "WG Last Call," which overstated its position. Let's Encrypt's staging-late-2026 / production-2027 commitment is unchanged. See [Merkle Tree Certificates](/kb/merkle-tree-certificates/).
+`draft-ietf-plants-merkle-tree-certs-05` is **WG Document / I-D Exists** — no shepherd, no responsible AD, no intended RFC status, last revision 2026-07-06. Earlier entries recorded "WG Last Call," which overstated its position. Let's Encrypt's staging-late-2026 / production-2027 commitment is unchanged. See [Merkle Tree Certificates](/kb/merkle-tree-certificates/).
 
 Meanwhile `draft-ietf-lamps-pq-composite-sigs-19` (composite ECDSA+ML-DSA in one X.509 certificate) reached the **RFC Editor queue** (RFC-Ed-Ack, First Edit, Proposed Standard) as of 2026-08-26 — the enterprise/private-PKI path will likely publish before any public-web PQ authentication document.
 
@@ -422,7 +422,7 @@ A new **mlkem-11** was uploaded Sept 16 by Deirdre Connolly (Selkie Cryptography
 ### Authentication-side PQ-Web-PKI rail shows first collective forward motion since June
 
 In a 48-hour window (Sept 21–23), two documents that had been static for ~60 days moved:
-- **`draft-ietf-plants-merkle-tree-certs-06`** uploaded Sept 21 by David Benjamin (Google) — first revision since -05 in June. Document remains WG Document / I-D Exists. See [Merkle Tree Certificates](/kb/merkle-tree-certificates/).
+- **`draft-ietf-plants-merkle-tree-certs-06`** uploaded Sept 21 by David Benjamin (Google) — first revision since -05 in June. Document remains WG Document / I-D Exists as of this September section. See [Merkle Tree Certificates](/kb/merkle-tree-certificates/). **Correction 2026-10-24:** current draft is **-07** (7 October 2026). See [Post-Quantum Saturday — October 24 2026 Weekly Update](/briefings/post-quantum/2026-10-24/).
 - **`draft-ietf-lamps-pq-composite-sigs`** moved from "In Progress (First Edit)" to "Awaiting Second editor" on Sept 23 — the first forward motion in 63 days for the composite ML-DSA in X.509 PKI document. ~2–6 weeks further to publication.
 
 The TLS-side rail (pure ML-KEM, pure ML-DSA) is held; the LAMPS / PLANTS / JOSE side is advancing. The institutional dispute on pure PQ-TLS is the gating constraint on the TLS authentication rail specifically.
@@ -450,6 +450,10 @@ The operational upshot: **ML-KEM + HQC hybrid is now the most explicitly-named d
 - **oqs-provider** commit 36cafae0 (Sept 19) updated MAYO, MQOM, and SNOVA to NIST Round 3 variants; tagged 0.12.0-rc2 Sept 16.
 
 Full detail in [Post-Quantum Saturday — September 26 2026 Weekly Update](/briefings/post-quantum/2026-09-26/).
+
+## Updated deployment status (October 31 2026)
+
+Apple's announced end-of-October Merkle Tree Certificate draft did not land in [apple/apple-root-program](https://github.com/apple/apple-root-program) (`pushed_at` still 2026-10-16). Chrome's did: CQRP policy **Version 0.4.0 (RC 1.0.0)**, last updated 2026-10-28, aligned to `draft-ietf-plants-merkle-tree-certs-07`, still marked draft, live at the draft-policy URL. OpenSSL closed DTLS issue #33242 on 2026-10-30; the fixing commit is not in tag `openssl-4.1.0`. liboqs tag is still 0.16.0; `main` disabled Classic McEliece by default and merged SDitH. Neither change is a parameter break. Full citations and the side-channel papers (2026/2643, 2026/2658, 2026/2656) are in [Post-Quantum Saturday — October 31 2026 Weekly Update](/briefings/post-quantum/2026-10-31/).
 
 ## Primary sources
 

@@ -9,7 +9,7 @@ dek: "Run your own payment processor, generate invoices and receive bitcoin dire
 updated: 2026-10-25
 created: 2026-10-25
 origin: original
-related: [bitcoin-self-custody, lightning-network, silent-payments, coinjoin, fedimint]
+related: [bitcoin-self-custody, lightning-network, silent-payments, coinjoin, fedimint, accepting-bitcoin-in-person, lnbits]
 tags: [btcpay-server, bitcoin, payments, self-hosting, lightning]
 ---
 

@@ -51,6 +51,7 @@ tags: ["tee", "side-channel", "sgx", "sev", "tdx", "security", "attacks"]
 - TDX is newer; fewer public breaks, but it shares a pedigree with SGX. Early Intel TDX security advisories (2023-2024) covered TDX Module bugs. The TDX Module is effectively a tiny hypervisor; bugs there break all TDs on the host.
 - Downfall / Gather Data Sampling (2023). Affected vulnerable Intel processors using AVX gather instructions; the published affected generations do not establish a TDX break. Mitigated by microcode.
 - Co-tenant speculation attacks between TDs on the same host are an active research area.
+- Currency, 2026-11-06: the catalog above was not re-researched. Intel's GitHub releases, read that day, label `TDX_MODULE_2.0.18` (published 2026-08-12) the latest public 2.0 module. Notes name Granite Rapids and Clearwater Forest, build date 20260211, and "Additional security enhancements" without naming a CVE. `TDX_MODULE_1.5.34`, published the same day, is labeled the latest public 1.5 release. A module update remains the mitigation this note already states.
 
 ### NVIDIA H100 CC
 

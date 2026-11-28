@@ -5,7 +5,7 @@ type: deep-dive
 pillars: ["identity"]
 readiness: experimental
 description: "How Nostr uses the social graph to fight spam and rank content without central moderation: trust scores, NIPs, implementations and attacks."
-dek: "Nostr's Web of Trust (WoT) is the practical answer to a problem created by the protocol's strongest property: anyone can create a keypair and publish signed events to relays without asking permission."
+dek: "Status pointer (2026-10-29): see Web of Trust Thursday — October 29 2026 Weekly Update. Extension is v0.8.19 (AMO public, weekly_downloads 1). nos.lol kind:10203 is 5/5, not EOSE at 1; three-relay union 14 does not replace 26. kind:10040 three-relay union is 439. Amethyst v1.20.0 did not change the Brainstorm default."
 updated: 2026-10-25
 created: 2026-05-07
 origin: vault
@@ -440,7 +440,7 @@ Direct relay queries (Aug 20): **24 unique pubkeys** have ever published `kind:1
 
 ### wot.klabo.world is gone
 
-The PageRank NIP-85 provider lost its DNS record (NXDOMAIN Aug 20; apex klabo.world resolves). wot-scoring repo dormant since Feb 11. This vault previously listed it as live — corrected above. The WoT-filtering load now rests on **self-hostable patterns** (wot-relay, Chronicle, HAVEN, nostr-relay-tray at 108★, pyramid) and Bitvora's operated relays/AlgoRelay. Every WoT death this year (Brainstorm paused, oracle dormant June, klabo dead August) has been on the *hosted* side — the surviving pattern is exactly the self-hostable one. Nostr.Band unreachable from the research vantage point; flagged for re-verification.
+The PageRank NIP-85 provider lost its DNS record (NXDOMAIN Aug 20; apex klabo.world resolves). wot-scoring repo dormant since Feb 11. This library previously listed it as live — corrected above. The WoT-filtering load now rests on **self-hostable patterns** (wot-relay, Chronicle, HAVEN, nostr-relay-tray at 108★, pyramid) and Bitvora's operated relays/AlgoRelay. Every WoT death this year (Brainstorm paused, oracle dormant June, klabo dead August) has been on the *hosted* side — the surviving pattern is exactly the self-hostable one. Nostr.Band unreachable from the research vantage point; flagged for re-verification.
 
 ### GitHub snapshot — August 20, 2026
 

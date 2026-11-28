@@ -53,9 +53,100 @@ VAULT_LANG = [
     ('For the vault:', 'Why it matters:'),
     ('in the vault', 'in this library'),
     ('this vault', 'this library'),
+    ('This vault', 'This library'),
     ('the vault', 'this library'),
     ("vault's", "library's"),
 ]
+
+# Raw vault phrases where "the vault" means something else (Tella's vault, the
+# Keep vault, a password vault) or where the sentence is authoring voice. Applied
+# BEFORE VAULT_LANG so the blind substitution cannot garble them.
+PRE_SCRUB = [
+    ('This is the vault guide for capturing', 'This guide covers capturing'),
+    ('worth naming in a vault that prizes sovereign infrastructure', 'worth naming for a site that prizes sovereign infrastructure'),
+    ('the vault is app-level, not OS-level', "Tella's vault is app-level, not OS-level"),
+    ('sidecars/manifests in the vault;', 'sidecars/manifests in your own offline backup;'),
+    ('the file, the vault, and the timer', 'the file, the key, and the timer'),
+    ('Measured field rate in this vault', 'Measured field rate (this note)'),
+    ('is the vault note for what a taken phone exposes', 'covers what a taken phone exposes'),
+    ('still recovers the vault', 'still recovers the Keep vault'),
+    ('Once an SSH key exists in the vault,', 'Once an SSH key exists in the Keep vault,'),
+    ('the gateway holds the vault as its own', 'the gateway holds the Keep vault as its own'),
+]
+
+# Vault process language that must not reach the site (gap IDs, backlog and
+# authoring notes). Regex, applied after VAULT_LANG, to body text only.
+_LEGAL_LINK = '[Legal Exposure of the Parallel Economy](/kb/legal-exposure-parallel-economy/)'
+INTERNAL_PROSE = [
+    (r'This note is (?:the|this) (?:vault|library) guide for gap G\d+\. ', ''),
+    (r'The gap this note closes is G\d+\. ', ''),
+    (r'The gap this note closes is G\d+, and the reason it exists is', 'This note exists because of'),
+    (r'\bThe vault already\b', 'This library already'),
+    (r'This (?:vault|library) treats legal exposure in its own right \u2014 G26 of the gap backlog \u2014 and this note takes',
+     'Legal exposure has its own note, ' + _LEGAL_LINK + '; this note takes'),
+    (r'That is a different note \(backlog G26\)\.', 'That is a different note: ' + _LEGAL_LINK + '.'),
+    (r"\(gap G26's future explainer covers it in detail\)", '(' + _LEGAL_LINK + ' covers it in detail)'),
+    (r"- Gap G26's future explainer `legal-exposure-parallel-economy` \u2014", '- ' + _LEGAL_LINK + ' \u2014'),
+    (r' Earlier vault notes recorded it as merged; that was wrong\.', ''),
+    (r' ?No backlog row is discharged\.', ''),
+    (r'\(last vault figure remains', '(the last figure remains'),
+    (r'earns a vault note', 'earns an entry'),
+    (r"The gap this note fills is the one the site's `stablecoins-and-sovereignty` entry kept thin:",
+     'This note goes deeper than [Stablecoins and Sovereignty](/kb/stablecoins-and-sovereignty/) on one point:'),
+    (r'The gap row this note discharges flagged ', 'The concern is '),
+    (r'The gap this note fills explicitly asked for a ', 'This section covers a '),
+    (r'The gap this note closes is not just ', 'The point of this note is not just '),
+    (r'The medical reference the gap asked about is', 'The medical reference is'),
+    (r'The September vault reading of this paper', 'An earlier reading of this paper'),
+    (r'The older vault line that MeshCore', 'The claim that MeshCore'),
+    (r'(?:the|an) (?:older|earlier) vault claim', 'an earlier claim'),
+    (r'not a vault conclusion', 'not our conclusion'),
+    (r'(September 30|Sep 23) vault (read|reading)', r'\1 \2'),
+    (r'\b([Pp]rior|[Ee]arlier) vault (entries|notes)', r'\1 \2'),
+    (r'corrects prior vault claim', 'corrects prior claim'),
+    (r'worth a vault page', 'worth its own page'),
+    (r'\*Vault note: this update', '*Note: this update'),
+    (r'and a Vault Correction', 'and a Correction'),
+    (r'and this library should record it carefully', 'and worth reading in full'),
+    (r"in the vault's 19 October read", 'in the 19 October read'),
+    # weekly-briefing authoring vocabulary ("contract", "discharge", "run", "sweep")
+    (r'\*\*W\d{2} contract \u2014 ', '**'),
+    (r'(?m)^## Contract discharge$', '## Open items resolved'),
+    (r'(?m)^(## Watch-List) Discharge \((\w+ \d+) Contract \+ Standing Items\)$', r'\1 Follow-up (\2 Items + Standing Items)'),
+    (r'Contract items that did not happen', 'Expected items that did not happen'),
+    (r'The contract said not to re-read', 'The plan was not to re-read'),
+    (r'\bDischarges the ', 'Follows up on the '),
+    (r'watchlist is discharged item by item below', 'watchlist is closed out item by item below'),
+    (r'\b(\d{1,2} [A-Z][a-z]+|[A-Z][a-z]+ \d{1,2}|[A-Z][a-z]+) run (was not skipped|did not land|landed)', r'\1 weekly \2'),
+    (r'\bthis sweep\b', 'this update'),
+    (r'(?m)(?<=\.) (?:Facts|Versions) below were read [^\n]*$', ''),
+    (r'(?m)^(## (?:\d+\. )?)Contract scorecard$', r'\1Scorecard'),
+    (r'(?m)^Contract item: ', 'Open item: '),
+    (r'Contract items that did not move', 'Expected items that did not move'),
+    (r'Vault corrected from', 'Corrected from'),
+]
+
+# "this run" is authoring voice in the research notes; the site calls it an update.
+_RUN_TRAILING = (r'fetched|extracted|verified|measured|re-measured|checked|re-checked|rechecked|parsed|counted|'
+                 r'observed|returned|searched|read|state|State|result|Result|metadata|searches|file|saw|seen|404')
+_RUN_MODAL = r"(?:can|could|will|would|to|may|might|should|must|let's)"
+
+
+def scrub_run(text):
+    # "<participle/noun> this run" -> drop the phrase ("fetched this run" -> "fetched")
+    text = re.sub(r'\b(%s) this run\b' % _RUN_TRAILING, r'\1', text)
+
+    def sub(m):
+        # a verb phrase ("can this run locally?") is ordinary English, not authoring voice
+        return m.group(0) if m.group(1) else m.group(2).replace('his run', 'his update')
+    return re.sub(r"\b(%s\s+)?([Tt]his run)\b" % _RUN_MODAL, sub, text)
+
+
+# Anything matching this after scrubbing is an import failure, not a style nit.
+LEAK_GUARD = re.compile(
+    r'\bgap G\d+|\bbacklog G\d+|\bW\d{2} contract\b|\bContract discharge\b|\bthis sweep\b|\bbacklog row\b|\bgap row\b|\bthe gap this note\b|\bthis run\b(?! locally)|\bThis run\b|'
+    r'\b(?:older|earlier|prior|Prior|Earlier|September|Sep \d+) vault (?:line|claim|read|reading|entries|notes?|conclusion|figure)\b|'
+    r"\bvault's\b|\bVault note:")
 
 WIKILINK = re.compile(r'\[\[([^\]]+?)\]\]')
 
@@ -73,7 +164,7 @@ WIKILINK_OVERRIDES = {
     'nostr-wot-extension': '/kb/nostr-web-of-trust/',
     'bunker 1.0.0': '/kb/remote-signing/',
     'ENS Foundation': '/kb/ens/',
-    'Cryptographic Agility': '/kb/hybrid-kem-migration/',
+    'Cryptographic Agility': '/guides/hybrid-kem-migration/',
     'nym.com/blog/nymvpn-network-upgrade': 'https://nym.com/blog/nymvpn-network-upgrade',
     'Identity': '/pillars/identity/',
     'Migration Plan — PQ Encryption for Existing Nostr-Clients': '/pillars/pqc/',
@@ -354,6 +445,56 @@ ENTRY_RELATED = {
     'coinjoin': ['silent-payments', 'zcash', 'btcpay-server',
                 'compare-p2p-bitcoin-acquisition'],
 }
+
+# Cross-links for the November 2026 gap-backlog notes: new entry -> related,
+# plus back-links from the vault-origin hubs that should point at them.
+_NOV2026_RELATED = {
+    'local-ai-inference': ['confidential-ai-inference', 'private-llm-inference-patterns', 'decentralized-compute'],
+    'amateur-radio-resilience': ['hf-data-modes', 'aprs', 'license-free-radio', 'meshtastic', 'compare-off-grid'],
+    'license-free-radio': ['amateur-radio-resilience', 'hf-data-modes', 'meshtastic', 'compare-off-grid'],
+    'lora-mesh-field-guide': ['meshtastic', 'meshcore', 'off-grid-power-and-antennas', 'openmanet', 'compare-off-grid'],
+    'off-grid-power-and-antennas': ['lora-mesh-field-guide', 'meshtastic', 'openmanet', 'reticulum-in-practice'],
+    'offline-maps-and-knowledge-kit': ['kiwix', 'internet-shutdown-preparedness', 'off-grid-networks'],
+    'openmanet': ['batman-adv-and-cjdns', 'meshtastic', 'lora-mesh-field-guide', 'compare-off-grid'],
+    'reticulum-in-practice': ['reticulum', 'off-grid-power-and-antennas', 'lora-mesh-field-guide'],
+    'starlink-risk': ['satellite-broadband', 'satellite-datacasting', 'blockstream-satellite', 'internet-shutdown-preparedness'],
+    'satellite-datacasting': ['blockstream-satellite', 'satellite-broadband', 'starlink-risk'],
+    'accepting-bitcoin-in-person': ['lnbits', 'btcpay-server', 'legal-exposure-parallel-economy', 'lightning-network'],
+    'bitcoin-contracts-and-escrow': ['p2p-markets-nostr-lightning', 'bitvm', 'threshold-signatures', 'lightning-network'],
+    'inheritance-and-dead-mans-switches': ['bitcoin-self-custody', 'hardware-wallets', 'nostr-key-custody', 'threshold-signatures'],
+    'lnbits': ['accepting-bitcoin-in-person', 'btcpay-server', 'lightning-network', 'value-for-value'],
+    'legal-exposure-parallel-economy': ['parallel-polis-and-agorism', 'stablecoin-issuer-risk', 'compare-p2p-bitcoin-acquisition', 'bitcoin-self-custody'],
+    'p2p-markets-nostr-lightning': ['bisq', 'robosats', 'bitcoin-contracts-and-escrow', 'compare-p2p-bitcoin-acquisition', 'value-for-value'],
+    'parallel-polis-and-agorism': ['legal-exposure-parallel-economy', 'financial-sovereignty', 'p2p-markets-nostr-lightning'],
+    'payjoin-and-ark': ['coinjoin', 'lightning-network', 'silent-payments', 'cashu-ecash'],
+    'stablecoin-issuer-risk': ['stablecoins-and-sovereignty', 'legal-exposure-parallel-economy', 'bitcoin-self-custody'],
+    'value-for-value': ['lightning-network', 'cashu-ecash', 'p2p-markets-nostr-lightning', 'lnbits'],
+    'running-a-nostr-relay': ['nostr-protocol', 'nostr-groups-and-git', 'metadata-resistance', 'nostr-identity'],
+    'globaleaks': ['securedrop', 'onionshare', 'tor', 'documenting-abuses'],
+    'modern-anti-dpi-protocols': ['censorship-circumvention', 'pluggable-transports', 'self-hosted-circumvention-server', 'ooni'],
+    'nostr-groups-and-git': ['nostr-protocol', 'running-a-nostr-relay', 'radicle', 'compare-social-protocols'],
+    'running-a-pubky-homeserver': ['pubky', 'pkarr', 'compare-social-protocols'],
+    'compare-social-protocols': ['nostr-identity', 'at-protocol', 'activitypub', 'pubky', 'secure-scuttlebutt'],
+    'escape-pir': ['pir-research-frontier', 'simplepir-doublepir', 'private-information-retrieval'],
+    'device-seizure-and-borders': ['phone-hardening', 'duress-and-plausible-deniability', 'grapheneos', 'suspected-device-compromise'],
+    'documenting-abuses': ['device-seizure-and-borders', 'street-and-protest-surveillance', 'sanitizing-documents', 'globaleaks'],
+    'duress-and-plausible-deniability': ['device-seizure-and-borders', 'phone-hardening', 'grapheneos', 'encrypting-files-and-backups'],
+    'phone-hardening': ['device-seizure-and-borders', 'grapheneos', 'mobile-location-privacy', 'street-and-protest-surveillance'],
+    'street-and-protest-surveillance': ['device-seizure-and-borders', 'phone-hardening', 'mobile-location-privacy', 'documenting-abuses'],
+    # existing vault-origin hubs pointing at the new notes
+    'meshtastic': ['lora-mesh-field-guide', 'off-grid-power-and-antennas'],
+    'reticulum': ['reticulum-in-practice'],
+    'lightning-network': ['lnbits', 'payjoin-and-ark'],
+    'coinjoin': ['payjoin-and-ark'],
+    'hardware-wallets': ['inheritance-and-dead-mans-switches'],
+    'nostr-protocol': ['running-a-nostr-relay', 'nostr-groups-and-git', 'value-for-value'],
+    'pubky': ['running-a-pubky-homeserver'],
+    'financial-sovereignty': ['parallel-polis-and-agorism', 'legal-exposure-parallel-economy', 'accepting-bitcoin-in-person'],
+    'off-grid-networks': ['lora-mesh-field-guide', 'amateur-radio-resilience', 'license-free-radio'],
+    'decentralized-compute': ['local-ai-inference'],
+}
+for _k, _v in _NOV2026_RELATED.items():
+    ENTRY_RELATED[_k] = list(dict.fromkeys(ENTRY_RELATED.get(_k, []) + _v))
 
 # glossary slug -> replacement definition_md / extra see-slugs
 GLOSSARY_DEF = {
@@ -763,6 +904,29 @@ def vault_lang(s):
     return s
 
 
+DEK_PROCESS = re.compile(
+    r'^Written \d{4}|Facts below were read|Versions below were read|was read on \d|'
+    r'This note is this library|from primary sources:|This is (?:the|this) (?:vault|library) guide|'
+    r'\bwas \d[\d,]* on \d{4}-')
+
+
+def tidy_dek(dek, first_para):
+    """Subtitles are one or two sentences. Drop authoring notes ('Facts below were
+    read on ...') and cap the length; fall back to the first paragraph."""
+    if not (DEK_PROCESS.search(dek) or len(dek) > 420):
+        return dek
+    for source in (dek, plain_md(first_para or '')):
+        keep = [x for x in split_sentences(source) if not DEK_PROCESS.search(x)]
+        out = ''
+        for x in keep:
+            if out and len(out) + len(x) > 320:
+                break
+            out = (out + ' ' + x).strip()
+        if out:
+            return out
+    return dek
+
+
 def plain_md(s):
     """Markdown-ish text -> plain text (links, marks, emphasis)."""
     s = re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', s)
@@ -873,11 +1037,30 @@ def transform_body(body, index, drop_extra=None):
 
     # vault-internal language
     text = '\n'.join(lines)
+    for a, b in PRE_SCRUB:
+        text = text.replace(a, b)
+        if dek:
+            dek = dek.replace(a, b)
     for a, b in VAULT_LANG:
         text = text.replace(a, b)
+    for rx, rep in INTERNAL_PROSE:
+        text = re.sub(rx, rep, text)
     lines = text.split('\n')
     if dek:
         dek = vault_lang(dek)
+
+    # authoring provenance ("Facts below were read on ...") is not reader content
+    cleaned = []
+    for l in lines:
+        m = re.match(r'^\*(.*?)\s*(?:Facts|Versions) below were read\b.*\*$', l)
+        if m:
+            if m.group(1).strip():
+                cleaned.append('*' + m.group(1).strip() + '*')
+            continue
+        if re.match(r'^(?:Facts|Versions) below were read\b[^\n]{0,400}$', l):
+            continue
+        cleaned.append(l)
+    lines = cleaned
 
     # drop decorative '---' separators (they would render as setext headings)
     lines = [l for i, l in enumerate(lines)
@@ -895,6 +1078,8 @@ def transform_body(body, index, drop_extra=None):
         if fence:
             out.append(l)
             continue
+        if re.match(r'^#\d', l):
+            l = '\\' + l  # '#338 ...' is an issue reference, not an ATX heading
         m = CALLOUT.match(l)
         if m and callout is None:
             callout = (m.group(1).lower(), m.group(2).strip(), [])
@@ -1014,6 +1199,7 @@ def first_paragraph(body_md):
 def briefing_description(body, window, date, log, key):
     """'Weekly briefing for <window>: <first headline sentence>.' <= 160 chars."""
     tldr = ''
+    body = re.sub(r'^\*(?:The\s+)?[Ww]eekly companion to.*$', '', body, flags=re.M)
     m = re.search(r'^## (TL;DR|TL;DR — .*?)\s*$(.*?)(?=^## |\Z)', body, re.S | re.M)
     if m:
         tldr = plain_md(m.group(2))
@@ -1023,10 +1209,22 @@ def briefing_description(body, window, date, log, key):
     first = split_sentences(tldr)[0] if tldr else ''
     first = re.sub(r'^[-*]\s*', '', first)
     first = re.sub(r'^\d{1,2}\.\s+', '', first)
+    first = first.lstrip('\\')
+    if re.match(r'W\d{2} contract\b', first):
+        rest = [x for x in split_sentences(tldr) if not re.match(r'(?:[-*]\s*)?(?:\d{1,2}\.\s+)?W\d{2} contract\b', x)]
+        first = rest[0] if rest else first
     win = window or ('the week of %s' % date)
     if not first:
         first = title
     d = 'Weekly briefing for %s: %s' % (win, first)
+    if len(d) < 70 and tldr:
+        # headline too short to be a description: borrow the next sentence
+        for nxt in split_sentences(tldr)[1:3]:
+            nxt = re.sub(r'^[-*]\s*|^\d{1,2}\.\s+', '', nxt)
+            if len(d) + 1 + len(nxt) <= 160:
+                d += ' ' + nxt
+            if len(d) >= 70:
+                break
     if len(d) > 160:
         # trim the headline sentence at a word boundary
         room = 160 - len('Weekly briefing for %s: ' % win) - 1
@@ -1095,6 +1293,8 @@ def emit_entry_fm(e):
         fm.append('readiness: %s' % e['readiness'])
     fm.append('description: %s' % yq(e['description']))
     fm.append('dek: %s' % yq(e['dek']))
+    if e.get('level'):
+        fm.append('level: %s' % e['level'])
     if e.get('updated'):
         fm.append('updated: %s' % e['updated'])
     if e.get('created'):
@@ -1231,11 +1431,18 @@ def main():
         fm, raw = parse_note(vault.notes[path])
         body, dek, unresolved = transform_body(raw, index)
         body = re.sub(r'\b([Aa])s of this run\b', lambda m: ('A' if m.group(1) == 'A' else 'a') + 't last review', body)
+        body = scrub_run(body)
         unresolved_all.update(unresolved)
         title = clean_title(spec.get('title') or fm.get('title') or os.path.basename(path)[:-3])
         first_para = first_paragraph(body)
         if not dek:
             dek = split_sentences(first_para)[0] if first_para else title
+        if spec.get('dek'):
+            dek = spec['dek']
+        elif not any(it['old'] in dek and it['old'] not in body
+                     for it in fixes.get(spec['slug'], {}).get('replace', [])):
+            # (a fix that only matches inside the subtitle needs the untidied text)
+            dek = tidy_dek(dek, first_para)
         pool = [dek] + ([first_para] if plain_md(first_para) != plain_md(dek) else [])
         description = HAND_DESCRIPTIONS.get(spec['slug']) or \
             make_description([plain_md(p) for p in pool if p], synthesized, spec['slug'])
@@ -1245,6 +1452,7 @@ def main():
             'type': spec['type'],
             'pillars': spec['pillars'],
             'readiness': spec.get('readiness'),
+            'level': spec.get('level'),
             'description': description,
             'dek': dek,
             'updated': norm_date(fm.get('updated')) or norm_date(fm.get('created')),
@@ -1280,11 +1488,12 @@ def main():
         body, _, unresolved = transform_body(
             raw, index, drop_extra=DROP_HEAD_BRIEF)
         unresolved_all.update(unresolved)
-        # remove the companion preamble and "this run" paragraphs
+        # remove the companion preamble and the weekly-contract paragraph; keep everything else
         body = re.sub(r'^\*Companion to.*?\*\s*$', '', body.strip(), flags=re.M)
         body = '\n\n'.join(
             p for p in re.split(r'\n\n+', body)
-            if not re.search(r'\bthis run\b|\bcontract for this run\b', p))
+            if not re.search(r'\bcontract for this run\b', p))
+        body = scrub_run(body)
         window = fm.get('window')
         title = str(fm.get('title') or stem)
         desc_log = []
@@ -1362,6 +1571,16 @@ def main():
     state = {'vault_head': vault.head, 'entries': len(index.entries),
              'briefings': sum(stats['briefings'].values()),
              'glossary_terms': len(terms)}
+    leaks = []
+    for rel, content in sorted(writes.items()):
+        if rel.startswith(('content/entries/', 'content/briefings/')):
+            for m in LEAK_GUARD.finditer(content):
+                leaks.append('%s: %r' % (rel, content[max(0, m.start() - 40):m.end() + 40]))
+    if leaks:
+        print('WARN: internal vault language survived the scrub (extend PRE_SCRUB/INTERNAL_PROSE or add a vault fix):', file=sys.stderr)
+        for l in leaks[:40]:
+            print('  ' + l, file=sys.stderr)
+        return 1
     writes[os.path.join('scripts', 'vault_state.json')] = json.dumps(state, indent=2) + '\n'
 
     report = build_report(vmap, stats, unresolved_all, synthesized, no_sources,

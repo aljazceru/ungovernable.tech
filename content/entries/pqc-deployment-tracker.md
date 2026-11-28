@@ -477,6 +477,58 @@ See [Post-Quantum Saturday — October 10 2026 Weekly Update](/briefings/post-qu
 
 See [Post-Quantum Saturday — October 17 2026 Weekly Update](/briefings/post-quantum/2026-10-17/) for the W42 detailed analysis and [Post-Quantum Saturday — October 10 2026 Weekly Update](/briefings/post-quantum/2026-10-10/) for the W41 cycle (the prior week).
 
+## Library state, 2026-10-24 (status check)
+
+The 2026-10-17 snapshot above is kept as that week's record. Several of its "current" cells were already wrong on 2026-10-17. This table is the verified state on 2026-10-24. Detail: [Post-Quantum Saturday — October 24 2026 Weekly Update](/briefings/post-quantum/2026-10-24/).
+
+| Library / draft | State on 2026-10-24 | Source |
+|-----------------|---------------------|--------|
+| OpenSSL | **4.1.0** published 2026-10-23T12:23:31Z. Known DTLS issues: #32878, #33277, #33278, #33242. #33172 and #33173 closed 2026-10-14. | GitHub release + issue API |
+| AWS-LC | **v5.12.0** (2026-10-23). No ML-DSA prehash fix in the v5.11.0…v5.12.0 changelog. `/pulls/3601` returned 404. | GitHub release API |
+| liboqs | 0.16.0 (2026-07-09), 107 days. QR-UOV merged to main 2026-10-21 (`c4d14c9`), not in the tag. | GitHub API |
+| oqs-provider | **0.12.0** published 2026-10-08T21:30:16Z. Not 0.10.0. FrodoKEM rename is breaking. | GitHub release API |
+| wolfSSL | Current stable tag **v5.9.4-stable** (2026-09-27). #11842 merged 2026-10-23 (PQC verify `*res` clear). Not in the 5.9.4 tag. | GitHub API |
+| mlkem-native / mldsa-native | both v2.0.0 (2026-08-07). No release in window. | GitHub API |
+| `draft-ietf-tls-mlkem` | rev 11. RFC Editor In Progress since 2026-10-05. RPC Awaiting First editor since 2026-10-12. | datatracker history |
+| `draft-ietf-tls-mldsa` | rev 06. Same Oct 5 / Oct 12 transition. | datatracker API + history |
+| `draft-ietf-lamps-pq-composite-sigs` | rev 19. **blocked: Final Approval Pending** since 2026-10-19. | datatracker history |
+| `draft-ietf-plants-merkle-tree-certs` | **rev 07**, dated 7 October 2026. OIDs allocated; GREASE cosignatures in MTCProof. | draft-07.txt |
+| FIPS 206 | No item on the NIST PQC news page (newest: IR 8610, 2026-05-14). Operative plan is Perlner 2026-09-28. | csrc news + pqc-forum |
+| Apple MTC policy | Not in apple/apple-root-program. Last push 2026-10-16. | GitHub API |
+
+### Oct 17 → Oct 24 deltas
+
+- OpenSSL 4.1.0-beta2 → **4.1.0** (2026-10-23). The "pushed beyond October" line in the 2026-10-17 snapshot is superseded.
+- AWS-LC v5.11.0 → **v5.12.0** (2026-10-23). Predicted ML-DSA prehash PR did not land.
+- oqs-provider: the 2026-10-17 snapshot's "0.10.0 / 477 days" was already false. Tag is 0.12.0 since 2026-10-08.
+- Pure PQ-TLS: the 2026-10-17 snapshot's "Blocked" was already false. Hold lifted 2026-10-05.
+- Composite ML-DSA: moved to blocked: Final Approval Pending on 2026-10-19.
+- MTC: -07 (2026-10-07), not -06.
+- liboqs tag unchanged; QR-UOV is on main only.
+- OpenSSL 3.4 support-until date 2026-10-22 has passed. Strategy page (last modified 2026-05-07) has not been edited to say so. 3.6 support-until is 2026-11-01.
+- IETF-127 agenda.txt updated 2026-10-23 12:14 PDT. PLANTS is Tuesday Nov 17, 16:30–18:30 PT, Continental 6.
+- WPEC 2026 is October 26–28, not 26–29. Page updated 2026-10-23.
+- OMB M-26-15 deadline 2026-10-22 passed. No public submission roster found.
+
+See [Post-Quantum Saturday — October 24 2026 Weekly Update](/briefings/post-quantum/2026-10-24/).
+
+### Oct 24 → Oct 31 deltas
+
+| Item | State verified 2026-10-31 | Source |
+|------|---------------------------|--------|
+| Apple MTC policy | Missed. Repo `pushed_at` 2026-10-16. No new file. | GitHub API |
+| Chrome CQRP | Draft **0.4.0 (RC 1.0.0)**, 2026-10-28, aligned to MTC -07. `/cqrp/policy/` 404. | chromerootprogram PR #22; published draft-policy URL |
+| OpenSSL | 4.1.0 tag unchanged. #33242 closed 2026-10-30; fix commit `9a4ce250` not in the tag. #32878, #33277, #33278 open. | GitHub issue + compare API |
+| liboqs | Tag still 0.16.0. Main: McEliece default-off (#2640, 2026-10-29), SDitH (#2586, 2026-10-30). | GitHub API |
+| oqs-provider | Tag still 0.12.0. #837 merged 2026-10-24T05:10:46Z. | GitHub API |
+| AWS-LC | Mainline still v5.12.0. FIPS-2.0.18 (2026-10-30) is not an ML-DSA fix. #3601 still 404. | GitHub API |
+| wolfSSL | Still v5.9.4-stable. #11842 not on that tag. | GitHub API |
+| Composite ML-DSA | Still blocked: Final Approval Pending. Newest history row 2026-10-20. | datatracker |
+| FIPS 206 IPD | Three NIST URLs 404. News page unchanged (updated 2026-08-05). | HTTP + news page |
+| cose-falcon | Expired & archived. Last updated 2026-09-16. Predates this window. | datatracker |
+
+See [Post-Quantum Saturday — October 31 2026 Weekly Update](/briefings/post-quantum/2026-10-31/).
+
 ## Primary sources
 
 - [OpenSSH post-quantum defaults](https://www.openssh.com/pq.html)

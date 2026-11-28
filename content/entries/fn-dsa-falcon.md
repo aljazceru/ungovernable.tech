@@ -138,9 +138,12 @@ When **not** to use it:
 
 ## Standardization status
 
-Falcon was selected for standardization in 2022. FN-DSA is the Falcon-based algorithm being developed for FIPS 206. The implementation documentation explicitly warns that it anticipates a future draft and does not guarantee stable keys or signatures before final standardization.
-
-Falcon implementations in liboqs are available for experimentation. Pin the scheme and encoding used by each implementation; do not assume Falcon and a future FN-DSA standard are interchangeable.
+- **NIST selection**: announced July 2022, alongside CRYSTALS-Dilithium and SPHINCS+.
+- **FIPS 206 initial public draft (IPD)**: not confirmed. On 2026-10-31, `csrc.nist.gov/pubs/fips/206/ipd`, `/ipd/docs`, and `nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.206.ipd.pdf` all returned HTTP 404. The NIST PQC news page (footer updated 2026-08-05) has no FIPS 206 item; the newest item is IR 8610 (2026-05-14). Do not cite an August 11, 2025 IPD date. The operative public plan is Ray Perlner's 2026-09-28 pqc-forum post: one KAT-locked signer, fixed-point (32.32 keygen, 64.64 signing), floating point not in the FIPS. See [Post-Quantum Saturday — October 31 2026 Weekly Update](/briefings/post-quantum/2026-10-31/).
+- **Final standard**: still expected late 2026 / early 2027 in the expired COSE draft's own abstract. That expectation is not a publication date.
+- **COSE integration**: `draft-ietf-cose-falcon-04` is **Expired & archived** on the datatracker (last updated 2026-09-16; revision dated 2026-03-15). It is not a current draft, and it does not expire in April 2026. No -05.
+- **liboqs**: Falcon implemented; tracking FIPS 206 alignment in current releases.
+- **HSM support**: limited. Most major HSM vendors await final FIPS 206 before shipping production code.
 
 ## Hybrid deployment
 

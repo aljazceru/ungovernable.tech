@@ -6,7 +6,7 @@ pillars: ["mesh", "messaging"]
 readiness: battle-tested
 description: "Briar is a peer-to-peer messenger built for shutdowns and hostile networks: it syncs over Tor, Bluetooth and Wi-Fi, with no servers holding your messages."
 dek: "Peer-to-peer messaging built for the worst conditions: internet shutdowns, hostile networks, disrupted mesh. The same client switches between Tor, Bluetooth, and Wi-Fi-direct transparently."
-updated: 2026-10-25
+updated: 2026-11-24
 created: 2026-04-25
 origin: vault
 source: "05-Off-Grid-Networks/Briar.md"
@@ -154,11 +154,14 @@ For higher-stakes scenarios (whistleblower, classified material): pair Briar wit
 
 In a regional internet outage, two Briar phones in the same building sync over Bluetooth. As mesh density grows, gossip carries forum updates across users.
 
-## Readiness
+## Recent developments (2024-2026)
 
-Briar announced maintenance mode on 9 July 2026. The project continues, with essential security updates and bug fixes. Its announcement identifies account backup, file attachments, battery usage and reliable background operation as unresolved issues.
-
-Briar Desktop is available as a beta; the project’s desktop release announcement calls it `0.6.0-beta`. Do not treat it as a stable desktop release.
+- **Maintenance mode (2026-07-09).** The project's own status notice: "the project is still active but we're only making essential security updates and bugfixes for now." The backstory in the same notice: the team spent years unable to solve longstanding issues — high battery usage, unreliable background operation on Android, missing account backup and file attachments, difficult contact-adding and offline UX — considered a ground-up rebuild or splitting online/offline into separate apps, had no funding, decided in 2025 to shut the project down and prepared final Android and desktop updates, then reversed the decision after supportive responses and continued user growth. Shutdown rumours circulating in the internet-freedom community are "out of date"; the project continues, at reduced ambition. No support deadline or feature roadmap was published.
+- **Maintenance cadence since the notice.** Releases are dependency and security bumps, not features: 1.5.19 around the announcement (Tor 0.4.9.11) through **1.5.24 (2026-10-30, Tor upgraded to 0.4.9.15)**; Briar Desktop's last beta (0.6.5) is dated 2026-02-20. An independent review of the release record (cunicula.com, 2026-08-09) reads this as "critical upkeep, not a predictable stream of new features".
+- **Planning consequence.** Every architectural claim above still holds — the transports, the Bramble protocol and the threat model are not degraded by maintenance mode. What changes is expectation-setting for operational planning: Briar is stable-but-frozen infrastructure. Do not build a group's comms plan on features arriving (no attachments, no account backup, no iOS); do plan around the existing four transports, and monitor the maintenance cadence itself as the health signal — a missed security bump on a frozen project is a louder warning than on an active one.
+- Briar Mailbox: production for Android; consumer-friendly setup.
+- Hybrid post-quantum handshake research (still research-stage; frozen along with everything else under maintenance mode).
+- Forum scalability improvements (pre-notice work).
 
 ## Primary sources
 

@@ -9,7 +9,7 @@ dek: "An encrypted conversation can still travel from a phone whose network and 
 updated: 2026-10-25
 created: 2026-10-25
 origin: original
-related: ["grapheneos", "browser-and-network-privacy", "metadata-resistance", "threat-modeling"]
+related: ["grapheneos", "browser-and-network-privacy", "metadata-resistance", "threat-modeling", "phone-hardening", "street-and-protest-surveillance"]
 ---
 
 ## Summary

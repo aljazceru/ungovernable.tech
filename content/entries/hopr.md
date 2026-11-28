@@ -6,7 +6,7 @@ pillars: ["anonymity"]
 readiness: experimental
 description: "HOPR, an incentivised mix network that pays relays per packet: Sphinx onion routing, proof of relay, cover traffic and its deployment status."
 dek: "An incentivized mix network for Web3 traffic — Sphinx-packet onion routing with per-hop probabilistic micropayments. Pitched as the privacy layer for RPC calls and dApp queries, built by the HOPR Association in Switzerland since 2020."
-updated: 2026-09-04
+updated: 2026-10-30
 created: 2026-04-26
 origin: vault
 source: "08-Mix-Networks/HOPR.md"
@@ -153,6 +153,27 @@ HOPR's PIX (Payment-In-channel eXchange) protocol is the payment channel that ma
 The PIX supervision track is now visible in the public commit stream as a coordinated effort: deposit plumbing (#8362) → test reliability (#8336) → supervisor (#8237) → parameterized admission (#8377). Expect a HOPR blog post or release-notes announcement when the supervisor lands in a numbered release.
 
 See [Mix Networks Friday — September 04 2026 Weekly Update](/briefings/mix-networks/2026-09-04/) for the full weekly delta.
+
+## October 23, 2026 Update — Poisson mixer; PIX 50% loss default
+
+The September section above is historical. In-window since the Oct 16 weekly:
+
+- **[#8316](https://github.com/hoprnet/hoprnet/pull/8316)** merged `2026-10-21T12:38:38Z` (closes #2549). A virtual-clock timing wheel assigns each packet one truncated-exponential delay at enqueue. The uniform mixer is left in place — an additional engine, not a forced cutover.
+- **[#8519](https://github.com/hoprnet/hoprnet/pull/8519)** merged `2026-10-19T12:19:30Z`. Removes the `surplus ≤ threshold` bound. The old default (`threshold / 4`, documented as 20% share loss) survived about 5.5% once the cycle-wide exponent was applied, on the shipped `8192 × (64 + 16)`. New default: `4096 × (32 + 79)`.
+- **hopr-api** is still **v4.4.0** (Oct 13). No v4.4.1. Docs site `docusaurus_version` is v5.0.0. No new cover-traffic operator dashboard this week.
+
+See [Mix Networks Friday — October 23 2026 Weekly Update](/briefings/mix-networks/2026-10-23/).
+
+## October 30, 2026 Update — mixer capacity is a hard bound
+
+No new stable. hopr-api is still v4.4.0.
+
+- **[#8545](https://github.com/hoprnet/hoprnet/pull/8545)** merged `2026-10-23T09:10:42Z`. `MixerConfig::capacity` (default 20,000) is no longer a pre-allocation hint. A full mixer now backpressures instead of growing until OOM. Egress no longer head-of-line blocks for up to 2 seconds on one congested peer; it drop-newest.
+- **[#8592](https://github.com/hoprnet/hoprnet/pull/8592)** merged `2026-10-29T16:32:43Z`. The Poisson engine from #8316 now returns `SenderError::Full` at that capacity, before the virtual clock advances. The uniform mixer is still in place. These PRs do not say Piz Palü nodes run the Poisson engine.
+
+No Curvy release in this window's hoprnet sweep.
+
+See [Mix Networks Friday — October 30 2026 Weekly Update](/briefings/mix-networks/2026-10-30/).
 
 ## Primary sources
 

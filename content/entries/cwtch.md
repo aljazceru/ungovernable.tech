@@ -5,7 +5,7 @@ type: deep-dive
 pillars: ["messaging", "anonymity"]
 readiness: usable
 description: "Cwtch, from Open Privacy, builds metadata-resistant one-to-one and group messaging on Tor onion services, with no central servers learning who talks."
-dek: "A messenger that uses Tor v3 onion services as the messaging substrate. Each user runs their own onion service; conversations are direct onion-to-onion connections. Group chats use untrusted servers as relays — servers see encrypted blobs but cannot read content or membership. Built by Open Privacy Research Society (Sarah Jamie Lewis et al.), descendant in spirit of Ricochet, with explicit research grounding in metadata-resistant messaging design."
+dek: "A messenger that uses Tor v3 onion services as the messaging substrate. Each user runs their own onion service; conversations are direct onion-to-onion connections. Group chats use untrusted servers as relays — servers see encrypted blobs but cannot read content or membership."
 updated: 2026-10-25
 created: 2026-04-26
 origin: vault

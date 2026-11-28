@@ -5,7 +5,7 @@ type: deep-dive
 pillars: ["zk", "money"]
 readiness: cautionary
 description: "Tornado Cash, Ethereum's zero-knowledge mixer, its sanctions and prosecutions, and Privacy Pools, the design that tries to separate illicit funds."
-dek: "Tornado Cash was the canonical ZK mixer on Ethereum: fixed-denomination pools, deposit and withdraw decoupled by a Merkle inclusion proof. It was sanctioned by OFAC in August 2022 — the first time the U.S. Treasury sanctioned an autonomous smart contract — and its developers were criminally charged. Privacy Pools is the response: a 2023 Buterin-Soleimani-Chainalysis-coauthored proposal that adds opt-in association sets so honest users can prove they aren't drawing from sanctioned deposits while keeping their individual deposits private. The two together define the \"privacy with compliance\" debate."
+dek: "Tornado Cash was the canonical ZK mixer on Ethereum: fixed-denomination pools, deposit and withdraw decoupled by a Merkle inclusion proof. It was sanctioned by OFAC in August 2022 — the first time the U.S. Treasury sanctioned an autonomous smart contract — and its developers were criminally charged."
 updated: 2026-04-26
 created: 2026-04-26
 origin: vault

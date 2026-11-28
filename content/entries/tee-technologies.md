@@ -6,7 +6,7 @@ pillars: ["confidential"]
 readiness: usable
 description: "Intel SGX and TDX, AMD SEV-SNP, Arm TrustZone and CCA, and other TEEs compared: isolation models, attestation and known weaknesses."
 dek: "Detailed technical analysis of the major Trusted Execution Environment architectures."
-updated: 2026-04-25
+updated: 2026-11-26
 created: 2026-04-17
 origin: vault
 source: "01-Confidential-Computing/TEE-Technologies-Deep-Dive.md"
@@ -360,6 +360,14 @@ Armv9 CCA:
 | **Cold boot attacks** | All | Memory encryption at rest |
 | **Firmware attacks** | All | TCB verification, measured boot |
 
+### Advisories read 2026-11-26 (vendor bulletins, November 2026)
+
+Three November 2026 vendor advisories sharpen the table above:
+
+- **AMD SB-3061 — CVE-2026-40671, SEV-SNP register leak (published 2026-11-10).** Incomplete cleanup during VMRUN error handling can expose an SEV-SNP guest's register state to a privileged attacker through a Transient Scheduler Attacks (TSA) side channel; CVSS 4.0 4.9 (CWE-459). Microcode mitigations shipped 2026-08-12 for EPYC Milan (0x0A0011E1/0x0A00124E), Genoa/Genoa-RS/Bergamo, Siena and Turin, plus Instinct MI300A (2026-09-21); PI firmware targeted Nov 2026, with embedded parts lagging into Jan–Apr 2027. Practical rule: a TEE's confidentiality is bounded by the *host's* microcode vintage, so attestation policies should pin microcode versions.
+- **AMD SB-3064 — Rowhammer-induced RMP corruption (published 2026-11-10).** Researchers (Institute of Information Engineering, CAS, and Tsinghua) demonstrated a Rowhammer attack attempting to corrupt the SEV-SNP Reverse Map Table metadata that enforces guest memory access control — successful only on a platform with **ECC disabled**. AMD's mitigation is simply: keep ECC memory protection enabled. This is the second row of the known-attacks table generalized from SGX to SEV-SNP.
+- **Intel SA-01580 / SA-01520 — TDX software stack (both 2026-11-10).** The TDX Migration Trust Domain (MigTD) reference software before v0.7.2 carries ~30 CVEs, three critical authentication flaws permitting privilege escalation — CVE-2026-61887 (SPDM rebind, CVSS 9.4, RCE+disclosure) and CVE-2026-44685 (rebinding protocol spoofing, CVSS 9.3). Separately, TDX Workload Attestation software before v0.2.0 has improper certificate validation (CVE-2026-42067, 5.9). The pattern is consistent with this note's threat model: the silicon designs are not the breach point — the *attestation and migration plumbing around them* is, so component versions (MigTD ≥ 0.7.2, workload attestation ≥ 0.2.0) belong in every deployment's TCB checklist alongside microcode.
+
 ### Defense layers
 
 1. Hardware root of trust: keys burned into the CPU.
@@ -413,6 +421,6 @@ Armv9 CCA:
 - [Gramine Project](https://gramineproject.io/)
 - [Occlum](https://occlum.io/)
 
-*Part of the Ungovernable.tech knowledge base. Last updated: April 2026*
+*Part of the Ungovernable.tech knowledge base. Last updated: November 2026 (security advisories SB-3061, SB-3064, SA-01580, SA-01520)*
 
 Continue with [TEE state, recovery and revocation](/kb/tee-state-and-revocation/).
