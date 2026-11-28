@@ -5,7 +5,7 @@ type: threat-model
 pillars: ["mesh", "endpoint"]
 readiness: cautionary
 description: "Starlink and other LEO broadband as a lifeline and a liability: terminal location records, billing, per-terminal and regional shutoff, and compelled access."
-dek: "Low-Earth-orbit broadband is the only way to get the real internet when the ground network is gone — and it is also the most legible service in the off-grid world. Starlink keeps a physical record of where every dish on earth is, bills it, can switch it off per-terminal, and can be compelled to switch it off per-region."
+dek: "Low-Earth-orbit broadband is the only way to get the real internet when the ground network is gone — and it is also the most legible service in the off-grid world. Starlink keeps a physical record of where every dish on earth is, bills it, can switch it off per-terminal, and can be compelled to switch it off per-region. This note is the honest accounting: what the service actually is, what the operator can do to you, and what the hardware's own attack surface looks like. For the one-way broadcast picture, see Satellite Datacasting."
 updated: 2026-11-19
 created: 2026-11-19
 origin: vault
@@ -19,7 +19,7 @@ related: ["satellite-broadband", "satellite-datacasting", "blockstream-satellite
 
 From Starlink's own technology page and product documentation:
 
-- **Over 6,750 satellites currently in orbit**, in low Earth orbit at roughly 550 km, versus geostationary at 35,786 km. That altitude is why the latency is around **25 ms instead of 600+ ms**.
+- **Starlink's technology page says "over 6,750" satellites**, a stale snapshot (independent trackers counted roughly 10,000 working satellites in October 2026, per [Orbital Radar](https://orbitalradar.com/blog/satellites-in-orbit-count-explainer)), in low Earth orbit at roughly 550 km, versus geostationary at 35,786 km. That altitude is why the latency is around **25 ms instead of 600+ ms**.
 - Each satellite carries **3 optical space lasers** (optical inter-satellite links) operating at up to **200 Gbps**, forming a global mesh so traffic can route around a failed satellite or a blocked ground station.
 - Each satellite uses **5 Ku-band phased-array antennas** plus 3 dual-band (Ka/E-band) antennas.
 - **Argon thrusters** — Starlink describes itself as the first argon-propelled spacecraft ever flown in space.
@@ -177,7 +177,7 @@ Findings:
 
 | Item | Source | Date | What it supports |
 |---|---|---|---|
-| Over 6,750 satellites in orbit; ~550 km LEO; ~25 ms latency; 3 space lasers at up to 200 Gbps each; 5 Ku phased-array antennas; argon thrusters; kits built in Bastrop TX; satellites operated in Redmond WA | starlink.com/technology | checked 2026-11-19 | The constellation and hardware baseline |
+| Technology page says over 6,750 satellites (stale; trackers count roughly 10,000 working); ~550 km LEO; ~25 ms latency; 3 space lasers at up to 200 Gbps each; 5 Ku phased-array antennas; argon thrusters; kits built in Bastrop TX; satellites operated in Redmond WA | starlink.com/technology | checked 2026-11-19 | The constellation and hardware baseline |
 | "only authorized to access Services at the location identified on your Order"; International Trade Laws; ITAR 22 CFR 120-130 and EAR 15 CFR 730-774; Support refusal for modified kits is grounds for termination | Starlink ToS DOC-1020-91087-64 | checked 2026-11-19 | Address binding and export-control exposure |
 | §6.6: "at any time, without prior notice… immediately terminate or suspend… (b) a request and/or order from law enforcement… (d) a failure to obtain or maintain the necessary governmental authorizations… (h) its convenience after proper notice" | same | checked 2026-11-19 | The kill switch, contractually |
 | $249 / $325 change fee on address, plan, cancellation or transfer during a 12/24-month commitment; Outside Region Fee; Demand Surcharge; in-motion use grounds for termination | same | checked 2026-11-19 | The cost of moving, roaming and mobilising |

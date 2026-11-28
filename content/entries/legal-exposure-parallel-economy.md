@@ -4,7 +4,7 @@ slug: legal-exposure-parallel-economy
 type: explainer
 pillars: ["money"]
 description: "Where the AML and tax rules bind people trading outside regulated finance, what has been enforced and what each observer can see. Not legal advice."
-dek: "Anyone trading value outside the regulated financial system is subject to two regimes at once: an AML regime that makes the plumbing a crime scene, and a tax regime that makes the plumbing a reporting source."
+dek: "Anyone trading value outside the regulated financial system is subject to two regimes at once: an AML regime that makes the plumbing a crime scene, and a tax regime that makes the plumbing a reporting source. This note maps who the rules bind, where they bind, what has actually been enforced as of 2026-11-27, and what is visible to which observer. It is not legal advice; jurisdictions differ and enforcement is discretionary."
 updated: 2026-11-27
 created: 2026-11-27
 origin: vault
@@ -80,13 +80,13 @@ Every major custodial P2P marketplace is gone, none by insolvency:
 | LocalBitcoins | Closed trading; FinCEN had named it among the biggest senders to Bitzlato weeks earlier | 2023-02 |
 | LocalMonero / AgoraDesk | Wound down (Monero P2P) | trades halted 2024-05-14, site down 2024-11-07 |
 | Paxful | Wind-down citing co-founder misconduct and compliance costs; later pleaded guilty, $4m criminal penalty | closed 2025-11-01; sentenced 2026-02-10 |
-| NoOnes | Closed after the EU's 21st Russia sanctions package listed it | 2026-08-21 |
+| NoOnes | Closed its P2P marketplace after the EU's 21st Russia sanctions package listed NoOnecrypto Inc., which NoOnes had said was a separate entity; partners and monitoring providers pulled back | 2026-08-21 |
 | HTX | EU transaction ban | from 2026-08-23 |
-| MEXC | FinCEN §311 order naming it a primary money-laundering concern; US financial institutions barred | order 2026-11-06 |
-| Hodl Hodl | Added AML screening ("security scoring") on escrow deposits; terms now allow KYC demands | 2026-09-18 |
+| MEXC | FinCEN order under section 9714 of the Combating Russian Money Laundering Act (a §311-style authority) finding it of primary money-laundering concern; US financial institutions barred from transmitting funds to or from it | order 2026-11-06; effective 2026-12-10 |
+| Hodl Hodl | Briefly screened escrow deposits ("security scoring"), cancelling or holding some contracts; users reported it switched off within days of the backlash | 2026-09-18 |
 | UK P2P | FCA's first enforcement action against unregistered P2P trading: raids on eight London locations | 2026-04 |
 
-Three lessons survive these closures. First, **custodial escrow is a single exit door**: when a platform dies or is sanctioned, every user's funds and full KYC'd trade history are at the same door at the same time (the Paxful and LocalBitcoins withdrawals both required re-verification years after the last trade). Second, **sanctions law reaches platforms by listing, not by charging** — NoOnes died by inclusion in an EU sanctions package, and §311 kills MEXC's US plumbing without any criminal case. Third, the surviving no-KYC tools (Bisq, RoboSats, Hodl Hodl-escrow variants) are precisely the ones where no company holds funds, and even they now trade against a background of compliance creep (Hodl Hodl screening; Bisq's 2026-05-01 protocol exploit of ~11 BTC and month-long trading halt, reopened 2026-07-24, show the operational risk is not zero either).
+Three lessons survive these closures. First, **custodial escrow is a single exit door**: when a platform dies or is sanctioned, every user's funds and full KYC'd trade history are at the same door at the same time (the Paxful and LocalBitcoins withdrawals both required re-verification years after the last trade). Second, **sanctions law reaches platforms by listing, not by charging** — NoOnes died by inclusion in an EU sanctions package, and a FinCEN order cuts MEXC off from US financial institutions without any criminal case. Third, the surviving no-KYC tools (Bisq, RoboSats, Hodl Hodl-escrow variants) are precisely the ones where no company holds funds, and even they now trade against a background of compliance creep (Hodl Hodl briefly screened escrow deposits in September 2026 before switching it off after user backlash; Bisq's 2026-05-01 protocol exploit, which cost ten users 11.59 BTC according to its [post-mortem](https://bisq.network/blog/security-incident-post-mortem/) and halted trading until a security release in July, shows the operational risk is not zero either).
 
 ## Tax nets closing
 
@@ -133,7 +133,7 @@ Key dated anchors: R.16 revision 2025-06-18 (FATF); 6th/7th Targeted Updates 202
 - FATF, Best Practices Travel Rule Supervision, June 2025 (INR.15.7, threshold aggregation)
 - Regulation (EU) 2023/1113 (TFR), applying 2024-12-30 — https://eur-lex.europa.eu/eli/reg/2023/1113/oj/eng
 - EBA Travel Rule Guidelines (self-hosted address verification), applying 2024-12-30 — https://www.eba.europa.eu/
-- FinCEN, withdrawal of the CVC-mixing finding and NPRM, 91 FR 63513, 2026-10-06 — https://www.federalregister.gov/documents/2026/10/06/2026-20429/
+- FinCEN, withdrawal of the CVC-mixing finding and NPRM, 91 FR 63513, 2026-10-06 — https://www.federalregister.gov/d/2026-20429
 - Van Loon v. Treasury, 5th Cir. No. 23-50669, 2024-11-26 — https://www.ca5.uscourts.gov/opinions/pub/23/23-50669-CV0.pdf
 - Treasury/OFAC, Tornado Cash delisting, 2025-03-21 — https://home.treasury.gov/news/press-releases/sb0057
 - DOJ SDNY, Samourai Wallet founders' pleas and sentencings — https://www.justice.gov/usao-sdny/pr/founders-samourai-wallet-cryptocurrency-mixing-service-sentenced-five-and-four-years
