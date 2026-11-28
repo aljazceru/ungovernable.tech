@@ -50,3 +50,22 @@ def test_briefing_description_borrows_a_sentence_when_headline_is_short():
     body = '## TL;DR\n\n1. **No Apple 1.0.8.** Releases still top out at 1.0.7, published in June.\n'
     d = iv.briefing_description(body, None, '2026-10-28', [], 'pir')
     assert 70 <= len(d) <= 160 and d.endswith('.')
+
+
+def test_verb_phrase_this_run_is_left_alone():
+    assert scrub('Always ask "can this run locally?" before a TEE.') == 'Always ask "can this run locally?" before a TEE.'
+    assert not iv.LEAK_GUARD.search('can this run locally?')
+
+
+def test_fetched_this_run_drops_the_phrase():
+    assert scrub('fetched this run (100 papers)') == 'fetched (100 papers)'
+
+
+def test_weekly_contract_vocabulary_is_rewritten():
+    out = scrub('- **W45 contract \u2014 PR #2519 has a reply.**\n\n## Contract discharge\n\nthis sweep')
+    assert out.startswith('- **PR #2519') and '## Open items resolved' in out and 'this update' in out
+
+
+def test_provenance_notes_do_not_stay_in_body():
+    # exercised through the transform in the full import; guard that the pattern exists
+    assert iv.DEK_PROCESS.search('Facts below were read on 2026-11-24 from lnbits.com')

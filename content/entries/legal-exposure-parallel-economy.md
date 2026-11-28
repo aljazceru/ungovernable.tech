@@ -14,7 +14,7 @@ tags: ["financial", "privacy", "kyc", "tax", "self-custody", "overview"]
 related: ["parallel-polis-and-agorism", "stablecoin-issuer-risk", "compare-p2p-bitcoin-acquisition", "bitcoin-self-custody"]
 ---
 
-Companion notes: [P2P Markets over Nostr and Lightning](/kb/p2p-markets-nostr-lightning/) for the trade tools, [Bitcoin Contracts and Escrow](/kb/bitcoin-contracts-and-escrow/) for escrow without courts, [Stablecoin Issuer Risk](/kb/stablecoin-issuer-risk/) for freeze power, [Parallel Polis and Agorism](/kb/parallel-polis-and-agorism/) for the political frame this note gives an enforcement record. Facts below were read from FATF, EUR-Lex, EBA, FinCEN/Federal Register, IRS, OECD, DOJ, OFAC and German BMF primary documents in November 2026.
+Companion notes: [P2P Markets over Nostr and Lightning](/kb/p2p-markets-nostr-lightning/) for the trade tools, [Bitcoin Contracts and Escrow](/kb/bitcoin-contracts-and-escrow/) for escrow without courts, [Stablecoin Issuer Risk](/kb/stablecoin-issuer-risk/) for freeze power, [Parallel Polis and Agorism](/kb/parallel-polis-and-agorism/) for the political frame this note gives an enforcement record.
 
 ## Summary
 

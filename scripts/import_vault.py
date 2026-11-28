@@ -67,6 +67,7 @@ PRE_SCRUB = [
     ('the vault is app-level, not OS-level', "Tella's vault is app-level, not OS-level"),
     ('sidecars/manifests in the vault;', 'sidecars/manifests in your own offline backup;'),
     ('the file, the vault, and the timer', 'the file, the key, and the timer'),
+    ('Measured field rate in this vault', 'Measured field rate (this note)'),
     ('is the vault note for what a taken phone exposes', 'covers what a taken phone exposes'),
     ('still recovers the vault', 'still recovers the Keep vault'),
     ('Once an SSH key exists in the vault,', 'Once an SSH key exists in the Keep vault,'),
@@ -108,16 +109,42 @@ INTERNAL_PROSE = [
     (r'and a Vault Correction', 'and a Correction'),
     (r'and this library should record it carefully', 'and worth reading in full'),
     (r"in the vault's 19 October read", 'in the 19 October read'),
+    # weekly-briefing authoring vocabulary ("contract", "discharge", "run", "sweep")
+    (r'\*\*W\d{2} contract \u2014 ', '**'),
+    (r'(?m)^## Contract discharge$', '## Open items resolved'),
+    (r'(?m)^(## Watch-List) Discharge \((\w+ \d+) Contract \+ Standing Items\)$', r'\1 Follow-up (\2 Items + Standing Items)'),
+    (r'Contract items that did not happen', 'Expected items that did not happen'),
+    (r'The contract said not to re-read', 'The plan was not to re-read'),
+    (r'\bDischarges the ', 'Follows up on the '),
+    (r'watchlist is discharged item by item below', 'watchlist is closed out item by item below'),
+    (r'\b(\d{1,2} [A-Z][a-z]+|[A-Z][a-z]+ \d{1,2}|[A-Z][a-z]+) run (was not skipped|did not land|landed)', r'\1 weekly \2'),
+    (r'\bthis sweep\b', 'this update'),
+    (r'(?m)(?<=\.) (?:Facts|Versions) below were read [^\n]*$', ''),
+    (r'(?m)^(## (?:\d+\. )?)Contract scorecard$', r'\1Scorecard'),
+    (r'(?m)^Contract item: ', 'Open item: '),
+    (r'Contract items that did not move', 'Expected items that did not move'),
+    (r'Vault corrected from', 'Corrected from'),
 ]
 
 # "this run" is authoring voice in the research notes; the site calls it an update.
+_RUN_TRAILING = (r'fetched|extracted|verified|measured|re-measured|checked|re-checked|rechecked|parsed|counted|'
+                 r'observed|returned|searched|read|state|State|result|Result|metadata|searches|file|saw|seen|404')
+_RUN_MODAL = r"(?:can|could|will|would|to|may|might|should|must|let's)"
+
+
 def scrub_run(text):
-    text = re.sub(r"\bThis run\b", 'This update', text)
-    return re.sub(r"\bthis run\b", 'this update', text)
+    # "<participle/noun> this run" -> drop the phrase ("fetched this run" -> "fetched")
+    text = re.sub(r'\b(%s) this run\b' % _RUN_TRAILING, r'\1', text)
+
+    def sub(m):
+        # a verb phrase ("can this run locally?") is ordinary English, not authoring voice
+        return m.group(0) if m.group(1) else m.group(2).replace('his run', 'his update')
+    return re.sub(r"\b(%s\s+)?([Tt]his run)\b" % _RUN_MODAL, sub, text)
+
 
 # Anything matching this after scrubbing is an import failure, not a style nit.
 LEAK_GUARD = re.compile(
-    r'\bgap G\d+|\bbacklog G\d+|\bbacklog row\b|\bgap row\b|\bthe gap this note\b|\bthis run\b|\bThis run\b|'
+    r'\bgap G\d+|\bbacklog G\d+|\bW\d{2} contract\b|\bContract discharge\b|\bthis sweep\b|\bbacklog row\b|\bgap row\b|\bthe gap this note\b|\bthis run\b(?! locally)|\bThis run\b|'
     r'\b(?:older|earlier|prior|Prior|Earlier|September|Sep \d+) vault (?:line|claim|read|reading|entries|notes?|conclusion|figure)\b|'
     r"\bvault's\b|\bVault note:")
 
@@ -1022,6 +1049,19 @@ def transform_body(body, index, drop_extra=None):
     if dek:
         dek = vault_lang(dek)
 
+    # authoring provenance ("Facts below were read on ...") is not reader content
+    cleaned = []
+    for l in lines:
+        m = re.match(r'^\*(.*?)\s*(?:Facts|Versions) below were read\b.*\*$', l)
+        if m:
+            if m.group(1).strip():
+                cleaned.append('*' + m.group(1).strip() + '*')
+            continue
+        if re.match(r'^(?:Facts|Versions) below were read\b[^\n]{0,400}$', l):
+            continue
+        cleaned.append(l)
+    lines = cleaned
+
     # drop decorative '---' separators (they would render as setext headings)
     lines = [l for i, l in enumerate(lines)
              if not (re.match(r'^(-{3,}|\*{3,}|_{3,})$', l.strip()) )]
@@ -1159,6 +1199,7 @@ def first_paragraph(body_md):
 def briefing_description(body, window, date, log, key):
     """'Weekly briefing for <window>: <first headline sentence>.' <= 160 chars."""
     tldr = ''
+    body = re.sub(r'^\*(?:The\s+)?[Ww]eekly companion to.*$', '', body, flags=re.M)
     m = re.search(r'^## (TL;DR|TL;DR — .*?)\s*$(.*?)(?=^## |\Z)', body, re.S | re.M)
     if m:
         tldr = plain_md(m.group(2))
@@ -1168,6 +1209,10 @@ def briefing_description(body, window, date, log, key):
     first = split_sentences(tldr)[0] if tldr else ''
     first = re.sub(r'^[-*]\s*', '', first)
     first = re.sub(r'^\d{1,2}\.\s+', '', first)
+    first = first.lstrip('\\')
+    if re.match(r'W\d{2} contract\b', first):
+        rest = [x for x in split_sentences(tldr) if not re.match(r'(?:[-*]\s*)?(?:\d{1,2}\.\s+)?W\d{2} contract\b', x)]
+        first = rest[0] if rest else first
     win = window or ('the week of %s' % date)
     if not first:
         first = title
@@ -1394,7 +1439,9 @@ def main():
             dek = split_sentences(first_para)[0] if first_para else title
         if spec.get('dek'):
             dek = spec['dek']
-        elif not any(it['old'] in dek for it in fixes.get(spec['slug'], {}).get('replace', [])):
+        elif not any(it['old'] in dek and it['old'] not in body
+                     for it in fixes.get(spec['slug'], {}).get('replace', [])):
+            # (a fix that only matches inside the subtitle needs the untidied text)
             dek = tidy_dek(dek, first_para)
         pool = [dek] + ([first_para] if plain_md(first_para) != plain_md(dek) else [])
         description = HAND_DESCRIPTIONS.get(spec['slug']) or \
@@ -1441,11 +1488,11 @@ def main():
         body, _, unresolved = transform_body(
             raw, index, drop_extra=DROP_HEAD_BRIEF)
         unresolved_all.update(unresolved)
-        # remove the companion preamble and "this run" paragraphs
+        # remove the companion preamble and the weekly-contract paragraph; keep everything else
         body = re.sub(r'^\*Companion to.*?\*\s*$', '', body.strip(), flags=re.M)
         body = '\n\n'.join(
             p for p in re.split(r'\n\n+', body)
-            if not re.search(r'\bthis run\b|\bcontract for this run\b', p))
+            if not re.search(r'\bcontract for this run\b', p))
         body = scrub_run(body)
         window = fm.get('window')
         title = str(fm.get('title') or stem)

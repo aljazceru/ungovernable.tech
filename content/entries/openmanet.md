@@ -49,7 +49,7 @@ Latest firmware release is **1.8.0**, published 2026-08-16, not a prerelease. Th
 | Radio | LoRa, sub-GHz ISM | 802.11ah, sub-GHz ISM | 802.11n/ac/ax, 2.4/5 GHz |
 | What crosses the hop | Short packets. Position if you leave it on. | Ethernet frames. Anything that speaks IP. | Ethernet frames. |
 | Power class | A small node can run for days. | A Raspberry Pi plus a HaLow radio. The documented battery option is a WaveShare UPS HAT D with 21700 cells, not a coin cell. | A mains or vehicle router. |
-| Measured field rate in this library | Text. See the field guide. | Phone speed test, 2 MHz, through a Starlink gate: about 0.3–2.8 Mbps inside 1.5 km. See below. | A normal Wi-Fi hop, until the Fresnel zone dies. |
+| Measured field rate (this note) | Text. See the field guide. | Phone speed test, 2 MHz, through a Starlink gate: about 0.3–2.8 Mbps inside 1.5 km. See below. | A normal Wi-Fi hop, until the Fresnel zone dies. |
 | Encryption of the mesh itself | Channel key, default published. | Optional HaLow password. batman-adv adds none. | None in batman-adv. WPA is a per-link choice. |
 
 Both Meshtastic and a US HaLow radio can sit in 902–928 MHz. They can interfere. They are not interoperable.

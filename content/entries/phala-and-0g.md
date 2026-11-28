@@ -14,7 +14,7 @@ aliases: ["Phala Cloud", "dstack", "0G Network"]
 tags: ["phala", "0g", "tee", "decentralized-compute", "attestation", "deep-dive"]
 ---
 
-**Status, 2026-10-27.** OpenRouter provider chart on phala.com (server-render) peaked at 183B tokens on 2026-10-23 and printed 41.2B on 2026-10-26. The 2026-10-19 figure of 94.4B was not the peak and did not hold. dstack is still v0.6.1 (2026-10-13), a security release: on AMD SEV-SNP a certificate request could pass against one `os_image_hash` and be issued against another. Register `ec43cb8c5e04b6bb6c53b33b16076a01d83d01f7f4b703f2f78a0d947d6247e6` before deploying 0.6.1 guest images. On-chain registration of that hash was not re-checked this update. Not v0.7. Detail in [Decentralized Compute Tuesday — October 27 2026 Weekly Update](/briefings/compute/2026-10-27/).
+**Status, 2026-10-27.** OpenRouter provider chart on phala.com (server-render) peaked at 183B tokens on 2026-10-23 and printed 41.2B on 2026-10-26. The 2026-10-19 figure of 94.4B was not the peak and did not hold. dstack is still v0.6.1 (2026-10-13), a security release: on AMD SEV-SNP a certificate request could pass against one `os_image_hash` and be issued against another. Register `ec43cb8c5e04b6bb6c53b33b16076a01d83d01f7f4b703f2f78a0d947d6247e6` before deploying 0.6.1 guest images. On-chain registration of that hash was not re-checked. Not v0.7. Detail in [Decentralized Compute Tuesday — October 27 2026 Weekly Update](/briefings/compute/2026-10-27/).
 
 ## Phala — position
 

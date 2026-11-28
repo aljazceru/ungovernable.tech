@@ -14,7 +14,7 @@ tags: ["financial", "lightning", "nostr", "bitcoin", "self-custody", "privacy", 
 related: ["lightning-network", "cashu-ecash", "p2p-markets-nostr-lightning", "lnbits"]
 ---
 
-*Three ways to pay a stranger without a platform: NIP-57 zaps inside Nostr, NIP-47 Nostr Wallet Connect as the wallet-connection standard underneath them, and the Podcasting 2.0 `podcast:value` tag that carries the same idea into RSS. They share one threat model and one weakness — the payment rail is decentralized, the *receipt* is not proof. Facts below were read on 2026-11-22 from `nostr-protocol/nips` (NIP-47, NIP-57, NIP-59, NIP-60, NIP-98), the `nostr-wallet-connect/nwc` extension repository, `Podcastindex-org/podcast-namespace`, `lnurl/luds` (LUD-05, LUD-06, LUD-16), the `getAlby/awesome-nwc` index, and from live Nostr relay measurements taken on three public relays. Not legal advice. Not investment advice.*
+*Three ways to pay a stranger without a platform: NIP-57 zaps inside Nostr, NIP-47 Nostr Wallet Connect as the wallet-connection standard underneath them, and the Podcasting 2.0 `podcast:value` tag that carries the same idea into RSS. They share one threat model and one weakness — the payment rail is decentralized, the *receipt* is not proof.
 
 Companion notes: [P2P Markets over Nostr and Lightning](/kb/p2p-markets-nostr-lightning/) for marketplaces and escrow over the same rails, [Lightning Network Deep Dive](/kb/lightning-network/) for the channel layer underneath, [Cashu and Chaumian Ecash](/kb/cashu-ecash/) for the mint-based alternative to zaps, [Payjoin and Ark](/kb/payjoin-and-ark/) for the privacy-preserving side of a Bitcoin payment, and [Nostr Deep Dive](/kb/nostr-protocol/) for what relays see.
 

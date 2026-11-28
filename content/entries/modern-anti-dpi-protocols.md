@@ -19,8 +19,6 @@ These four are reachability tools. They are not anonymity systems. The server yo
 
 A vendor page that says "undetectable" is a claim, not a measurement. The sections below separate protocol text, project docs, and dated measurements. Where no measurement newer than the cited paper exists in this note, the cell says so.
 
-Versions below were read from GitHub on 2026-11-04.
-
 | Project | Repo | Stars | Latest tag | Tag date | Pushed |
 |---------|------|------:|------------|----------|--------|
 | Xray-core | [XTLS/Xray-core](https://github.com/XTLS/Xray-core) | 42,602 | v26.10.31 | 2026-10-31 | 2026-11-04 |

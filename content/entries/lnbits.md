@@ -5,7 +5,7 @@ type: deep-dive
 pillars: ["money"]
 readiness: usable
 description: "LNbits is a modular accounting layer over Lightning and other funding sources; what it does with your funds depends entirely on the backend you choose."
-dek: "LNbits is software for operating money infrastructure, not a custody product — what it does with your funds is decided entirely by the funding source you point it at."
+dek: "Lightning Network Deep Dive covers the network; Accepting Bitcoin In Person is the operational guide built on this stack."
 updated: 2026-11-24
 created: 2026-11-24
 origin: vault
@@ -14,8 +14,6 @@ aliases: ["LNbits Merchant Stack", "LNbits Extensions", "Lightning Accounts Syst
 tags: ["bitcoin", "lightning", "lnbits", "merchant", "lnurl", "point-of-sale", "wallet-infrastructure", "financial", "counter-economics", "deep-dive"]
 related: ["accepting-bitcoin-in-person", "btcpay-server", "lightning-network", "value-for-value"]
 ---
-
-*Facts below were read on 2026-11-24 from lnbits.com, `docs.lnbits.com` (v1.7.1 docs: user's guide, wallet-backend comparison, FAQ, merchant-stack pages, extensions index, offline-shop page), the `lnbits/lnbits` GitHub repository (README, releases v1.6.0–v1.7.1), the PyPI `lnbits` package page, `news.lnbits.com`'s 1.7.0 security-update advisory, `arcbtc/LNURLPoS`, and the BTCPay Server docs Apps pages where the comparison demanded it. LNbits is software for *operating* money infrastructure, not a custody product — what it does with your funds is decided entirely by the funding source you point it at.*
 
 [Lightning Network Deep Dive](/kb/lightning-network/) covers the network; [Accepting Bitcoin In Person](/guides/accepting-bitcoin-in-person/) is the operational guide built on this stack. This note is about LNbits itself: what it is, what it is not, the extension model, the funding-source model, the merchant stack, and the security incident of November 2026 that every operator should know about.
 

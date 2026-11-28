@@ -4,7 +4,7 @@ slug: parallel-polis-and-agorism
 type: explainer
 pillars: ["money"]
 description: "Parallel polis and agorism: the political idea behind building institutions outside the state, from hackerspaces to cooperatives, and their limits."
-dek: "The political frame under the rest of this section: institutions built outside the state that let people transact, publish and live without asking permission."
+dek: "*The political frame under the rest of this section: institutions built outside the state that let people transact, publish and live without asking permission."
 updated: 2026-11-26
 created: 2026-11-26
 origin: vault
@@ -14,7 +14,7 @@ tags: ["parallel-polis", "agorism", "counter-economics", "hackerspaces", "popup-
 related: ["legal-exposure-parallel-economy", "financial-sovereignty", "p2p-markets-nostr-lightning"]
 ---
 
-*The political frame under the rest of this section: institutions built outside the state that let people transact, publish and live without asking permission. Facts below were read on 2026-11-26 from Václav Benda's "Paralelní polis" essay as dated 17 May 1978 (samizdat circulation; English translation "The Parallel Polis, or an Independent Society in Central and Eastern Europe", *Social Research* 55, 1988; markqvist's public-domain English translation repository), the *theanarchistlibrary.org* text of Samuel Edward Konkin III's *New Libertarian Manifesto* (first printing Anarchosamisdat Press, October 1980; second printing Koman Publishing, February 1983), the Platform Cooperativism Consortium's definitions (platform.coop), Trebor Scholz's *Platform Cooperativism* study (Rosa Luxemburg Stiftung, 2016), the International Cooperative Alliance's facts-and-figures and history pages and its 2021 congress discussion paper *Examining Our Cooperative Identity*, MONDRAGON's corporate pages and 2024/2025 annual reports, Vitalik Buterin's "Why I Built Zuzalu" (Palladium, 2023-10-06), Edge City's 2024 pop-up-city recap, and the public record of the Honduras Próspera arbitration (ICSID; claim US$10.775 billion; Reuters and the US State Department August 2025 report to Congress on Próspera ZEDE). Not legal advice. Not an endorsement of any jurisdiction.*
+*The political frame under the rest of this section: institutions built outside the state that let people transact, publish and live without asking permission.
 
 [Overview - Financial Sovereignty](/kb/financial-sovereignty/) covers the operational layer. This note covers the layer under it: **why** a parallel economy is attempted at all, who has tried it, what actually survived, and what the historical record says about failure modes. Every mechanism in this section — [P2P Markets over Nostr and Lightning](/kb/p2p-markets-nostr-lightning/), [Bitcoin Contracts and Escrow](/kb/bitcoin-contracts-and-escrow/), [Cashu and Chaumian Ecash](/kb/cashu-ecash/), [Value for Value](/kb/value-for-value/) — is a parallel-institution tool; this is the map of the institutions themselves.
 
