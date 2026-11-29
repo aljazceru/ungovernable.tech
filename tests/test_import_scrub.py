@@ -78,6 +78,11 @@ def test_briefing_pointers_are_stripped_from_entries():
     assert 'Words in the August 22 update stay.' in out
     assert 'Fact **A**: B.' in out
     assert 'Full citations' not in out and 'Next point.' in out
+    mixed = iv.strip_briefing_links(
+        'Top.\n\nSee [MTC](/kb/mtc/) and [PQS \u2014 August 01 2026 Weekly Update](/briefings/post-quantum/2026-08-01/) for full details.\n\n'
+        'See %s.\n\nEnd.' % link)
+    assert 'See [MTC](/kb/mtc/) for full details.' in mixed      # real link survives
+    assert '\n\n\n' not in mixed and 'Weekly Update' not in mixed
 
 
 def test_entry_text_without_briefing_links_is_unchanged():
@@ -95,7 +100,7 @@ def test_changelog_groups_briefings_by_iso_week_and_ranks_entries():
     out = iv.changelog_from_briefings(Idx, seen)
     assert [x['date'] for x in out] == ['2026-10-28', '2026-10-21']
     assert out[0]['series'] == ['Decentralized DNS', 'PIR']
-    assert out[0]['entries'] == ['/kb/a/', '/kb/b/']
+    assert out[0]['most_cited'] == ['/kb/a/', '/kb/b/'] and out[0]['cited_total'] == 2
 
 
 def test_verb_phrase_this_run_is_left_alone():

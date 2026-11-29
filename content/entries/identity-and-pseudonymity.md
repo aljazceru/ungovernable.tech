@@ -480,7 +480,7 @@ This convergence is significant for ungovernable infrastructure: it means a user
 
 ### OpenPGP WoT: PGPainless last commit September 2025, Sequoia-PGP reference solid
 
-The PGPainless WoT module (NLnet/NGI Assure-funded, Java/Kotlin) last showed significant commits in September 2025 (Gradle 8.8 upgrade), suggesting the funded development phase may be concluding. The module implements path computation based on Sequoia-PGP's published WoT specification, which remains the definitive formal reference for OpenPGP trust path calculation. For the UngovernableTech vault: OpenPGP WoT is at a stable, mature point in its lifecycle rather than a rapid-development phase. The practical takeaway is that Sequoia's specification is what implementations should test against, and PGPainless is the Java/Kotlin integration point.
+The PGPainless WoT module (NLnet/NGI Assure-funded, Java/Kotlin) last showed significant commits in September 2025 (Gradle 8.8 upgrade), suggesting the funded development phase may be concluding. The module implements path computation based on Sequoia-PGP's published WoT specification, which remains the definitive formal reference for OpenPGP trust path calculation. OpenPGP WoT is at a stable, mature point in its lifecycle rather than a rapid-development phase. The practical takeaway is that Sequoia's specification is what implementations should test against, and PGPainless is the Java/Kotlin integration point.
 
 ### Trust score visibility: from library feature to UI default
 
@@ -517,7 +517,7 @@ Three active IETF drafts show the OpenPGP ecosystem receiving unusual maintenanc
 
 Collectively these drafts signal that OpenPGP, far from being dormant, is under active protocol maintenance — relevant for anyone relying on GPG WoT as part of their identity stack.
 
-## June 14, 2026 — Sunday Weekly Update
+## June 14, 2026 update
 
 ### NIP-57 Zap Milestone: 1 Million Zaps
 

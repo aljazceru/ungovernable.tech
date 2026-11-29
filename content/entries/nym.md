@@ -204,7 +204,7 @@ Recent product signals: NymVPN v2026.11 Mixnet Tuning (user-controlled cover tra
 | Geo Exclusion beta | External SOCKS5 proxy for excluded regions (China first) | Aug 19, 2026 | nym.com/blog/geo-exclusion-split-tunneling |
 | Censorship roadmap | AmneziaWG, QUIC, Outfox; AI-adaptive adversary acknowledgment | 2026 | nym.com/blog/nym-censorship-resistance-2026 |
 | Community critique | "privacy theater" thread — corporate gating critique | ongoing (Aug 8, 2026 update) | discuss.privacyguides.net/t/38335 |
-| Infrastructure concentration | Stark Industries bulk-hosting case | Aug 2026 | Aug 7 weekly update |
+| Infrastructure concentration | Stark Industries bulk-hosting case | Aug 2026 | — |
 
 ## Open questions
 
@@ -247,8 +247,6 @@ Three post-release follow-ups the same week:
 | NymVPN pinned-gateway blacklist fix | #6272 | merged 2026-09-03 |
 | NymVPN v2026.12.4-beta.1 release | `nym-vpn-v2026.12.4-beta.1` tag | 2026-09-03 |
 
-
-
 ## October 30, 2026 Update — binaries v2026.21-hanoi; crates.io still 1.21.6
 
 The September section above is historical on versions. [nym-binaries-v2026.21-hanoi](https://github.com/nymtech/nym/releases/tag/nym-binaries-v2026.21-hanoi) published `2026-10-28T16:14:38Z`. Tag `nym-node` version is **1.43.0**. The NMv3 commits in that changelog were already merged in early October; the new fact is that they are in a binary cut. Operator release notes live on [`develop`](https://github.com/nymtech/nym/blob/develop/documentation/docs/content/operators/changelog.mdx) (PR #7377, merged 2026-10-28T17:05:10Z). The same file on the binary tag still opens on v2026.20-glasgow.
@@ -256,5 +254,4 @@ The September section above is historical on versions. [nym-binaries-v2026.21-ha
 Those develop notes say Delegations and Service Grant nodes must run Latest or the immediately preceding binary, and that a missed Delegations node has its delegated stake withdrawn without an individual notice. They also thank validators for a completed network upgrade and claim a 20–40% mixnet transaction-cost cut. That paragraph is the docs page's claim; it was not re-measured here. It is not the credential-issuer rotation. The [Sep 24 upgrade post](https://nym.com/blog/nymvpn-network-upgrade) still says the rotation date will be announced soon.
 
 [NIP-15](https://forum.nym.com/t/nip-15-nym-exit-policy-update-opening-port-8000-for-railgun-app/2682) (created 2026-10-27, status `proposed`) would open exit port 8000 for the Railgun desktop app. Not shipped. NymVPN has no release after v2026.14.0 (Oct 21); the public blog post is dated 2026-10-26. crates.io `nym-sdk` max version is still **1.21.6** (2026-09-04).
-
 

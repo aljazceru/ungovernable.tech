@@ -629,7 +629,7 @@ def build_search_index(data):
     wn = data.get('whats_new') or []
     idx.append({'t': "What's new", 'u': '/whats-new/', 'k': 'Changelog', 'p': [],
                 'd': 'Dated changelog of site updates, linking to each entry changed.',
-                'a': ' '.join(text_of(i['html']) for i in wn[:40]), 'h': '', 'r': ''})
+                'a': 'changelog updates releases research refresh', 'h': '', 'r': ''})
     return idx
 
 
@@ -799,15 +799,20 @@ def load_whats_new(entries, pillars):
     pk = {p['key']: p for p in pillars}
     if os.path.exists(gen):
         for it in yaml.safe_load(open(gen, encoding='utf-8')) or []:
+            cited = [u for u in it['most_cited'] if u in by_url]
             links = ', '.join('[%s](%s)' % (by_url[u]['title'].replace('[', '(').replace(']', ')'), u)
-                              for u in it['entries'] if u in by_url)
+                              for u in cited)
             md = 'Weekly research refresh (%s).' % ', '.join(it['series'])
-            if not links:
-                # early weeks name no entry: point at the pillar hubs instead
-                links = ', '.join('[%s](/pillars/%s/)' % (pk[k]['name'], k)
-                                  for k in it.get('pillars', []) if k in pk)
             if links:
-                md += ' Entries revised or extended: %s.' % links
+                total = it.get('cited_total', len(cited))
+                md += (' Entries the research notes cited most: %s' % links
+                       + (' (%d of %d).' % (len(cited), total) if total > len(cited) else '.'))
+            else:
+                # early weeks name no entry: point at the pillar hubs instead
+                hubs = ', '.join('[%s](/pillars/%s/)' % (pk[k]['name'], k)
+                                 for k in it.get('pillars', []) if k in pk)
+                if hubs:
+                    md += ' Pillars covered: %s.' % hubs
             html, _ = render_md(md)
             items.append({'date': str(it['date']), 'html': html.strip(), 'kind': 'research'})
     items.sort(key=lambda x: (x['date'], x['kind'] == 'site'), reverse=True)
@@ -1200,7 +1205,8 @@ def main():
 
     # ---------- sitemap / robots / feed / llms -----------------------------------
     urls = [('/', None), ('/pillars/', None), ('/directory/', None),
-            ('/glossary/', None), ('/about/', None), ('/whats-new/', None),
+            ('/glossary/', None), ('/about/', None),
+            ('/whats-new/', (data['whats_new'] or [{}])[0].get('date')),
             ('/method/', None), ('/sources/', None)]
     if data.get('possible'):
         urls.append(('/possible/', None))
@@ -1293,12 +1299,14 @@ def main():
         w(rel, stub_html('/'))
     # retired weekly-briefing URLs -> changelog
     rfile = os.path.join(ROOT, 'content', 'redirects.txt')
-    for line in open(rfile, encoding='utf-8'):
-        path = line.strip()
-        if not path or path.startswith('#'):
-            continue
-        assert path.startswith('/') and path.endswith('/'), path
-        w(path.lstrip('/') + 'index.html', stub_html('/whats-new/'))
+    with open(rfile, encoding='utf-8') as fh:
+        for line in fh:
+            path = line.strip()
+            if not path or path.startswith('#'):
+                continue
+            if not (path.startswith('/') and path.endswith('/')) or '..' in path:
+                raise SystemExit('content/redirects.txt: bad path %r' % path)
+            w(path.lstrip('/') + 'index.html', stub_html('/whats-new/'))
 
     # ---------- icons / og / csp ---------------------------------------------------
     favicons()

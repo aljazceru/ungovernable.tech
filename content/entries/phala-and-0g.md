@@ -233,17 +233,15 @@ The paradox to track: **PHA hit its all-time low Aug 3 ($0.01922)** and trades ~
 
 ### DeAI Dashboard Placement (August 2026)
 
-Per the DeAI Dashboard coverage (Aug 14), Phala's OpenRouter-served tokens and phala.com live chart make it one of the independently-tracked networks; its OpenRouter provider listing remains a key distribution channel — a dependency given Stripe's acquisition of OpenRouter (Aug 19, $7.5B).
+Per DeAI Dashboard coverage (Aug 14), Phala's OpenRouter-served tokens and phala.com live chart make it one of the independently-tracked networks; its OpenRouter provider listing remains a key distribution channel — a dependency given Stripe's acquisition of OpenRouter (Aug 19, $7.5B).
 
 ### September 08, 2026 Update — 40.4B Tokens/Day Peak, dstack Repo Re-org, Audit Settled
 
-The Sept 2–8 weekly update confirmed three structural moves that harden Phala's standing on the OpenRouter provider surface:
+In the week of 2–8 September, three structural moves hardened Phala's standing on the OpenRouter provider surface:
 
 1. **New peak: 40.4B tokens/day on the Sept 2 home-page snapshot** (vs 28.1B at the Sept 5 server-render — the home page captures the most-recent rolling-window peak, with 10 active models, vs 7 in late August). Phala cleared the 40B/day ceiling for the first time and remains the only DePIN-native network hitting Groq-class last-week token volumes inside the Stripe-owned OpenRouter surface.
 2. **dstack repo re-org is now visible on GitHub.** `Phala-Network/dstack-cloud` was archived by the owner on Jun 10, 2026 (read-only, 6★, 2,263 commits, no successor pointer). The canonical runtime is **`Dstack-TEE/dstack`** — the GitHub org rename is consistent with the `go get github.com/Dstack-TEE/dstack/sdk/go` import path now published on the dstack landing page. Auditors and CI consumers should pin to `Dstack-TEE/dstack` (not `Phala-Network/dstack-cloud`) when wiring in 2026 H2.
 3. **zkSecurity audit (May–June 2026) formally announced (Aug 13)** as the first OS-level TEE platform audit; the dstack Attestation Pipeline Hardening follow-up was published Jun 16. By the time SOC 2 / HIPAA / ISO 27001 buyers come asking, the audit answer is on the public record.
-
-
 
 ## Primary sources
 

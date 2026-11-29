@@ -249,7 +249,7 @@ Additional August 2026 milestones:
 - **Cloudflare ML-DSA timeline**: hybrid ML-DSA cert standard July 2026; ML-DSA-in-TLS RFC August 2026; first WebPKI certs early 2027.
 - **GRI Threat Survey**: 28–49% CRQC probability within 10 years (record high).
 
-
+See [Merkle Tree Certificates](/kb/merkle-tree-certificates/) for full details.
 
 ## Primary sources and documentation
 
@@ -339,8 +339,6 @@ Additional August 2026 milestones:
 | **2031** | M-26-15 Phase 4 — **signature** migration |
 | 2035 | M-26-15 Phase 5 — full migration |
 
-
-
 ## Library state, 2026-10-10 (status check)
 
 | Project | Version | Notes |
@@ -400,8 +398,6 @@ No first-line PQC cryptanalysis paper published in the Oct 3 → Oct 10 IACR ePr
 - `draft-ietf-plants-merkle-tree-certs-05` — **unchanged**; no -06 visible in W41
 - `draft-ietf-cose-falcon-04` — **unchanged** (expired Sept 16); no -05
 - FIPS 206 — **unchanged** (NIST silence); +36 days since last Perlner post
-
-
 
 ## Library state, 2026-10-17 (status check, refreshed)
 
@@ -475,8 +471,6 @@ No first-line PQC cryptanalysis paper published in the Oct 3 → Oct 10 IACR ePr
 - **AWS Security Blog "Quantum-resistant signing on AWS" Part 1** — first end-to-end cloud-provider ML-DSA supply-chain guide
 - **IACR CHES 2026** (Oct 11-15 Antalya) + **LightSec 2026** (Oct 11) — SEALSQ "Cross-information lattice attack on ML-KEM" peer-reviewed paper
 
-
-
 ## Library state, 2026-10-24 (status check)
 
 The 2026-10-17 snapshot above is kept as that week's record. Several of its "current" cells were already wrong on 2026-10-17. This table is the verified state on 2026-10-24.
@@ -510,8 +504,6 @@ The 2026-10-17 snapshot above is kept as that week's record. Several of its "cur
 - WPEC 2026 is October 26–28, not 26–29. Page updated 2026-10-23.
 - OMB M-26-15 deadline 2026-10-22 passed. No public submission roster found.
 
-
-
 ### Oct 24 → Oct 31 deltas
 
 | Item | State verified 2026-10-31 | Source |
@@ -526,8 +518,6 @@ The 2026-10-17 snapshot above is kept as that week's record. Several of its "cur
 | Composite ML-DSA | Still blocked: Final Approval Pending. Newest history row 2026-10-20. | datatracker |
 | FIPS 206 IPD | Three NIST URLs 404. News page unchanged (updated 2026-08-05). | HTTP + news page |
 | cose-falcon | Expired & archived. Last updated 2026-09-16. Predates this window. | datatracker |
-
-
 
 ## Primary sources
 

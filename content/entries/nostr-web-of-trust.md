@@ -6,7 +6,7 @@ pillars: ["identity"]
 readiness: experimental
 description: "How Nostr uses the social graph to fight spam and rank content without central moderation: trust scores, NIPs, implementations and attacks."
 dek: "Nostr lets anyone create a keypair and publish without asking permission; a web of trust is how clients and relays decide whom to believe, using a local, user-chosen social graph."
-updated: 2026-10-25
+updated: 2026-11-29
 created: 2026-05-07
 origin: vault
 source: "02-Cryptography/Nostr Web of Trust.md"

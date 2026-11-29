@@ -151,12 +151,13 @@ LEAK_GUARD = re.compile(
     r"\bvault's\b|\bVault note:|"
     # capitalised internal wording; HashiCorp/Key/OCI Vault, password vaults and
     # Bitcoin vaults never read "in the Vault" or "Vault <internal noun>"
-    r"\b(?:in|from|into|of) the Vault\b(?! (?:plugin|server|API))|\bVault (?:notes?|links?|entr(?:y|ies)|gap|backlog)\b")
+    r"\b(?:in|from|into|of) the Vault\b(?! (?:plugin|server|API))|\bVault (?:notes?|links?|entr(?:y|ies)|gap|backlog)\b|"
+    r"\bvault (?:user|state|topics)\b|\bUngovernableTech\b|\b[Ww]eekly [Uu]pdate\b")
 
 WIKILINK = re.compile(r'\[\[([^\]]+?)\]\]')
 
 # Wikilink targets that have no mapped vault note but a good real-world home:
-# existing site pages, briefings, or authoritative external URLs (all verified
+# existing site pages, retired briefings (links are stripped later), or authoritative external URLs (all verified
 # to return 200 at authoring time). Keyed by the wikilink's final name segment.
 WIKILINK_OVERRIDES = {
     # existing site entries / pillars / briefings
@@ -1226,26 +1227,38 @@ def strip_briefing_links(text):
             parts = re.split(r'(?<=[.!?])\s+', line)
             # a sentence is only a pointer when it opens like one, or when it names a
             # whole weekly note by its title ("... are in [PIR Wednesday ... Weekly Update](...)")
-            parts = [x for x in parts if not ('/briefings/' in x and (
-                _BPOINTER.match(x) or re.search(r'Weekly Update\]\(/briefings/', x)))]
-            line = ' '.join(parts)
+            kept = []
+            for x in parts:
+                if '/briefings/' in x and (_BPOINTER.match(x)
+                                           or re.search(r'Weekly Update\]\(/briefings/', x)):
+                    if re.search(r'\]\(/(?:kb|guides|pillars)/', x):
+                        # the sentence also points at a real page: drop only the briefing clause
+                        x = re.sub(r'\s*(?:,|and|\+)\s+' + _BLINK + r'(?:\s*\u00a7\s*\d+)?', '', x)
+                        x = re.sub(_BLINK, '', x)
+                        kept.append(x)
+                    continue
+                kept.append(x)
+            line = ' '.join(kept)
+            if not line.strip():
+                continue                               # the line was only a pointer
         line = re.sub(r'\[([^\]]*)\]\(/briefings/[^)\s]*\)', r'\1', line)   # leftovers: keep the words
         out.append(line.rstrip())
-    return '\n'.join(out)
+    return re.sub(r'\n{3,}', '\n\n', '\n'.join(out))
 
 
 # ---------------------------------------------------------------- changelog
 
 def changelog_from_briefings(index, seen):
     """Group briefing notes by ISO week -> [{date, series, entries}] newest first."""
-    import datetime
     pill = {sp['series']: sp.get('pillars') or [] for sp in index.brief_specs}
     names = {sp['series']: re.sub(r' (?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)$', '', sp['name'])
              for sp in index.brief_specs}
     weeks = {}
     for (series, date), info in seen.items():
-        y, m, d = (int(x) for x in date.split('-'))
-        wk = datetime.date(y, m, d).isocalendar()[:2]
+        try:
+            wk = datetime.date.fromisoformat(str(date)).isocalendar()[:2]
+        except ValueError:
+            raise SystemExit('weekly note %s/%s has no usable ISO date' % (series, date))
         w = weeks.setdefault(wk, {'date': date, 'series': [], 'links': Counter(),
                                   'pillars': []})
         for k in pill.get(series, []):
@@ -1258,9 +1271,11 @@ def changelog_from_briefings(index, seen):
         w['links'].update(info['links'])
     out = []
     for wk, w in sorted(weeks.items(), reverse=True):
-        top = sorted(w['links'].items(), key=lambda kv: (-kv[1], kv[0]))[:8]
+        ranked = sorted(w['links'].items(), key=lambda kv: (-kv[1], kv[0]))
         out.append({'date': w['date'], 'series': sorted(w['series']),
-                    'entries': [u for u, _ in top], 'pillars': sorted(w['pillars'])})
+                    'cited_total': len(ranked),
+                    'most_cited': [u for u, _ in ranked[:8]],
+                    'pillars': sorted(w['pillars'])})
     return out
 
 # ---------------------------------------------------------------- glossary
@@ -1596,6 +1611,7 @@ def main():
         if rel.startswith('content/entries/'):
             for m in LEAK_GUARD.finditer(content):
                 leaks.append('%s: %r' % (rel, content[max(0, m.start() - 40):m.end() + 40]))
+        if rel.startswith('content/'):
             for m in re.finditer(r'\]\(/briefings/', content):
                 leaks.append('%s: link to a retired /briefings/ page: %r'
                              % (rel, content[max(0, m.start() - 40):m.end() + 40]))

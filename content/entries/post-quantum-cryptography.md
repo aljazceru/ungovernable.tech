@@ -201,7 +201,7 @@ liboqs activity on `main` in late May 2026 confirms active maintenance:
 - **2026-05-27**: Patched an **AVX512VL implementation bug in SHA3-512** (`#2442`) — incorrect incremental absorption that would produce wrong hashes when processing data in multiple steps. The AVX512 code path is critical for high-throughput applications; any code using liboqs's SHA3-512 for incremental hashing should verify its version.
 - **2026-05-22**: Added NIST LMS signature verification KATs (`#2435`), expanding hash-based signature coverage in the test suite.
 
-These commits postdate the May 23 vault state and indicate the PQ reference library is actively hardening after the v0.15.0 (November 2025) release.
+These commits postdate the earlier May 23 review and indicate the PQ reference library is actively hardening after the v0.15.0 (November 2025) release.
 
 ### Production ML-DSA implementations: ePrint audit findings (ePrint 2026/1032)
 
@@ -407,8 +407,6 @@ M-26-15's five phases run 2026→2035, with **key establishment by 2030 and sign
 
 On **August 13, 2026** EF researcher Justin Drake announced Ethereum L1 is abandoning Poseidon for SHA-2 or BLAKE2s; the $992K Poseidon1 Collision Prize (scheduled to January 2029) had been paused August 1. Nobody broke full-round Poseidon — binary-field proof systems (Binius; Diamond–Posen, EUROCRYPT 2025) made standard bit-oriented hashes cheap enough to prove that an arithmetization-friendly hash was no longer necessary. With lean Ethereum making the hash the single primitive across consensus (leanXMSS aggregate signatures, ~3,000 bytes vs 96 for BLS), data availability, and zkVM, and ~898K active validators implying roughly 374,000 hash verifications/second, the hash choice *is* the roadmap. **The transferable lesson: a primitive chosen to fit the performance constraint of its moment becomes a liability when the constraint moves, and constraints move faster than confidence accumulates around a young design.** See [STARKs](/kb/starks/) and [Bitcoin PQ Migration](/kb/bitcoin-post-quantum-migration/).
 
-
-
 ## Updated deployment status (Late September 2026)
 
 ### Both pure PQ-TLS documents re-blocked under appeal on the same day
@@ -449,11 +447,9 @@ The operational upshot: **ML-KEM + HQC hybrid is now the most explicitly-named d
 - **OpenSSL 4.1.0-beta1** (Sept 23) — first beta of the 4.1 feature line, three weeks after alpha1. PQ-capable-branch security releases (4.0.3 / 3.6.5 / 3.5.9 from Sept 9) had no fresh advisory in this window.
 - **oqs-provider** commit 36cafae0 (Sept 19) updated MAYO, MQOM, and SNOVA to NIST Round 3 variants; tagged 0.12.0-rc2 Sept 16.
 
-
-
 ## Updated deployment status (October 31 2026)
 
-Apple's announced end-of-October Merkle Tree Certificate draft did not land in [apple/apple-root-program](https://github.com/apple/apple-root-program) (`pushed_at` still 2026-10-16). Chrome's did: CQRP policy **Version 0.4.0 (RC 1.0.0)**, last updated 2026-10-28, aligned to `draft-ietf-plants-merkle-tree-certs-07`, still marked draft, live at the draft-policy URL. OpenSSL closed DTLS issue #33242 on 2026-10-30; the fixing commit is not in tag `openssl-4.1.0`. liboqs tag is still 0.16.0; `main` disabled Classic McEliece by default and merged SDitH. Neither change is a parameter break.
+Apple's announced end-of-October Merkle Tree Certificate draft did not land in [apple/apple-root-program](https://github.com/apple/apple-root-program) (`pushed_at` still 2026-10-16). Chrome's did: CQRP policy **Version 0.4.0 (RC 1.0.0)**, last updated 2026-10-28, aligned to `draft-ietf-plants-merkle-tree-certs-07`, still marked draft, live at the draft-policy URL. OpenSSL closed DTLS issue #33242 on 2026-10-30; the fixing commit is not in tag `openssl-4.1.0`. liboqs tag is still 0.16.0; `main` disabled Classic McEliece by default and merged SDitH. Neither change is a parameter break. Side-channel key-recovery papers from the same weeks: [ePrint 2026/2643](https://eprint.iacr.org/2026/2643) (single-trace ML-DSA secret-key recovery), [2026/2658](https://eprint.iacr.org/2026/2658) (recovering the Fisher-Yates permutation in ML-DSA) and [2026/2656](https://eprint.iacr.org/2026/2656) (Falcon key recovery from sampler leakage).
 
 ## Primary sources
 

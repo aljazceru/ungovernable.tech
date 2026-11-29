@@ -264,7 +264,7 @@ Katzenpost is less consumer-visible than Nym, but architecturally important: fed
 - Sybil resistance: a majority-controlled mixnet is broken. Tor's directory authorities and Nym's staking are defenses of different kinds.
 - User error: browser fingerprinting, DNS leaks, and login-session correlation routinely deanonymize mixnet users.
 
-## Relation to other vault topics
+## Relation to other topics
 
 ### Confidential AI inference
 

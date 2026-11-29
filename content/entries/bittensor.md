@@ -166,13 +166,11 @@ Two industry stages now bracket the September calendar:
 
 The Exploit Summit 2026 lineup confirms the SN64 throughput lead from the Aug 25 weekly (Chutes at 425B tokens/day, more than the rest of the DePIN compute networks combined) and the **100+ subnet teams** framing. **Grayscale GTAO S-1 decision window still open** — no SEC ruling this week. Grayscale's Apr 3 S-1 to convert Grayscale Bittensor Trust to a spot ETF on NYSE Arca (ticker GTAO) remains in flight. The Grayscale AI Fund retains its **43% TAO allocation** per the Sep 1 weekly. **Bitwise TAO Strategy ETF** (60% TAO + rest in TAO ETP) is in flight alongside GTAO.
 
-
-
 ## Honest assessment
 
 Bittensor is the most economically significant decentralized AI project. Whether that significance is *because* the technology produces real value, or *despite* the technology being a coordination mechanism for speculation, is genuinely contested. Both arguments have merit.
 
-For a vault focused on sovereignty primitives: Bittensor is interesting because it demonstrates token-coordinated AI infrastructure at production scale, with all the trade-offs that implies. It isn't the right tool for confidential inference (use Phala) or cheap deployment (use Akash); it's the right tool for participating in a decentralized AI marketplace where rewards align loosely with quality.
+For readers focused on sovereignty primitives: Bittensor is interesting because it demonstrates token-coordinated AI infrastructure at production scale, with all the trade-offs that implies. It isn't the right tool for confidential inference (use Phala) or cheap deployment (use Akash); it's the right tool for participating in a decentralized AI marketplace where rewards align loosely with quality.
 
 ## Primary sources
 

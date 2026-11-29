@@ -433,7 +433,6 @@ def test_whats_new_page_is_dated_linked_and_in_nav():
     for r in rows:
         if r.select_one('.wn-text a') is None:
             raise AssertionError('changelog line without a link: ' + r.get_text(' ', strip=True))
-    ents = entries()
     for a in soup.select('.wn-text a'):
         href = a['href']
         assert href.startswith('/'), href
@@ -441,7 +440,6 @@ def test_whats_new_page_is_dated_linked_and_in_nav():
     for page in ('index.html', 'about/index.html', 'whats-new/index.html'):
         pt = open(os.path.join(PUBLIC, page), encoding='utf-8').read()
         assert pt.count('href="/whats-new/"') >= 2, page
-    assert ents  # entries load
 
 
 def test_curated_changelog_links_name_real_entries():

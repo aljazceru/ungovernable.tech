@@ -208,8 +208,6 @@ What changed: the team's published schedule moved from quarterly buckets to fixe
 
 **AEP-79 Shared Security** is the security/economics pillar the Cosmos-to-Solana migration debate has been circling. The **late-2026 target** means a chain decision (or a no-migration defense) is structurally required by year-end. AKT traded $0.465–$0.561 across Sept 4–7 (CMC AI Sep 7), with a "$2 target" framing from a bullish analyst offset by persistent sell pressure testing critical support.
 
-
-
 ## Comparison
 
 | Dimension | Akash | Phala / Marlin | io.net | Render |

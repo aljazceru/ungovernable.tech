@@ -36,7 +36,7 @@ smoke signals over nostr to [aljaz@nostr.si](https://nostr.at/aljaz@nostr.si).
       pages/*.md             about.md, method.md (optional; built-in text otherwise)
     scripts/
       vault_map.yml          editorial map: research vault -> slugs, types, readiness; optional `level:` (guides: beginner|intermediate|advanced) and `dek:` override
-      import_vault.py        vault -> content/ (entries, briefings, glossary, sources)
+      import_vault.py        vault -> content/ (entries, changelog lines, glossary, sources)
       import_directory.py    legacy link pages (branch main) -> content/directory/
       build.py               renders the whole site into public/
       csp.py                 the Content-Security-Policy, shared by build.py and serve.py
