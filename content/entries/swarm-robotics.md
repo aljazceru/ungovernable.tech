@@ -22,7 +22,7 @@ This entry is a map of what exists, what is possible and how mature it is. It is
 
 ## Why it belongs on a resilience site
 
-- **No single point of control.** A central controller is also a central point of failure, of jamming, and of coercion. Decentralized coordination removes the thing everyone else's design depends on.
+- **No single point of control.** A central controller is also a central point of failure, of jamming, and of coercion. Decentralized coordination removes a dependency that centralized designs share.
 - **Works when links do not.** Real radio links are lossy, slow and short-ranged. Systems built for that from the start, such as [vswarm](/kb/compare-open-source-swarm-projects/), which uses no inter-agent communication at all, are the swarm equivalent of the [off-grid networks](/kb/off-grid-networks/) this library covers.
 - **Scales by adding cheap parts.** The research bet is that many small, inexpensive, replaceable units can match one large, fragile one. Fieldwork on mapping with nano-drones found that mapping time fell as agents were added (see [the swarm project comparison](/kb/compare-open-source-swarm-projects/)).
 - **Same constraints as the mesh pillar.** Low bandwidth, intermittent links, tight power budgets and no infrastructure are exactly the conditions [Meshtastic](/kb/meshtastic/), [Reticulum](/kb/reticulum/) and [off-grid power](/guides/off-grid-power-and-antennas/) design for.

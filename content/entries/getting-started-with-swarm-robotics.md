@@ -50,7 +50,7 @@ For dividing an area among agents, see [Cortés et al. on coverage control](http
 
 Real swarms rarely have a clean network. Make the simulator model that before you trust any result.
 
-- **Limit what you share.** Send small, periodic state messages (position, velocity, a status flag), not maps or video. ESP-NOW, a connectionless Wi-Fi protocol for ESP32 boards, carries up to 250 bytes per packet in v1.0 (v2.0 raises this to 1470 bytes), per [Espressif's documentation](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/network/esp_now.html); LoRa is slower and smaller still (see the [LoRa Mesh Field Guide](/guides/lora-mesh-field-guide/)).
+- **Limit what you share.** Send small, periodic state messages (position, velocity, a status flag), not maps or video. ESP-NOW, a connectionless Wi-Fi protocol for ESP32 boards, carries up to 250 bytes per packet in v1.0 (v2.0 raises this to 1470 bytes), per [Espressif's documentation](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/network/esp_now.html); LoRa is slower still (see the [LoRa Mesh Field Guide](/guides/lora-mesh-field-guide/)).
 - **Inject faults.** Drop packets, add delay and cut random links in your simulation. Check that the formation degrades gracefully instead of oscillating or colliding.
 - **Try sensing instead of messaging.** The [vswarm](https://github.com/lis-epfl/vswarm) paper shows flocking from onboard cameras with no inter-agent communication ([arXiv:2012.01245](https://arxiv.org/abs/2012.01245)).
 - **Start with Wi-Fi for demos.** A plain Wi-Fi network is the easiest way to move from simulation to a bench test; then move to ESP-NOW or a mesh link once the algorithms work.
