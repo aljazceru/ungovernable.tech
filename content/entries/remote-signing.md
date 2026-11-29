@@ -201,7 +201,7 @@ A signer holds the keys, so its own bugs matter more than relay bugs. Amber has 
 - [GHSA-5fjp-ghh8-wch8](https://github.com/greenart7c3/Amber/security/advisories/GHSA-5fjp-ghh8-wch8) (medium): NIP-46 connection secrets and local private keys were stored in plaintext in the app database.
 - [GHSA-8844-q5vh-9j8f](https://github.com/greenart7c3/Amber/security/advisories/GHSA-8844-q5vh-9j8f) (low): a batch of eight defence-in-depth items.
 
-**Amber 6.6.9 (14 October 2026)** fixed three more, all affecting 6.6.8 and earlier:
+**Amber 6.6.9 (14 October 2026)** fixed three more, all affecting 6.6.8 and earlier (the key-loss one only from 6.5.0):
 
 - [GHSA-8f7m-9g64-vrjw](https://github.com/greenart7c3/Amber/security/advisories/GHSA-8f7m-9g64-vrjw) (high): revoked or rejected permissions could keep authorizing signing requests, because a cache race let a stale grant outlive the revocation.
 - [GHSA-g62f-m6pm-jv9p](https://github.com/greenart7c3/Amber/security/advisories/GHSA-g62f-m6pm-jv9p) (high): on Android 10 and later, a copied nsec, ncryptsec or seed phrase was usually not cleared from the clipboard after the promised 60 seconds.

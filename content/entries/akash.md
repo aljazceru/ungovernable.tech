@@ -204,7 +204,7 @@ The Akash 2026 roadmap page now lists four Q4 deliverables with concrete complet
 | Onchain Provider Incentives (AEP-53) | **Dec 31, 2026** | Estimated |
 | Akash on Shared Security (AEP-79) | **Dec 31, 2026** | Estimated |
 
-What changed: the team's published schedule moved from quarterly buckets to fixed dates. AEP-46 Spot Instances has been Draft for 23 months; AEP-67 Console Bid Screening has been Last Call for 16 months. The Sep 1 weekly confirmed AEP-46 + AEP-67 were delivered Aug 30/31 — those were the preceding gates to the Q4 deliverables.
+What changed: the team's published schedule moved from quarterly buckets to fixed dates. AEP-46 Spot Instances has been Draft for 23 months; AEP-67 Console Bid Screening has been Last Call for 16 months. As of 1 September, AEP-46 + AEP-67 were delivered Aug 30/31 — those were the preceding gates to the Q4 deliverables.
 
 **AEP-79 Shared Security** is the security/economics pillar the Cosmos-to-Solana migration debate has been circling. The **late-2026 target** means a chain decision (or a no-migration defense) is structurally required by year-end. AKT traded $0.465–$0.561 across Sept 4–7 (CMC AI Sep 7), with a "$2 target" framing from a bullish analyst offset by persistent sell pressure testing critical support.
 

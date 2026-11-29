@@ -444,7 +444,7 @@ The operational upshot: **ML-KEM + HQC hybrid is now the most explicitly-named d
 
 - **liboqs `main`** added AES-192 support (commit b196b57, Sept 24), fixed XMSS code-scan issues (#2577 Sept 21), and shipped a security fix for OOB access in `xmss_core_sign` on secret-key OID mismatch (#2511 Sept 21). Current tagged release remains **0.16.0** (2026-07-09). 3,071 stars.
 - **AWS-LC v5.10.0** (Sept 23) — fifth release of September. Hardening sweep across multiple code paths; OpenSSL-compatible rehash -compat support; `ca`-command failure-mode fix.
-- **OpenSSL 4.1.0-beta1** (Sept 23) — first beta of the 4.1 feature line, three weeks after alpha1. PQ-capable-branch security releases (4.0.3 / 3.6.5 / 3.5.9 from Sept 9) had no fresh advisory in this window.
+- **OpenSSL 4.1.0-beta1** (Sept 23) — first beta of the 4.1 feature line, three weeks after alpha1. PQ-capable-branch security releases (4.0.3 / 3.6.5 / 3.5.9 from Sept 9) had no fresh advisory in this period.
 - **oqs-provider** commit 36cafae0 (Sept 19) updated MAYO, MQOM, and SNOVA to NIST Round 3 variants; tagged 0.12.0-rc2 Sept 16.
 
 ## Updated deployment status (October 31 2026)

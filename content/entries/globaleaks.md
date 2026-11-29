@@ -15,7 +15,7 @@ tags: ["mix-networks", "tor", "anonymity", "censorship-resistance", "deep-dive"]
 related: ["securedrop", "onionshare", "tor", "documenting-abuses"]
 ---
 
-This library already names SecureDrop in [Tor](/kb/tor/), [Metadata Resistance](/kb/metadata-resistance/) and [Briar](/kb/briar/), and OnionShare in one mixnet weekly; GlobaLeaks had no entry anywhere, despite being the platform Italy's anti-corruption authority and thousands of municipalities actually run.
+This library already names SecureDrop in [Tor](/kb/tor/), [Metadata Resistance](/kb/metadata-resistance/) and [Briar](/kb/briar/), and OnionShare elsewhere; this note adds GlobaLeaks, the platform Italy's anti-corruption authority and thousands of municipalities actually run.
 
 Two framings need separating before anything else, because they are frequently conflated. **Anonymity** is the claim that the platform cannot identify who submitted a report; that depends on Tor and on operational discipline by the whistleblower. **Confidentiality** is the claim that the platform's operator cannot read the report content; that depends on the encryption protocol and on the key-management configuration. GlobaLeaks supports both, but they are configured independently, and the project's own threat-model documentation is organised around exactly this distinction.
 

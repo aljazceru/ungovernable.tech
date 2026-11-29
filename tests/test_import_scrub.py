@@ -120,3 +120,11 @@ def test_weekly_contract_vocabulary_is_rewritten():
 def test_provenance_notes_do_not_stay_in_body():
     # exercised through the transform in the full import; guard that the pattern exists
     assert iv.DEK_PROCESS.search('Facts below were read on 2026-11-24 from lnbits.com')
+
+
+def test_iso_week_labels_and_window_jargon_are_rewritten():
+    assert scrub('unchanged through W41; no -02 in W42') == 'unchanged through week 41; no -02 in week 42'
+    assert scrub('shipped in-window; no release this window') == 'shipped in the period; no release this period'
+    assert scrub('no release in this window') == 'no release in this period'
+    assert iv.LEAK_GUARD.search('the Oct 16 weekly confirmed')
+    assert iv.LEAK_GUARD.search('W41 cycle')

@@ -5,7 +5,7 @@ description: "What ungovernable.tech is, who it is for, what it covers and does 
 
 ungovernable.tech is an independent library of the technologies that let people stay private, connected and sovereign: anonymity networks and censorship circumvention, secure messaging and off-grid mesh, sovereign naming and identity, self-custodied money, decentralized storage and compute, confidential computing, and the cryptography underneath it all.
 
-It started in 2024 as a short list of links to building blocks for a better, more decentralized internet, one that enables freedom from surveillance capitalism and governmental overreach, focused on topics that do not get enough attention. It has grown into a reference with explainers, deep dives, practical guides, with a dated changelog of what changes.
+It started in 2024 as a short list of links to building blocks for a better, more decentralized internet, one that enables freedom from surveillance capitalism and governmental overreach, focused on topics that do not get enough attention. It has grown into a reference with explainers, deep dives, practical guides, plus a dated changelog of what changes.
 
 ## Who it is for
 

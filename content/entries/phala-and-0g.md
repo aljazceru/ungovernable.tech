@@ -237,7 +237,7 @@ Per DeAI Dashboard coverage (Aug 14), Phala's OpenRouter-served tokens and phala
 
 ### September 08, 2026 Update — 40.4B Tokens/Day Peak, dstack Repo Re-org, Audit Settled
 
-In the week of 2–8 September, three structural moves hardened Phala's standing on the OpenRouter provider surface:
+By the 2–8 September review, three structural moves had hardened Phala's standing on the OpenRouter provider surface:
 
 1. **New peak: 40.4B tokens/day on the Sept 2 home-page snapshot** (vs 28.1B at the Sept 5 server-render — the home page captures the most-recent rolling-window peak, with 10 active models, vs 7 in late August). Phala cleared the 40B/day ceiling for the first time and remains the only DePIN-native network hitting Groq-class last-week token volumes inside the Stripe-owned OpenRouter surface.
 2. **dstack repo re-org is now visible on GitHub.** `Phala-Network/dstack-cloud` was archived by the owner on Jun 10, 2026 (read-only, 6★, 2,263 commits, no successor pointer). The canonical runtime is **`Dstack-TEE/dstack`** — the GitHub org rename is consistent with the `go get github.com/Dstack-TEE/dstack/sdk/go` import path now published on the dstack landing page. Auditors and CI consumers should pin to `Dstack-TEE/dstack` (not `Phala-Network/dstack-cloud`) when wiring in 2026 H2.

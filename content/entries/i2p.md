@@ -210,7 +210,7 @@ The i2p.i2p Java repo shows **27 commits Aug 24 → Sep 2**, concentrated in `i2
 - **I2CP** (Aug 26, 30): `I2CP: Add new discardMessage() to session API` (Aug 26, was new last week), `I2CP: API interface javadoc clarifications` (Aug 30).
 - **i2psnark KRPC** (Aug 26, 31): `i2psnark: Compress KRPC DG1 messages`, `i2psnark: Send sorted dictionaries in extensions as required by spec`, `i2psnark: Don't NPE on missing map in extension handshake` (Aug 31), `i2psnark: Compress UDP connect requests` (Aug 26 — was new last week).
 
-**No I2P core release this window**; I2P 2.13.0 (Jul 24, 2026) remains current. Per proposal 169, **I2P 2.14.0 is targeted for October 2026 with the Hybrid MLKEM SSU2 release** (PQ handshake for the UDP transport layer). Proposal status table (Apr 9):
+**No I2P core release this period**; I2P 2.13.0 (Jul 24, 2026) remains current. Per proposal 169, **I2P 2.14.0 is targeted for October 2026 with the Hybrid MLKEM SSU2 release** (PQ handshake for the UDP transport layer). Proposal status table (Apr 9):
 - **Ratchet**: Complete in Java I2P and i2pd (shipped)
 - **NTCP2**: Beta Q1 2026 → Release Q2 2026 (shipped in 2.12.0)
 - **SSU2**: Beta Q2 2026 → Release Q3 2026 (the missing piece, now ~3 months late from the Apr 9 schedule but on track for Oct)
@@ -232,7 +232,7 @@ Same day, the C++ router jumped a major version: [i2pd 3.0.0](https://github.com
 
 The fix is commit `52456c82` (2026-10-25) and the master history.txt line the same day. [CoreVersion.java](https://raw.githubusercontent.com/i2p/i2p.i2p/master/core/java/src/net/i2p/CoreVersion.java) is still `2.14.0` / API `0.9.71`. A download of the release tag does not include the fix. SSU2-PQ is still absent from release notes. Proposal-169 spec URLs 404'd this update.
 
-i2pd remains 3.0.0. No Java follow-up for SAM 3.3 or offline LeaseSet keys in this window's commit subjects.
+i2pd remains 3.0.0. No Java follow-up for SAM 3.3 or offline LeaseSet keys in this period's commit subjects.
 
 ## Primary sources
 

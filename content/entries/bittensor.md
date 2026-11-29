@@ -164,7 +164,7 @@ Two industry stages now bracket the September calendar:
 | **AI Infra Summit 2026** | **Sep 15–17** | Santa Clara Convention Center | "Bottom four layers of Jensen Huang's AI layer cake" (data, models, compute, movement) |
 | **Exploit Summit 2026** (Bittensor's native conference) | **Sep 28–29** | New City Gas, Montreal | "100+ subnet teams"; first speakers include Jon Durbin (Chutes / SN64) + Rob Myers (Manifold); hosted by Bittensor Commons + Jose Rios + Etienne Leroy + Tensor Media Group |
 
-The Exploit Summit 2026 lineup confirms the SN64 throughput lead from the Aug 25 weekly (Chutes at 425B tokens/day, more than the rest of the DePIN compute networks combined) and the **100+ subnet teams** framing. **Grayscale GTAO S-1 decision window still open** — no SEC ruling this week. Grayscale's Apr 3 S-1 to convert Grayscale Bittensor Trust to a spot ETF on NYSE Arca (ticker GTAO) remains in flight. The Grayscale AI Fund retains its **43% TAO allocation** per the Sep 1 weekly. **Bitwise TAO Strategy ETF** (60% TAO + rest in TAO ETP) is in flight alongside GTAO.
+The Exploit Summit 2026 lineup confirms the SN64 throughput lead reported on 25 August (Chutes at 425B tokens/day, more than the rest of the DePIN compute networks combined) and the **100+ subnet teams** framing. **Grayscale GTAO S-1 decision window still open** — no SEC ruling this week. Grayscale's Apr 3 S-1 to convert Grayscale Bittensor Trust to a spot ETF on NYSE Arca (ticker GTAO) remains in flight. The Grayscale AI Fund retains its **43% TAO allocation** as of 1 September. **Bitwise TAO Strategy ETF** (60% TAO + rest in TAO ETP) is in flight alongside GTAO.
 
 ## Honest assessment
 

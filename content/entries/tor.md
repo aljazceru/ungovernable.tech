@@ -188,7 +188,7 @@ Get Tor Browser and release information from the Tor Project’s download page. 
 The September section above is historical. Current at last review:
 
 - **Tor Browser 15.0.26 (Oct 21, ma1)** blocks compromised eMudhra intermediate certificates ([CVE-2026-113470](https://www.mozilla.org/en-US/security/advisories/mfsa2026-112/), impact high). OneCRL had already blocked them on Oct 17 via RemoteSettings; 15.0.26 bakes the list in. Not a Tor-daemon release. Daemon stable remains **0.4.9.14**.
-- **Tor Browser 16.0a14 (Oct 15)** rebased alpha onto Firefox 153.5.0esr and updated Lyrebird to 0.9.0. Missed by the Oct 16 weekly.
+- **Tor Browser 16.0a14 (Oct 15)** rebased alpha onto Firefox 153.5.0esr and updated Lyrebird to 0.9.0.
 - **Arti** latest tag is still **2.7.0** (Oct 1). Since Oct 16: 79 commits, including an `arti-relay` DnsCache and dirauth consensus-preamble work. No 2.8.0 tag.
 - **Network:** `relayflags.csv` latest date **2026-10-20**: Running **8885**, Exit 2652, Guard 4339, HSDir 2041. Running was 9051 on Oct 16 (−166). That series is not the Onionoo summary size (10187 recently-seen relays on Oct 23).
 

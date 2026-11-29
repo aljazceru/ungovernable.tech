@@ -806,7 +806,7 @@ def load_whats_new(entries, pillars):
             if links:
                 total = it.get('cited_total', len(cited))
                 md += (' Entries the research notes cited most: %s' % links
-                       + (' (%d of %d).' % (len(cited), total) if total > len(cited) else '.'))
+                       + (' (%d of %d cited entries).' % (len(cited), total) if total > len(cited) else '.'))
             else:
                 # early weeks name no entry: point at the pillar hubs instead
                 hubs = ', '.join('[%s](/pillars/%s/)' % (pk[k]['name'], k)

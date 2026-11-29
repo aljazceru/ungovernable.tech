@@ -154,7 +154,7 @@ The PIX supervision track is now visible in the public commit stream as a coordi
 
 ## October 23, 2026 Update — Poisson mixer; PIX 50% loss default
 
-The September section above is historical. In-window since the Oct 16 weekly:
+The September section above is historical. Since 16 October:
 
 - **[#8316](https://github.com/hoprnet/hoprnet/pull/8316)** merged `2026-10-21T12:38:38Z` (closes #2549). A virtual-clock timing wheel assigns each packet one truncated-exponential delay at enqueue. The uniform mixer is left in place — an additional engine, not a forced cutover.
 - **[#8519](https://github.com/hoprnet/hoprnet/pull/8519)** merged `2026-10-19T12:19:30Z`. Removes the `surplus ≤ threshold` bound. The old default (`threshold / 4`, documented as 20% share loss) survived about 5.5% once the cycle-wide exponent was applied, on the shipped `8192 × (64 + 16)`. New default: `4096 × (32 + 79)`.
@@ -167,7 +167,7 @@ No new stable. hopr-api is still v4.4.0.
 - **[#8545](https://github.com/hoprnet/hoprnet/pull/8545)** merged `2026-10-23T09:10:42Z`. `MixerConfig::capacity` (default 20,000) is no longer a pre-allocation hint. A full mixer now backpressures instead of growing until OOM. Egress no longer head-of-line blocks for up to 2 seconds on one congested peer; it drop-newest.
 - **[#8592](https://github.com/hoprnet/hoprnet/pull/8592)** merged `2026-10-29T16:32:43Z`. The Poisson engine from #8316 now returns `SenderError::Full` at that capacity, before the virtual clock advances. The uniform mixer is still in place. These PRs do not say Piz Palü nodes run the Poisson engine.
 
-No Curvy release in this window's hoprnet sweep.
+No Curvy release in this period's hoprnet sweep.
 
 ## Primary sources
 

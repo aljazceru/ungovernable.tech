@@ -80,6 +80,9 @@ PRE_SCRUB = [
 # authoring notes). Regex, applied after VAULT_LANG, to body text only.
 _LEGAL_LINK = '[Legal Exposure of the Parallel Economy](/kb/legal-exposure-parallel-economy/)'
 INTERNAL_PROSE = [
+    (r'\bW(\d{2})\b(?!\s+contract)', r'week \1'),
+    (r"\b(in|Predates|release) this window(?:'s)?(?!\w)", lambda m: m.group(0).replace('this window', 'this period')),
+    (r'\bin-window\b', 'in the period'),
     (r'This note is (?:the|this) (?:vault|library) guide for gap G\d+\. ', ''),
     (r'The gap this note closes is G\d+\. ', ''),
     (r'The gap this note closes is G\d+, and the reason it exists is', 'This note exists because of'),
@@ -152,7 +155,7 @@ LEAK_GUARD = re.compile(
     # capitalised internal wording; HashiCorp/Key/OCI Vault, password vaults and
     # Bitcoin vaults never read "in the Vault" or "Vault <internal noun>"
     r"\b(?:in|from|into|of) the Vault\b(?! (?:plugin|server|API))|\bVault (?:notes?|links?|entr(?:y|ies)|gap|backlog)\b|"
-    r"\bvault (?:user|state|topics)\b|\bUngovernableTech\b|\b[Ww]eekly [Uu]pdate\b")
+    r"\bvault (?:user|state|topics)\b|\bUngovernableTech\b|\b[Ww]eekly [Uu]pdate\b|\bthe [A-Z][a-z]{2} \d{1,2} weekly\b|\bW\d{2}\b|\bin-window\b")
 
 WIKILINK = re.compile(r'\[\[([^\]]+?)\]\]')
 
@@ -1233,7 +1236,7 @@ def strip_briefing_links(text):
                                            or re.search(r'Weekly Update\]\(/briefings/', x)):
                     if re.search(r'\]\(/(?:kb|guides|pillars)/', x):
                         # the sentence also points at a real page: drop only the briefing clause
-                        x = re.sub(r'\s*(?:,|and|\+)\s+' + _BLINK + r'(?:\s*\u00a7\s*\d+)?', '', x)
+                        x = re.sub(r'(?:,\s*|\s+(?:and|\+)\s+)' + _BLINK + r'(?:\s*\u00a7\s*\d+)?', '', x)
                         x = re.sub(_BLINK, '', x)
                         kept.append(x)
                     continue
@@ -1243,13 +1246,13 @@ def strip_briefing_links(text):
                 continue                               # the line was only a pointer
         line = re.sub(r'\[([^\]]*)\]\(/briefings/[^)\s]*\)', r'\1', line)   # leftovers: keep the words
         out.append(line.rstrip())
-    return re.sub(r'\n{3,}', '\n\n', '\n'.join(out))
+    return re.sub(r'\n{3,}', '\n\n', '\n'.join(out)).rstrip('\n') + ('\n' if text.endswith('\n') else '')
 
 
 # ---------------------------------------------------------------- changelog
 
 def changelog_from_briefings(index, seen):
-    """Group briefing notes by ISO week -> [{date, series, entries}] newest first."""
+    """Group briefing notes by ISO week -> [{date, series, cited_total, most_cited, pillars}], newest first."""
     pill = {sp['series']: sp.get('pillars') or [] for sp in index.brief_specs}
     names = {sp['series']: re.sub(r' (?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)$', '', sp['name'])
              for sp in index.brief_specs}
