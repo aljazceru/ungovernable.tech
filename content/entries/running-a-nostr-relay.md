@@ -153,6 +153,7 @@ NIP-42 is challenge-response: the relay sends a challenge, the client signs an e
 ## Relay software has had auth bugs too
 
 NIP-42 AUTH is easy to get subtly wrong. **Citrine 3.1.1 (11 September 2026)** fixed a bypass in which kind 22242 AUTH events were added to a connection without verifying their signature, and in the same release scoped REQ subscription ids per connection (so one socket could no longer clobber another's subscription) and fixed NIP-45 COUNT handling ([release notes](https://github.com/greenart7c3/Citrine/releases/tag/v3.1.1)). Treat relay and signer releases as security-relevant, and test your own relay by presenting an AUTH event with a bad signature.
+
 ## Trade-offs
 
 ### Strengths of running your own relay
