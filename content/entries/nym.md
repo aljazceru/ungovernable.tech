@@ -97,7 +97,7 @@ Nym continues to modify the scoring subsystem (PR #7073, Aug 2026 — config-sco
 
 ### Stark Industries incident (2026)
 
-The **Stark Industries** case (see [Mix Networks Friday — August 07 2026 Weekly Update](/briefings/mix-networks/2026-08-07/)) documented bulk-hosting concentration: large volumes of mixnode capacity on one commercial host, mirroring Tor's Hetzner problem — economic gravity concentrates infrastructure, eroding jurisdictional diversity.
+The **Stark Industries** case documented bulk-hosting concentration: large volumes of mixnode capacity on one commercial host, mirroring Tor's Hetzner problem — economic gravity concentrates infrastructure, eroding jurisdictional diversity.
 
 ### Privacy Guides "privacy theater" thread (ongoing through Aug 2026)
 
@@ -247,7 +247,7 @@ Three post-release follow-ups the same week:
 | NymVPN pinned-gateway blacklist fix | #6272 | merged 2026-09-03 |
 | NymVPN v2026.12.4-beta.1 release | `nym-vpn-v2026.12.4-beta.1` tag | 2026-09-03 |
 
-See [Mix Networks Friday — September 04 2026 Weekly Update](/briefings/mix-networks/2026-09-04/) for the full weekly delta.
+
 
 ## October 30, 2026 Update — binaries v2026.21-hanoi; crates.io still 1.21.6
 
@@ -257,4 +257,4 @@ Those develop notes say Delegations and Service Grant nodes must run Latest or t
 
 [NIP-15](https://forum.nym.com/t/nip-15-nym-exit-policy-update-opening-port-8000-for-railgun-app/2682) (created 2026-10-27, status `proposed`) would open exit port 8000 for the Railgun desktop app. Not shipped. NymVPN has no release after v2026.14.0 (Oct 21); the public blog post is dated 2026-10-26. crates.io `nym-sdk` max version is still **1.21.6** (2026-09-04).
 
-See [Mix Networks Friday — October 30 2026 Weekly Update](/briefings/mix-networks/2026-10-30/).
+

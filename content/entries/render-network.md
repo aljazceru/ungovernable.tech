@@ -14,7 +14,7 @@ aliases: ["Render Network", "RNDR", "OctaneRender"]
 tags: ["render", "rndr", "gpu", "decentralized-compute", "depin", "deep-dive"]
 ---
 
-**Status, 2026-10-27.** RNP-024 is still Draft. Commit `8568e90` (2026-10-26) adds a separate marketing budget of up to 150,000 RENDER, not performance-gated and not subject to the incentive program's caps. The 500,000 RENDER incentive is unchanged and still unauthorized. Forth is not live and is not a throughput measurement. The October 8 Node Bonus claims window still had no public distribution report. Detail in [Decentralized Compute Tuesday — October 27 2026 Weekly Update](/briefings/compute/2026-10-27/).
+**Status, 2026-10-27.** RNP-024 is still Draft. Commit `8568e90` (2026-10-26) adds a separate marketing budget of up to 150,000 RENDER, not performance-gated and not subject to the incentive program's caps. The 500,000 RENDER incentive is unchanged and still unauthorized. Forth is not live and is not a throughput measurement. The October 8 Node Bonus claims window still had no public distribution report.
 
 ## Position
 

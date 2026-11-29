@@ -281,7 +281,7 @@ The lesson for an Ungovernable.tech stack: **blockchain-anchored ownership is no
 
 ## Reveal Day collision audit (re-checked 2026-10-26)
 
-ICANN published the 2026 round on 7 October (1,615 applications). Full table: [Decentralized DNS Monday — October 19 2026 Weekly Update](/briefings/naming/2026-10-19/). Re-export after the Replacement Period close: [Decentralized DNS Monday — October 26 2026 Weekly Update](/briefings/naming/2026-10-26/). The findings that change this overview:
+ICANN published the 2026 round on 7 October (1,615 applications). The findings that change this overview:
 
 - `.ens` has one applicant, **ENS REGISTRY LLC** (`ERL2641T-T94098`, brand, US). Not in a contention set. `.eth` was not applied for.
 - `.bit` has 11 active ICANN applicants. Namecoin is not one of them.

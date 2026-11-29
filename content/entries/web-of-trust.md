@@ -120,7 +120,7 @@ Directed graphs combining:
 
 ## August 6, 2026 Update — Three-Tier Nostr WoT Stack, RFC 9980, Desktop WoT
 
-This update covers the five-week gap since the July 02 weekly. See [Web of Trust Thursday — August 06 2026 Weekly Update](/briefings/web-of-trust/2026-08-06/) for the full report. Key themes:
+This update covers the five-week gap since the July 02 weekly. Key themes:
 
 ### Nostr WoT: Production Infrastructure
 
@@ -142,11 +142,11 @@ OpenSats' [relay infrastructure report](https://opensats.org/blog/advancements-i
 
 ## October 15, 2026 Update — Amethyst Desktop NIP-85 Production Surface, Bunker 1.0.0, GnuPG 2.5.22–2.5.24 Catch-up
 
-This update covers the eight-week gap since the August 6 reading. See [Web of Trust Thursday — October 15 2026 Weekly Update](/briefings/web-of-trust/2026-10-15/) for the full W42 report. Headline developments:
+This update covers the eight-week gap since the August 6 reading. Headline developments:
 
 ### Amethyst desktop ships NIP-85 trust provider surface (production)
 
-[Amethyst v1.18.0 (Oct 11 19:27 UTC, 328 commits, "Amethyst Desktop, Web of Trust, etc")](https://github.com/vitorpamplona/amethyst/releases/tag/v1.18.0) is the **first desktop build of Amethyst** and the **first major-client production consumer of NIP-85 trusted-assertion provider scores**. The user's own kind:10040 list (NIP-85 trust providers) is locally indexed; scores are used in requests, notifications and badges with user-selected providers and thresholds. [PR #4437 (Oct 12 16:21 UTC, "fix(tor): count the relays in the user's kind 10040 as their own")](https://github.com/vitorpamplona/amethyst/pull/4437) makes the trust-provider relay set join `TrustedRelayListsState` so that `scores.brainstorm.world` and similar providers route clearnet by default, and NIP-42 auto-auth now fires against provider relays. [Amethyst v1.19.0 (Oct 14 13:16 UTC, 70 commits, "A New Login, Remote Signers on Android, Wayland, and Marketplace Cards")](https://github.com/vitorpamplona/amethyst/releases/tag/v1.19.0) adds native Wayland, NIP-46 remote signing on Android login, per-client rate limiting with NIP-01 backoff (PR #4422), and desktop video compression via FFmpeg. **The W40–W41 oracle work has a consumer in the largest Nostr Android/Desktop client.** This is the production validation of the [Aug 6](/briefings/web-of-trust/2026-08-06/) three-tier Nostr-WoT architecture: oracle → SDK → extension → major-client surface.
+[Amethyst v1.18.0 (Oct 11 19:27 UTC, 328 commits, "Amethyst Desktop, Web of Trust, etc")](https://github.com/vitorpamplona/amethyst/releases/tag/v1.18.0) is the **first desktop build of Amethyst** and the **first major-client production consumer of NIP-85 trusted-assertion provider scores**. The user's own kind:10040 list (NIP-85 trust providers) is locally indexed; scores are used in requests, notifications and badges with user-selected providers and thresholds. [PR #4437 (Oct 12 16:21 UTC, "fix(tor): count the relays in the user's kind 10040 as their own")](https://github.com/vitorpamplona/amethyst/pull/4437) makes the trust-provider relay set join `TrustedRelayListsState` so that `scores.brainstorm.world` and similar providers route clearnet by default, and NIP-42 auto-auth now fires against provider relays. [Amethyst v1.19.0 (Oct 14 13:16 UTC, 70 commits, "A New Login, Remote Signers on Android, Wayland, and Marketplace Cards")](https://github.com/vitorpamplona/amethyst/releases/tag/v1.19.0) adds native Wayland, NIP-46 remote signing on Android login, per-client rate limiting with NIP-01 backoff (PR #4422), and desktop video compression via FFmpeg. **The W40–W41 oracle work has a consumer in the largest Nostr Android/Desktop client.** This is the production validation of the Aug 6 three-tier Nostr-WoT architecture: oracle → SDK → extension → major-client surface.
 
 ### Nostr-WoT org hits stable on NIP-46 server side
 

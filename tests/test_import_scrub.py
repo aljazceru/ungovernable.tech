@@ -46,10 +46,52 @@ def test_guard_flags_surviving_internal_language():
         assert iv.LEAK_GUARD.search(bad), bad
 
 
-def test_briefing_description_borrows_a_sentence_when_headline_is_short():
-    body = '## TL;DR\n\n1. **No Apple 1.0.8.** Releases still top out at 1.0.7, published in June.\n'
-    d = iv.briefing_description(body, None, '2026-10-28', [], 'pir')
-    assert 70 <= len(d) <= 160 and d.endswith('.')
+def test_capitalised_vault_leaks_are_scrubbed_and_guarded():
+    out = scrub('## Integration Points in the Vault')
+    assert out == '## How it connects to other topics'
+    assert iv.LEAK_GUARD.search('see the notes in the Vault for details')
+    assert iv.LEAK_GUARD.search('a Vault note covers it')
+
+
+def test_legitimate_vault_uses_are_not_flagged():
+    for ok in ('Azure Key Vault Secure Key Release', 'HashiCorp Vault plugin for SGX',
+               'OCI Vault', 'Bitcoin Vaults without changing consensus rules',
+               'High Availability Vault for Events on Nostr', 'Cobo Vault'):
+        assert not iv.LEAK_GUARD.search(ok), ok
+        assert scrub(ok) == ok
+
+
+def test_briefing_pointers_are_stripped_from_entries():
+    link = '[PIR Wednesday \u2014 October 21 2026 Weekly Update](/briefings/pir/2026-10-21/)'
+    text = ('Keep this sentence. See %s. Keep this too.\n'
+            '- %s \u2014 the refutation week\n'
+            'A claim (see the [Aug 6](/briefings/web-of-trust/2026-08-06/)) stands.\n'
+            '| Row | Detail: [x](/briefings/pir/2026-10-21/) |\n'
+            'Words in [the August 22 update](/briefings/post-quantum/2026-08-22/) stay.' % (link, link))
+    out = iv.strip_briefing_links(text)
+    assert '/briefings/' not in out
+    assert 'Keep this sentence. Keep this too.' in out
+    assert 'the refutation week' not in out
+    assert 'A claim stands.' in out
+    assert 'Words in the August 22 update stay.' in out
+
+
+def test_entry_text_without_briefing_links_is_unchanged():
+    text = 'See [Tor](/kb/tor/) for more.\n\n| a | b |\n'
+    assert iv.strip_briefing_links(text) == text
+
+
+def test_changelog_groups_briefings_by_iso_week_and_ranks_entries():
+    class Idx:
+        brief_specs = [{'series': 'pir', 'name': 'PIR Wednesday'},
+                       {'series': 'naming', 'name': 'Decentralized DNS Monday'}]
+    seen = {('pir', '2026-10-28'): {'n': 2, 'links': ['/kb/a/', '/kb/b/']},
+            ('naming', '2026-10-26'): {'n': 1, 'links': ['/kb/a/']},
+            ('pir', '2026-10-21'): {'n': 1, 'links': ['/kb/c/']}}
+    out = iv.changelog_from_briefings(Idx, seen)
+    assert [x['date'] for x in out] == ['2026-10-28', '2026-10-21']
+    assert out[0]['series'] == ['Decentralized DNS', 'PIR']
+    assert out[0]['entries'] == ['/kb/a/', '/kb/b/']
 
 
 def test_verb_phrase_this_run_is_left_alone():

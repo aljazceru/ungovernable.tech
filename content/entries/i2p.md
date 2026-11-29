@@ -218,7 +218,7 @@ The i2p.i2p Java repo shows **27 commits Aug 24 → Sep 2**, concentrated in `i2
 
 The Oct 2026 2.14.0 target now looks achievable — the Aug/Sep i2psnark work and the I2CP API additions are the kind of housekeeping that precedes a major protocol-version cut-over.
 
-See [Mix Networks Friday — September 04 2026 Weekly Update](/briefings/mix-networks/2026-09-04/) for the full weekly delta.
+
 
 ## October 23, 2026 Update — 2.14.0 shipped; SSU2-PQ did not
 
@@ -228,7 +228,7 @@ The 2.14.0 history section (lines before the `2026-07-20 2.13.0` header) has no 
 
 Same day, the C++ router jumped a major version: [i2pd 3.0.0](https://github.com/PurpleI2P/i2pd/releases/tag/3.0.0) published `2026-10-20T19:06:15Z` (from 2.61.0 on Jul 20). Release body: torrent tunnels (RPC, magnets, PEX, DHT, datagram trackers), full SAM 3.3, multi-destination client tunnels, offline keys for an encrypted LeaseSet, a new UDP-tunnel window. No PQ item there either.
 
-See [Mix Networks Friday — October 23 2026 Weekly Update](/briefings/mix-networks/2026-10-23/).
+
 
 ## October 30, 2026 Update — outbound NTCP2-PQ does not complete on 2.14.0
 
@@ -238,7 +238,7 @@ The fix is commit `52456c82` (2026-10-25) and the master history.txt line the sa
 
 i2pd remains 3.0.0. No Java follow-up for SAM 3.3 or offline LeaseSet keys in this window's commit subjects.
 
-See [Mix Networks Friday — October 30 2026 Weekly Update](/briefings/mix-networks/2026-10-30/).
+
 
 ## Primary sources
 

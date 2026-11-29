@@ -171,17 +171,17 @@ Rollout confirmation: Phase 1 live (~1,000 certs via Cloudflare mock-MTCA); **Ph
 
 **Strategic read**: MTC is the rare PQ story that *decentralizes* — batched Merkle roots plus transparency logs replace per-certificate CA signatures as the trust chokepoint, and every independent CA implementing it pushes toward an open standard rather than proprietary infrastructure. For freedom-tech: watch whether issuance-log operation (the CT-operator → MTCA pipeline) becomes something a non-institutional actor can realistically run.
 
-See [Post-Quantum Saturday — August 15 2026 Weekly Update](/briefings/post-quantum/2026-08-15/) §5 for full analysis.
+
 
 ## Update — August 22 2026: Google Cloud Dates Its MTC Support (2028)
 
 Google Cloud's PQC roadmap (Haridas & Bachman, Aug 11, 2026) adds an independent timeline data point: **Google Trust Services support for Merkle Tree Certificates is dated 2028**, with PQC certificates rolling out across Google Cloud products and infrastructure through 2027–2028 (ML-DSA certificates intended, SLH-DSA "where meaningful"). Google attributes the later signature dates partly to unfinished standards work — it is contributing to the **IETF PLANTS working group**, whose Merkle Tree Certificate spec reached **working-group draft revision 05 on July 6, 2026** (v03 was the April snapshot; the draft remains an Internet-Draft). Chrome and Cloudflare have been testing MTC against live traffic since February 2026.
 
-The full Google signature timeline (Domain 2, target end-2028): Binary Authorization + Access Approval 2026; Assured OSS 2027; Certificate Authority Service 2027; Cloud IAM 2028; GTS MTC 2028. Signatures trail confidentiality (end-2027) by one year across every line — the same one-year signature lag Cloudflare documented (see the [August 01 update](/briefings/post-quantum/2026-08-01/)).
+The full Google signature timeline (Domain 2, target end-2028): Binary Authorization + Access Approval 2026; Assured OSS 2027; Certificate Authority Service 2027; Cloud IAM 2028; GTS MTC 2028. Signatures trail confidentiality (end-2027) by one year across every line — the same one-year signature lag Cloudflare documented.
 
 **Strategic read**: GTS at 2028 + Chrome Phase 2 at Q1 2027 + CQRS at Q3 2027 means MTC's first full production cycle spans 2027–2028 across the two biggest browser/CDN ecosystems. For self-operated CA dreams: the 2027–28 window is when third-party issuance-log tooling either matures or doesn't.
 
-See [Post-Quantum Saturday — August 22 2026 Weekly Update](/briefings/post-quantum/2026-08-22/) §7 for the full roadmap analysis.
+
 
 ## Primary sources
 

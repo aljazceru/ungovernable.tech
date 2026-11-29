@@ -14,7 +14,7 @@ aliases: ["Gonka Network", "GNK"]
 tags: ["gonka", "gnk", "proof-of-work", "useful-work", "inference", "decentralized-compute", "deep-dive"]
 ---
 
-**Status, 2026-10-27.** v0.2.16 remains the mainnet upgrade. Digest #43 (2026-10-25) records only Devshard v6.0.0-rc1 (2026-10-22), a test build that asks nothing of regular users. Vote #114 still has no tally in Digest #42 or #43. H100-equivalent was not re-measured (the last figure remains the September 29 1,013 / 1,102 read). Trusted Weight, the 1 ngonka/gas fee, and vote #115 are unchanged from the October 20 note. Detail in [Decentralized Compute Tuesday — October 27 2026 Weekly Update](/briefings/compute/2026-10-27/).
+**Status, 2026-10-27.** v0.2.16 remains the mainnet upgrade. Digest #43 (2026-10-25) records only Devshard v6.0.0-rc1 (2026-10-22), a test build that asks nothing of regular users. Vote #114 still has no tally in Digest #42 or #43. H100-equivalent was not re-measured (the last figure remains the September 29 1,013 / 1,102 read). Trusted Weight, the 1 ngonka/gas fee, and vote #115 are unchanged from the October 20 note.
 
 ## Position
 

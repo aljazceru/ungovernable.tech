@@ -18,7 +18,7 @@
         <span class="cursor" aria-hidden="true"></span>
         <kbd>/</kbd>
       </a>
-      <p class="stats">{{ counts.entries }} entries · {{ counts.guides }} guides · {{ counts.briefings }} briefings · {{ counts.links }} links · {{ counts.trackers }} trackers</p>
+      <p class="stats">{{ counts.entries }} entries · {{ counts.guides }} guides · {{ counts.links }} links · {{ counts.trackers }} trackers</p>
     </div>
     <div class="hero-r" aria-hidden="true">
       <div class="armour scan">
@@ -108,15 +108,12 @@
     </div>
   </div>
   <div>
-    <div class="band-h"><h2>Latest briefings</h2><a class="label more" href="/briefings/">All series →</a></div>
-    <div class="rows">
-      {% for b in latest_briefings %}
-      <a class="row" href="/briefings/{{ b.series }}/{{ b.date }}/">
-        <span class="nm">{{ b.series_name }}<small>{{ b.date }} — {{ b.first_line }}</small></span>
-        <span class="ty">Briefing</span>
-      </a>
+    <div class="band-h"><h2>What&#39;s new</h2><a class="label more" href="/whats-new/">Full changelog →</a></div>
+    <ol class="wn-list wn-compact">
+      {% for it in wn_recent %}
+      <li><time datetime="{{ it.date }}">{{ it.date }}</time><div class="wn-text">{{ it.html|safe }}</div></li>
       {% endfor %}
-    </div>
+    </ol>
   </div>
 </section>
 

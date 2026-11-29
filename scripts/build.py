@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Build the whole ungovernable.tech site into public/.
 
-Reads content/ (pillars, entries, guides, briefings, paths, glossary,
+Reads content/ (pillars, entries, guides, what's new, paths, glossary,
 directory, pages) plus templates/ and assets/, and renders every page:
-home, pillar hubs, entries, guides, paths, briefings, directory, glossary,
+home, pillar hubs, entries, guides, paths, what's new, directory, glossary,
 sources, method, about, 404, plus sitemap.xml, robots.txt, feed.xml,
 llms.txt, search index, favicons, Open Graph images and the legacy
 redirect stubs. Output is deterministic: no timestamps except content dates.
@@ -78,7 +78,7 @@ BUILTIN_METHOD = '''The library exists to answer practical questions under press
 
 ## Where entries come from
 
-Entries are compiled from a running research log of primary sources: specifications, RFCs and FIPS documents, peer-reviewed papers, canonical repositories, and release notes read week by week in the [briefings](/briefings/). Marketing claims do not earn an entry; implementations do. When a claim matters, it links to where it came from — see [sources](/sources/) for the shared bibliography.
+Entries are compiled from a running research log of primary sources: specifications, RFCs and FIPS documents, peer-reviewed papers, canonical repositories, and release notes read week by week, summarised in [What's new](/whats-new/). Marketing claims do not earn an entry; implementations do. When a claim matters, it links to where it came from — see [sources](/sources/) for the shared bibliography.
 
 ## How entries are written
 
@@ -129,7 +129,7 @@ The world does not lack link lists. It lacks honest ones. This library keeps thr
 
 ## How it is built
 
-The site is generated from a research vault of primary sources; the pipeline (importers, build, checks) is [open source](REPO_URL). A weekly briefing series records what changed, dated and unedited; the entries carry the current, edited view. The [directory](/directory/) keeps the legacy hand-checked link lists, with dead links marked rather than silently dropped.
+The site is generated from a research vault of primary sources; the pipeline (importers, build, checks) is [open source](REPO_URL). The [What's new](/whats-new/) changelog records what changed and when; the entries carry the current, edited view. The [directory](/directory/) keeps the legacy hand-checked link lists, with dead links marked rather than silently dropped.
 
 ## Contact and corrections
 
@@ -469,34 +469,8 @@ def load_all():
                 backlinks[s].append(slug)
     data['out_links'], data['backlinks'] = out_links, backlinks
 
-    # briefings
-    vmap = yaml.safe_load(open(os.path.join(ROOT, 'scripts', 'vault_map.yml'),
-                               encoding='utf-8'))
-    series_specs = {b['series']: b for b in (vmap.get('briefings') or [])}
-    briefings = {}
-    bdir = os.path.join(ROOT, 'content', 'briefings')
-    if os.path.isdir(bdir):
-        for series in sorted(os.listdir(bdir)):
-            sdir = os.path.join(bdir, series)
-            if not os.path.isdir(sdir):
-                continue
-            for f in sorted(os.listdir(sdir)):
-                if not f.endswith('.md'):
-                    continue
-                fm, body = parse_doc(open(os.path.join(sdir, f), encoding='utf-8').read())
-                b = dict(fm)
-                b['series'] = fm.get('series') or series
-                b['date'] = str(fm.get('date') or f[:-3])
-                b['body_md'] = body
-                html, _ = render_md(body)
-                b['body_html'], _ = postprocess(html)
-                b['read_min'] = max(1, math.ceil(
-                    len(text_of(b['body_html']).split()) / 230))
-                briefings.setdefault(b['series'], []).append(b)
-    for lst in briefings.values():
-        lst.sort(key=lambda b: b['date'])
-    data['briefings'] = briefings
-    data['series_specs'] = series_specs
+    # what's new: curated lines + weekly research-refresh lines the importer generates
+    data['whats_new'] = load_whats_new(data['entries'], data['pillars'])
 
     # paths
     paths = None
@@ -596,7 +570,6 @@ def make_env(data):
 
     entries = data['entries']
     total = (len(entries)
-             + sum(len(v) for v in data['briefings'].values())
              + len(data['paths'] or []) + len(data['pillars'])
              + len(data['glossary']))
 
@@ -612,7 +585,6 @@ def make_env(data):
         'counts': {'total': total, 'entries': len(entries),
                    'guides': sum(1 for e in entries.values()
                                  if e.get('type') == 'guide'),
-                   'briefings': sum(len(v) for v in data['briefings'].values()),
                    'links': n_links_total, 'trackers': 0},
         'armour': armour_block(sorted(entries)),
         'hexdump': hexdump('Technology for people who refuse to be governed '
@@ -654,12 +626,10 @@ def build_search_index(data):
                     'p': [], 'd': pz['dek'],
                     'a': ' '.join(sc['goal'] for sc in pz['scenarios']),
                     'h': '', 'r': ''})
-    for series, lst in data['briefings'].items():
-        name = data['series_specs'].get(series, {}).get('name', series)
-        for b in lst:
-            idx.append({'t': b['title'], 'u': '/briefings/%s/%s/' % (series, b['date']),
-                        'k': 'Briefing', 'p': [name], 'd': b.get('description', ''),
-                        'a': b.get('window', ''), 'h': '', 'r': ''})
+    wn = data.get('whats_new') or []
+    idx.append({'t': "What's new", 'u': '/whats-new/', 'k': 'Changelog', 'p': [],
+                'd': 'Dated changelog of site updates, linking to each entry changed.',
+                'a': ' '.join(text_of(i['html']) for i in wn[:40]), 'h': '', 'r': ''})
     return idx
 
 
@@ -814,6 +784,49 @@ STUB = '''<!DOCTYPE html>
 '''
 
 
+def load_whats_new(entries, pillars):
+    """Merge content/whats-new.yml (curated) with content/whats-new_vault.yml
+    (generated weekly refreshes) into dated, newest-first lines of inline HTML.
+    Every link must be internal and must resolve to a built entry."""
+    items = []
+    cur = os.path.join(ROOT, 'content', 'whats-new.yml')
+    if os.path.exists(cur):
+        for it in yaml.safe_load(open(cur, encoding='utf-8')) or []:
+            html, _ = render_md(it['text'])
+            items.append({'date': str(it['date']), 'html': html.strip(), 'kind': 'site'})
+    gen = os.path.join(ROOT, 'content', 'whats-new_vault.yml')
+    by_url = {e['url']: e for e in entries.values()}
+    pk = {p['key']: p for p in pillars}
+    if os.path.exists(gen):
+        for it in yaml.safe_load(open(gen, encoding='utf-8')) or []:
+            links = ', '.join('[%s](%s)' % (by_url[u]['title'].replace('[', '(').replace(']', ')'), u)
+                              for u in it['entries'] if u in by_url)
+            md = 'Weekly research refresh (%s).' % ', '.join(it['series'])
+            if not links:
+                # early weeks name no entry: point at the pillar hubs instead
+                links = ', '.join('[%s](/pillars/%s/)' % (pk[k]['name'], k)
+                                  for k in it.get('pillars', []) if k in pk)
+            if links:
+                md += ' Entries revised or extended: %s.' % links
+            html, _ = render_md(md)
+            items.append({'date': str(it['date']), 'html': html.strip(), 'kind': 'research'})
+    items.sort(key=lambda x: (x['date'], x['kind'] == 'site'), reverse=True)
+    return items
+
+
+def whats_new_groups(items):
+    months = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+              'August', 'September', 'October', 'November', 'December']
+    groups = []
+    for it in items:
+        key = it['date'][:7]
+        if not groups or groups[-1]['key'] != key:
+            groups.append({'key': key, 'label': '%s %s' % (months[int(key[5:7]) - 1], key[:4]),
+                           'lines': []})
+        groups[-1]['lines'].append(it)
+    return groups
+
+
 def stub_html(target):
     """Legacy redirect stub: meta refresh + visible link, noindex, CSP.
     The exact <meta http-equiv="refresh"> form is load-bearing — serve.py
@@ -892,16 +905,6 @@ def main():
                     reverse=True)[:8]
     recent = [dict(row_view(e['slug']), also=False) for e in recent]
 
-    latest_briefings = []
-    for series, lst in sorted(data['briefings'].items()):
-        b = lst[-1]
-        first = b.get('description', '')
-        m = re.match(r'Weekly briefing for [^:]+:\s*(.*)', first)
-        latest_briefings.append({'series': series, 'date': b['date'],
-                                 'series_name': data['series_specs'].get(
-                                     series, {}).get('name', series),
-                                 'first_line': (m.group(1) if m else first)[:110]})
-
     start_guide = next((dict(title=g['title'], url=g['url'], dek=g.get('dek'),
                              time=g.get('time'), level=g.get('level'))
                         for g in reversed(guides) if g['slug'] == 'threat-modeling'),
@@ -936,7 +939,7 @@ def main():
            guides_new=[dict(title=g['title'], url=g['url'], dek=g.get('dek'),
                             level=g.get('level'), time=g.get('time'))
                        for g in reversed(guides[-6:])],
-           recent=recent, latest_briefings=latest_briefings,
+           recent=recent, wn_recent=data['whats_new'][:5],
            readiness_counts=readiness_counts, spec_segments=spec_segments,
            jsonld=[home_jsonld])
 
@@ -973,17 +976,6 @@ def main():
                                 key=lambda e: e['title'].lower())]
         directory = data['directory'].get(k)
         n_links = sum(len(s['items']) for s in directory['sections']) if directory else 0
-        pseries = [dict(series=s,
-                        name=(data['series_specs'].get(s) or {}).get('name', s),
-                        n=len(lst), latest=lst[-1])
-                   for s, lst in sorted(data['briefings'].items())
-                   if k in (data['series_specs'].get(s) or {}).get('pillars', [])]
-        series_key = series_name = None
-        series_briefings = []
-        if len(pseries) == 1:
-            series_key = pseries[0]['series']
-            series_name = pseries[0]['name']
-            series_briefings = list(reversed(data['briefings'][series_key][-6:]))
         crumb_jsonld = jsonld({
             '@context': 'https://schema.org', '@type': 'BreadcrumbList',
             'itemListElement': [
@@ -999,9 +991,7 @@ def main():
                og_image='/assets/og/pillar-%s.png' % k,
                p=p, start_here=start_here, guides=gd, technologies=tech,
                reference=ref, directory=directory, n_links=n_links,
-               pillar_series=pseries if len(pseries) != 1 else None,
-               series_key=series_key, series_name=series_name,
-               series_briefings=series_briefings, jsonld=crumb_jsonld)
+               jsonld=crumb_jsonld)
 
     # ---------- what's possible map -------------------------------------
     if data.get('possible'):
@@ -1124,67 +1114,12 @@ def main():
                    canonical='/paths/%s/' % p['key'], p=dict(p, steps=steps),
                    next_path=nxt if len(data['paths']) > 1 else None)
 
-    # ---------- briefings ----------------------------------------------------
-    render('briefings.html', 'briefings/index.html', title='Briefings',
-           nav='briefings',
-           description='Dated weekly research briefings from ungovernable.tech: '
-                       'releases, papers and governance changes across mix networks, '
-                       'post-quantum, identity, naming, compute and PIR.',
-           canonical='/briefings/',
-           series=[dict(series=s,
-                        name=(data['series_specs'].get(s) or {}).get('name', s),
-                        n=len(lst), latest=lst[-1])
-                   for s, lst in sorted(data['briefings'].items())])
-    for series, lst in sorted(data['briefings'].items()):
-        name = (data['series_specs'].get(series) or {}).get('name', series)
-        sp = data['series_specs'].get(series) or {}
-        pnames = [pillar_by_key[k]['name'] for k in sp.get('pillars', [])
-                  if k in pillar_by_key]
-        first_lines = []
-        for b in lst:
-            m = re.match(r'Weekly briefing for [^:]+:\s*(.*)', b.get('description', ''))
-            first_lines.append((m.group(1) if m else b.get('description', ''))[:110])
-        render('series.html', 'briefings/%s/index.html' % series,
-               title='%s briefings' % name, nav='briefings',
-               description='Weekly %s research briefings from ungovernable.tech, '
-                           'newest first.' % name.lower(),
-               canonical='/briefings/%s/' % series,
-               s={'series': series, 'name': name}, pillar_names=pnames,
-               briefings=[dict(b, first_line=fl) for b, fl in zip(reversed(lst),
-                                                                  reversed(first_lines))])
-        for i, b in enumerate(lst):
-            art = {'@context': 'https://schema.org', '@type': 'Article',
-                   'headline': b['title'], 'description': b.get('description', ''),
-                   'datePublished': b['date'], 'dateModified': b['date'],
-                   'url': '%s/briefings/%s/%s/' % (SITE, series, b['date']),
-                   'mainEntityOfPage': '%s/briefings/%s/%s/' % (SITE, series, b['date']),
-                   'isPartOf': {'@type': 'WebSite', 'name': 'ungovernable.tech',
-                                'url': SITE},
-                   'inLanguage': 'en'}
-            crumb = jsonld({'@context': 'https://schema.org',
-                            '@type': 'BreadcrumbList',
-                            'itemListElement': [
-                                {'@type': 'ListItem', 'position': 1, 'name': 'Home',
-                                 'item': SITE + '/'},
-                                {'@type': 'ListItem', 'position': 2,
-                                 'name': 'Briefings', 'item': SITE + '/briefings/'},
-                                {'@type': 'ListItem', 'position': 3, 'name': name,
-                                 'item': '%s/briefings/%s/' % (SITE, series)},
-                                {'@type': 'ListItem', 'position': 4, 'name': b['date'],
-                                 'item': '%s/briefings/%s/%s/' % (SITE, series,
-                                                                  b['date'])}]})
-            render('briefing.html', 'briefings/%s/%s/index.html' % (series, b['date']),
-                   title=b['title'], nav='briefings',
-                   description=b.get('description', ''),
-                   canonical='/briefings/%s/%s/' % (series, b['date']),
-                   og_type='article', b=b, series_name=name, pillar_names=[
-                       pillar_by_key[k] for k in sp.get('pillars', [])
-                       if k in pillar_by_key],
-                   body_html=b['body_html'],
-                   prev=lst[i - 1] if i > 0 else None,
-                   next=lst[i + 1] if i + 1 < len(lst) else None,
-                   jsonld_article=jsonld(art), jsonld_crumb=crumb,
-                   body_class='on-entry')
+    # ---------- what's new ---------------------------------------------------
+    render('whats-new.html', 'whats-new/index.html', title="What's new",
+           nav='whats-new',
+           description='Dated changelog of ungovernable.tech: new and revised entries, '
+                       'guides and research refreshes, each linking to the entry changed.',
+           canonical='/whats-new/', wn_groups=whats_new_groups(data['whats_new']))
 
     # ---------- directory -----------------------------------------------------
     dir_pillars = []
@@ -1265,7 +1200,7 @@ def main():
 
     # ---------- sitemap / robots / feed / llms -----------------------------------
     urls = [('/', None), ('/pillars/', None), ('/directory/', None),
-            ('/glossary/', None), ('/about/', None), ('/briefings/', None),
+            ('/glossary/', None), ('/about/', None), ('/whats-new/', None),
             ('/method/', None), ('/sources/', None)]
     if data.get('possible'):
         urls.append(('/possible/', None))
@@ -1278,10 +1213,6 @@ def main():
         urls.append((e['url'], str(e.get('updated') or '')))
     for k in pillar_by_key:
         urls.append(('/pillars/%s/' % k, None))
-    for series, lst in data['briefings'].items():
-        urls.append(('/briefings/%s/' % series, None))
-        for b in lst:
-            urls.append(('/briefings/%s/%s/' % (series, b['date']), b['date']))
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for loc, mod in urls:
@@ -1293,7 +1224,6 @@ def main():
     w('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % SITE)
 
     feed_items = [(str(e.get('updated') or ''), e) for e in entries.values()]
-    feed_items += [(b['date'], b) for lst in data['briefings'].values() for b in lst]
     feed_items.sort(key=lambda x: x[0], reverse=True)
     feed_items = feed_items[:40]
     updated = feed_items[0][0] if feed_items else '2026-01-01'
@@ -1307,9 +1237,7 @@ def main():
             '<subtitle>Technology for people who refuse to be governed by '
             'surveillance.</subtitle>']
     for dt, it in feed_items:
-        is_briefing = 'series' in it
-        url = ('%s/briefings/%s/%s/' % (SITE, it['series'], it['date'])
-               if is_briefing else SITE + it['url'])
+        url = SITE + it['url']
         atom.append('<entry>')
         atom.append('<title>%s</title>' % htmlmod.escape(it['title']))
         atom.append('<link href="%s" rel="alternate" type="text/html"/>' % url)
@@ -1343,7 +1271,7 @@ def main():
     ll.append('## Also')
     ll.append('- [Directory](%s/directory/): curated outbound links' % SITE)
     ll.append('- [Glossary](%s/glossary/): short definitions' % SITE)
-    ll.append('- [Briefings](%s/briefings/): dated weekly research logs' % SITE)
+    ll.append("- [What's new](%s/whats-new/): dated changelog of site updates" % SITE)
     ll.append('- [Sources](%s/sources/): shared bibliography' % SITE)
     ll.append('- [Feed](%s/feed.xml)' % SITE)
     w('llms.txt', '\n'.join(ll) + '\n')
@@ -1363,6 +1291,14 @@ def main():
             w(rel, stub_html('/pillars/confidential/#directory'))
     for rel in ('README.html', 'README/index.html'):
         w(rel, stub_html('/'))
+    # retired weekly-briefing URLs -> changelog
+    rfile = os.path.join(ROOT, 'content', 'redirects.txt')
+    for line in open(rfile, encoding='utf-8'):
+        path = line.strip()
+        if not path or path.startswith('#'):
+            continue
+        assert path.startswith('/') and path.endswith('/'), path
+        w(path.lstrip('/') + 'index.html', stub_html('/whats-new/'))
 
     # ---------- icons / og / csp ---------------------------------------------------
     favicons()
@@ -1371,9 +1307,8 @@ def main():
     # serve.py reads this to build its header policy (scripts/csp.py)
     w('.csp-hash', script_hash())
 
-    print('built %d entries, %d guides, %d briefings, %d glossary terms, '
-          '%d links' % (len(kb_entries), len(guides),
-                        sum(len(v) for v in data['briefings'].values()),
+    print('built %d entries, %d guides, %d changelog lines, %d glossary terms, '
+          '%d links' % (len(kb_entries), len(guides), len(data['whats_new']),
                         len(data['glossary']), n_links))
 
 

@@ -174,6 +174,11 @@ Confidential-AI inference reachable only at a `.onion`, with attested TLS pinned
 - PoW for hidden-service DoS, which works around resource-exhaustion attacks during high-demand periods.
 - Vanguards-Lite, a second-layer guard discipline for hidden services.
 
+## Security record, mid-2026
+
+- **Tails 7.10.1 (2026-08-05) was an emergency release.** It updated the Linux kernel to 6.12.100 to fix CVE-2026-64560, which could let a malicious website exploited through Tor Browser gain administrator privileges in Tails and deanonymize the user; Tails calls the attack very unlikely but possible for a strong attacker. The same release fixed the expat XML library ([Tails 7.10.1](https://tails.net/news/version_7.10.1/)). Lesson: a Tor client is only as strong as the operating system under the browser, so update Tails and Whonix promptly.
+- **Arti 2.5.0 (2026-06-30)** fixed two medium-severity denial-of-service bugs, TROVE-2026-24 (a malicious directory mirror could crash the document parser and stop `tor-dirmgr`) and TROVE-2026-27 (an inefficient algorithm could stall the CPU); neither was seen exploited. **Arti 2.6.0 (2026-09-01)** made congestion control and Counter Galois Onion always on in `arti` ([Arti changelog](https://gitlab.torproject.org/tpo/core/arti/-/blob/main/CHANGELOG.md)).
+
 ## Staying current
 
 Get Tor Browser and release information from the Tor Project’s download page. Check the release offered for your platform when installing or updating.
@@ -187,7 +192,7 @@ The September section above is historical. Current at last review:
 - **Arti** latest tag is still **2.7.0** (Oct 1). Since Oct 16: 79 commits, including an `arti-relay` DnsCache and dirauth consensus-preamble work. No 2.8.0 tag.
 - **Network:** `relayflags.csv` latest date **2026-10-20**: Running **8885**, Exit 2652, Guard 4339, HSDir 2041. Running was 9051 on Oct 16 (−166). That series is not the Onionoo summary size (10187 recently-seen relays on Oct 23).
 
-See [Mix Networks Friday — October 23 2026 Weekly Update](/briefings/mix-networks/2026-10-23/).
+
 
 ## October 30, 2026 Update — Tor 0.4.9.15; Tor Browser 16.0; Running 9147
 
@@ -198,7 +203,7 @@ The October 23 section above is historical on versions. Current at last review:
 - **Arti** latest tag is still **2.7.0** (Oct 1). Since Oct 23: at least 100 commits, including signed router-descriptor construction gated behind an env var. No 2.8.0 tag.
 - **Network:** `relayflags.csv` latest date **2026-10-26**: Running **9147**, Exit 2719, Guard 4519, HSDir 2447. Running was 8885 on Oct 20. That series is not the Onionoo `running=true` count (9213 in the details document at 2026-10-30 00:00:00). Hetzner AS24940 is 8.07% of consensus weight and 301 of those 9213 relays. OVH AS16276 is 12.93% of weight.
 
-See [Mix Networks Friday — October 30 2026 Weekly Update](/briefings/mix-networks/2026-10-30/).
+
 
 ## Primary sources
 

@@ -78,32 +78,6 @@
 </section>
 {% endif %}
 
-{% if series_briefings %}
-<section id="briefings">
-  <h2 class="sec-h">Briefings<span class="count">{{ series_briefings|length }} latest</span></h2>
-  <div class="rows">
-    {% for b in series_briefings %}
-    <a class="row" href="/briefings/{{ b.series }}/{{ b.date }}/">
-      <span class="nm">{{ b.title }}<small>{{ b.window or b.date }}</small></span>
-      <span class="ty">{{ b.date }}</span>
-    </a>
-    {% endfor %}
-  </div>
-  <p class="more-links"><a href="/briefings/{{ series_key }}/">All {{ series_name }} briefings →</a></p>
-</section>
-{% elif pillar_series %}
-<section id="briefings">
-  <h2 class="sec-h">Briefings</h2>
-  <div class="rows">
-    {% for s in pillar_series %}
-    <a class="row" href="/briefings/{{ s.series }}/">
-      <span class="nm">{{ s.name }}<small>{{ s.n }} weekly briefings, latest {{ s.latest.date }}</small></span>
-      <span class="ty">Series</span>
-    </a>
-    {% endfor %}
-  </div>
-</section>
-{% endif %}
 
 </div>
 </div></div>

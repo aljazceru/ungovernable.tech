@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Import the research vault into content/ (entries, briefings, glossary, sources).
+"""Import the research vault into content/ (entries, changelog, glossary, sources).
 
 Reads scripts/vault_map.yml (the editorial map), transforms the Obsidian
 markdown into site markdown (wikilinks resolved to site URLs, vault-internal
 sections dropped, callouts and highlights converted), and writes:
 
   content/entries/<slug>.md            one file per mapped entry (origin: vault)
-  content/briefings/<series>/<date>.md dated weekly briefings
+  content/whats-new_vault.yml          one changelog line per ISO week of weekly notes
+                                       (the weekly notes are not published as pages)
   content/glossary.yml                 terms from 00 - Meta/Glossary.md
   content/sources.md                   Sources/Sources.md with links resolved
   scripts/vault_state.json             the vault HEAD commit used
@@ -62,6 +63,7 @@ VAULT_LANG = [
 # Keep vault, a password vault) or where the sentence is authoring voice. Applied
 # BEFORE VAULT_LANG so the blind substitution cannot garble them.
 PRE_SCRUB = [
+    ('Integration Points in the Vault', 'How it connects to other topics'),
     ('This is the vault guide for capturing', 'This guide covers capturing'),
     ('worth naming in a vault that prizes sovereign infrastructure', 'worth naming for a site that prizes sovereign infrastructure'),
     ('the vault is app-level, not OS-level', "Tella's vault is app-level, not OS-level"),
@@ -146,7 +148,10 @@ def scrub_run(text):
 LEAK_GUARD = re.compile(
     r'\bgap G\d+|\bbacklog G\d+|\bW\d{2} contract\b|\bContract discharge\b|\bthis sweep\b|\bbacklog row\b|\bgap row\b|\bthe gap this note\b|\bthis run\b(?! locally)|\bThis run\b|'
     r'\b(?:older|earlier|prior|Prior|Earlier|September|Sep \d+) vault (?:line|claim|read|reading|entries|notes?|conclusion|figure)\b|'
-    r"\bvault's\b|\bVault note:")
+    r"\bvault's\b|\bVault note:|"
+    # capitalised internal wording; HashiCorp/Key/OCI Vault, password vaults and
+    # Bitcoin vaults never read "in the Vault" or "Vault <internal noun>"
+    r"\b(?:in|from|into|of) the Vault\b(?! (?:plugin|server|API))|\bVault (?:notes?|links?|entr(?:y|ies)|gap|backlog)\b")
 
 WIKILINK = re.compile(r'\[\[([^\]]+?)\]\]')
 
@@ -167,11 +172,11 @@ WIKILINK_OVERRIDES = {
     'Cryptographic Agility': '/guides/hybrid-kem-migration/',
     'nym.com/blog/nymvpn-network-upgrade': 'https://nym.com/blog/nymvpn-network-upgrade',
     'Identity': '/pillars/identity/',
-    'Migration Plan — PQ Encryption for Existing Nostr-Clients': '/pillars/pqc/',
     'Post-Quantum Saturday': '/briefings/post-quantum/',
     'Post-Quantum Saturday — August 29 2026 Weekly Update': '/briefings/post-quantum/',
     'Identity Sunday — September 13 2026 Weekly Update': '/briefings/identity/2026-09-13/',
     'WoT Thursday — September 03 2026 Weekly Update': '/briefings/web-of-trust/2026-09-03/',
+    'Migration Plan — PQ Encryption for Existing Nostr-Clients': '/pillars/pqc/',
     # authoritative external URLs
     'NIPs': 'https://github.com/nostr-protocol/nips',
     'NIP-17 key-decoupling proposal (fiatjaf)': 'https://github.com/nostr-protocol/nips/blob/master/17.md',
@@ -907,7 +912,7 @@ def vault_lang(s):
 DEK_PROCESS = re.compile(
     r'^Written \d{4}|Facts below were read|Versions below were read|was read on \d|'
     r'This note is this library|from primary sources:|This is (?:the|this) (?:vault|library) guide|'
-    r'\bwas \d[\d,]* on \d{4}-')
+    r'\bwas \d[\d,]* on \d{4}-|^Status pointer|Weekly Update|^Deep-dive companion to')
 
 
 def tidy_dek(dek, first_para):
@@ -1194,48 +1199,65 @@ def first_paragraph(body_md):
     return ''
 
 
-# ---------------------------------------------------------------- briefings
+# ---------------------------------------------------------------- briefing links
+# Weekly briefings are no longer published pages: they feed /whats-new/ instead.
+# Pointers to them ("See [PIR Wednesday ...](/briefings/...)") are removed from
+# entry text. Run after vault fixes, whose strict `old` strings still see the links.
+_BLINK = r'\[[^\]]*\]\(/briefings/[^)\s]*\)'
+_BPOINTER = re.compile(r'^(?:See|Detail|Details|Full detail|Full details|Full table|Full report|'
+                       r'Documented in depth|Re-export)\b')
 
-def briefing_description(body, window, date, log, key):
-    """'Weekly briefing for <window>: <first headline sentence>.' <= 160 chars."""
-    tldr = ''
-    body = re.sub(r'^\*(?:The\s+)?[Ww]eekly companion to.*$', '', body, flags=re.M)
-    m = re.search(r'^## (TL;DR|TL;DR — .*?)\s*$(.*?)(?=^## |\Z)', body, re.S | re.M)
-    if m:
-        tldr = plain_md(m.group(2))
-    if not tldr:
-        # no TL;DR section: use the first substantive paragraph
-        tldr = first_paragraph(body)
-    first = split_sentences(tldr)[0] if tldr else ''
-    first = re.sub(r'^[-*]\s*', '', first)
-    first = re.sub(r'^\d{1,2}\.\s+', '', first)
-    first = first.lstrip('\\')
-    if re.match(r'W\d{2} contract\b', first):
-        rest = [x for x in split_sentences(tldr) if not re.match(r'(?:[-*]\s*)?(?:\d{1,2}\.\s+)?W\d{2} contract\b', x)]
-        first = rest[0] if rest else first
-    win = window or ('the week of %s' % date)
-    if not first:
-        first = title
-    d = 'Weekly briefing for %s: %s' % (win, first)
-    if len(d) < 70 and tldr:
-        # headline too short to be a description: borrow the next sentence
-        for nxt in split_sentences(tldr)[1:3]:
-            nxt = re.sub(r'^[-*]\s*|^\d{1,2}\.\s+', '', nxt)
-            if len(d) + 1 + len(nxt) <= 160:
-                d += ' ' + nxt
-            if len(d) >= 70:
-                break
-    if len(d) > 160:
-        # trim the headline sentence at a word boundary
-        room = 160 - len('Weekly briefing for %s: ' % win) - 1
-        cut = first[:max(40, room)].rsplit(' ', 1)[0].rstrip(' ,;:')
-        d = 'Weekly briefing for %s: %s.' % (win, cut)
-    if not d.endswith('.'):
-        d += '.'
-    if not (70 <= len(d) <= 160):
-        log.append(key)
-    return d
 
+def strip_briefing_links(text):
+    if '/briefings/' not in text:
+        return text
+    out = []
+    for line in text.split('\n'):
+        if '/briefings/' not in line:
+            out.append(line)
+            continue
+        if re.match(r'^\s*[-*]\s+' + _BLINK + r'(?:\s+\u2014.*)?\s*$', line):
+            continue                                   # bullet that only points at a briefing
+        if line.lstrip().startswith('|'):
+            line = re.sub(r'\s*(?:See|Detail:)\s+' + _BLINK + r'(?:\s*\u00a7\s*\d+)?', '', line)
+        else:
+            parts = re.split(r'(?<=[.!?])\s+', line)
+            parts = [x for x in parts if not (_BPOINTER.match(x) and '/briefings/' in x)]
+            line = ' '.join(parts)
+        line = re.sub(r'\s*\((?:[Ss]ee |[Dd]etail: |per )?(?:the )?' + _BLINK + r'\)', '', line)
+        line = re.sub(r'\[([^\]]*)\]\(/briefings/[^)\s]*\)', r'\1', line)   # leftovers: keep the words
+        out.append(line.rstrip())
+    return '\n'.join(out)
+
+
+# ---------------------------------------------------------------- changelog
+
+def changelog_from_briefings(index, seen):
+    """Group briefing notes by ISO week -> [{date, series, entries}] newest first."""
+    import datetime
+    pill = {sp['series']: sp.get('pillars') or [] for sp in index.brief_specs}
+    names = {sp['series']: re.sub(r' (?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)$', '', sp['name'])
+             for sp in index.brief_specs}
+    weeks = {}
+    for (series, date), info in seen.items():
+        y, m, d = (int(x) for x in date.split('-'))
+        wk = datetime.date(y, m, d).isocalendar()[:2]
+        w = weeks.setdefault(wk, {'date': date, 'series': [], 'links': Counter(),
+                                  'pillars': []})
+        for k in pill.get(series, []):
+            if k not in w['pillars']:
+                w['pillars'].append(k)
+        w['date'] = max(w['date'], date)
+        nm = names.get(series, series)
+        if nm not in w['series']:
+            w['series'].append(nm)
+        w['links'].update(info['links'])
+    out = []
+    for wk, w in sorted(weeks.items(), reverse=True):
+        top = sorted(w['links'].items(), key=lambda kv: (-kv[1], kv[0]))[:8]
+        out.append({'date': w['date'], 'series': sorted(w['series']),
+                    'entries': [u for u, _ in top], 'pillars': sorted(w['pillars'])})
+    return out
 
 # ---------------------------------------------------------------- glossary
 
@@ -1418,7 +1440,8 @@ def main():
     unresolved_all = Counter()
     synthesized = []
     no_sources = []
-    brief_keep = {}  # (series, date) -> (size, filename, content)
+    brief_seen = {}  # (series, date) -> {'n': links, 'links': [...]}
+    entry_urls = {index.entry_url(sp) for sp in index.entries.values()}
 
     _dp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'descriptions.yml')
     HAND_DESCRIPTIONS = (yaml.safe_load(open(_dp, encoding='utf-8')) or {}) if os.path.exists(_dp) else {}
@@ -1468,6 +1491,10 @@ def main():
         except ValueError as error:
             print('WARN: %s' % error, file=sys.stderr)
             return 1
+        body_out = strip_briefing_links(body_out)
+        for field in ('dek', 'description'):
+            if field in e:
+                e[field] = strip_briefing_links(e[field])
         extra = ENTRY_APPEND.get(spec['slug'])
         if extra and extra not in body_out:
             body_out = body_out + '\n\n' + extra
@@ -1494,33 +1521,23 @@ def main():
             p for p in re.split(r'\n\n+', body)
             if not re.search(r'\bcontract for this run\b', p))
         body = scrub_run(body)
-        window = fm.get('window')
+        # Briefings are not published as pages. Each one contributes a line to
+        # the "What's new" changelog (grouped by ISO week) naming the entries it
+        # touched; durable facts reach the entries through the KB notes themselves.
         title = str(fm.get('title') or stem)
-        desc_log = []
-        description = briefing_description(body, window, b['date'], desc_log, b['series'])
-        if desc_log:
-            synthesized.append('%s (%s)' % (title, b['date']))
-        fm_out = ['---',
-                  'title: %s' % yq(title),
-                  'series: %s' % b['series'],
-                  'date: %s' % b['date']]
-        if window:
-            fm_out.append('window: %s' % yq(window))
-        fm_out.append('pillars: %s' % ylist(next(
-            (s['pillars'] for s in index.brief_specs if s['series'] == b['series']), [])))
-        fm_out.append('description: %s' % yq(description))
-        fm_out.append('origin: vault')
-        fm_out.append('source: %s' % yq(path))
-        fm_out.append('---')
-        content = '\n'.join(fm_out) + '\n\n' + body.strip() + '\n'
+        links = [u for u in re.findall(r'\]\((/(?:kb|guides)/[a-z0-9-]+/)\)', body)
+                 if u in entry_urls]
         key = (b['series'], b['date'])
-        if key in brief_keep and len(brief_keep[key][0]) >= len(content):
+        if key in brief_seen and brief_seen[key]['n'] >= len(links):
             continue
-        brief_keep[key] = (content, os.path.join('content', 'briefings', b['series'],
-                                                 b['date'] + '.md'))
+        brief_seen[key] = {'n': len(links), 'links': links}
         stats['briefings'][b['series']] += 1
-    for content, fname in brief_keep.values():
-        writes[fname] = content
+    brief_lines = changelog_from_briefings(index, brief_seen)
+    writes[os.path.join('content', 'whats-new_vault.yml')] = (
+        '# Generated by scripts/import_vault.py from the weekly research notes.\n'
+        '# One line per ISO week. Do not edit; curated lines live in whats-new.yml.\n'
+        + yaml.safe_dump(brief_lines, sort_keys=False, allow_unicode=True,
+                         default_flow_style=False))
 
     # ---- glossary ----------------------------------------------------------
     gloss_unresolved = Counter()
@@ -1545,8 +1562,7 @@ def main():
     # Entry corrections remain keyed by slug in vault_fixes.yml.
     try:
         for rel, fix in aux_fixes.items():
-            if rel not in writes or not (rel == 'content/sources.md'
-                                        or rel.startswith('content/briefings/')):
+            if rel not in writes or rel != 'content/sources.md':
                 raise ValueError('auxiliary vault fix %s: no generated document' % rel)
             header, separator, body = writes[rel].partition('\n---\n')
             metadata, _ = parse_note(writes[rel])
@@ -1573,9 +1589,12 @@ def main():
              'glossary_terms': len(terms)}
     leaks = []
     for rel, content in sorted(writes.items()):
-        if rel.startswith(('content/entries/', 'content/briefings/')):
+        if rel.startswith('content/entries/'):
             for m in LEAK_GUARD.finditer(content):
                 leaks.append('%s: %r' % (rel, content[max(0, m.start() - 40):m.end() + 40]))
+            for m in re.finditer(r'\]\(/briefings/', content):
+                leaks.append('%s: link to a retired /briefings/ page: %r'
+                             % (rel, content[max(0, m.start() - 40):m.end() + 40]))
     if leaks:
         print('WARN: internal vault language survived the scrub (extend PRE_SCRUB/INTERNAL_PROSE or add a vault fix):', file=sys.stderr)
         for l in leaks[:40]:
@@ -1620,20 +1639,6 @@ def main():
                     {s['slug'] for s in index.entries.values()}:
                 os.remove(p)
                 print('removed stale: %s' % f)
-    d = os.path.join(ROOT, 'content', 'briefings')
-    if os.path.isdir(d):
-        keep = set()
-        for rel in writes:
-            if rel.startswith('content/briefings/'):
-                keep.add(os.path.normpath(os.path.join(ROOT, rel)))
-        for root, _, files in os.walk(d):
-            for f in files:
-                p = os.path.normpath(os.path.join(root, f))
-                fm, _ = parse_note(open(p, encoding='utf-8').read())
-                if p not in keep and fm.get('origin') == 'vault':
-                    os.remove(p)
-                    print('removed stale: %s' % os.path.relpath(p, ROOT))
-
     print('entries: %d  briefings: %d  glossary terms: %d  unresolved links: %d'
           % (len(index.entries), sum(stats['briefings'].values()), len(terms),
              sum(unresolved_all.values())))
@@ -1651,7 +1656,7 @@ def build_report(vmap, stats, unresolved, synthesized, no_sources, n_entries, n_
          'Re-running the importer refreshes this file.', '',
          '## Counts', '',
          '- Entries: **%d**' % n_entries,
-         '- Briefings: **%d**' % n_brief,
+         '- Weekly notes (changelog lines): **%d**' % n_brief,
          '- Glossary terms: **%d**' % n_terms, '',
          '### By pillar', '']
     for k in [p['key'] for p in (yaml.safe_load(open(os.path.join(ROOT, 'content', 'pillars.yml')).read()))]:

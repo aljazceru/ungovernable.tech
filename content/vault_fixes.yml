@@ -883,6 +883,11 @@ nostr-protocol:
 
 nostr-web-of-trust:
   replace:
+  - old: 'Direct relay queries (Aug 20):'
+    new: |-
+      NDK, the Dart Nostr development kit, merged hybrid ML-KEM-1024 direct-message encryption on 2026-08-18 ([PR #713](https://github.com/relaystr/ndk/pull/713)), a second independent implementation of the encryption half in a different language; the full three-key `kind:10203` architecture still had one implementer.
+
+      Direct relay queries (Aug 20):
   - new: The NIPs README marks NIP-26 delegated event signing as unrecommended. Historical discussion
       of revocation does not make delegation a recommended custody mechanism. NIP-46 remote signing does
       not require NIP-26.
@@ -1465,6 +1470,14 @@ tor:
 
       - [Tor Browser downloads](https://www.torproject.org/download/)
     old: '## Primary sources'
+  - old: '## Staying current'
+    new: |-
+      ## Security record, mid-2026
+
+      - **Tails 7.10.1 (2026-08-05) was an emergency release.** It updated the Linux kernel to 6.12.100 to fix CVE-2026-64560, which could let a malicious website exploited through Tor Browser gain administrator privileges in Tails and deanonymize the user; Tails calls the attack very unlikely but possible for a strong attacker. The same release fixed the expat XML library ([Tails 7.10.1](https://tails.net/news/version_7.10.1/)). Lesson: a Tor client is only as strong as the operating system under the browser, so update Tails and Whonix promptly.
+      - **Arti 2.5.0 (2026-06-30)** fixed two medium-severity denial-of-service bugs, TROVE-2026-24 (a malicious directory mirror could crash the document parser and stop `tor-dirmgr`) and TROVE-2026-27 (an inefficient algorithm could stall the CPU); neither was seen exploited. **Arti 2.6.0 (2026-09-01)** made congestion control and Counter Galois Onion always on in `arti` ([Arti changelog](https://gitlab.torproject.org/tpo/core/arti/-/blob/main/CHANGELOG.md)).
+
+      ## Staying current
   updated: '2026-10-25'
 unstoppable-domains:
   replace:
@@ -2343,6 +2356,20 @@ remote-attestation:
   updated: '2026-10-25'
 remote-signing:
   replace:
+  - old: '## Threat models in practice'
+    new: |-
+      ## Signer security record
+
+      A signer holds the keys, so its own bugs matter more than relay bugs. **Amber 6.5.0 (14 August 2026)** shipped with four published GitHub advisories:
+
+      - [GHSA-vx4h-56qj-wcp7](https://github.com/greenart7c3/Amber/security/advisories/GHSA-vx4h-56qj-wcp7) (high): the relay-auth whitelist silently authorized any requester, so any caller could obtain a signed kind 22242 NIP-42 AUTH event for relays the user never approved.
+      - [GHSA-h9fv-9247-3582](https://github.com/greenart7c3/Amber/security/advisories/GHSA-h9fv-9247-3582) (medium): NIP-46 requests had no freshness or replay protection.
+      - [GHSA-5fjp-ghh8-wch8](https://github.com/greenart7c3/Amber/security/advisories/GHSA-5fjp-ghh8-wch8) (medium): NIP-46 connection secrets and local private keys were stored in plaintext in the app database.
+      - [GHSA-8844-q5vh-9j8f](https://github.com/greenart7c3/Amber/security/advisories/GHSA-8844-q5vh-9j8f) (low): a batch of eight defence-in-depth items.
+
+      The lesson applies to any signer: ask what it will authorize without a prompt (an AUTH event is a signature too), whether requests carry a nonce or expiry, and how secrets are stored at rest.
+
+      ## Threat models in practice
   - old: NIP-04 / NIP-44 ChaCha20-Poly1305 to a session key
     new: NIP-44 v2, which uses ChaCha20 and HMAC-SHA-256
   - old: ' Acquired by Open Sats steward; multi-key support.'
@@ -3652,3 +3679,12 @@ parallel-polis-and-agorism:
     url: https://www.mondragon-corporation.com/en/
   - title: Platform Cooperativism Consortium
     url: https://platform.coop/
+running-a-nostr-relay:
+  replace:
+  - old: '## Trade-offs'
+    new: |-
+      ## Relay software has had auth bugs too
+
+      NIP-42 AUTH is easy to get subtly wrong. **Citrine 3.1.1 (11 September 2026)** fixed a bypass in which kind 22242 AUTH events were added to a connection without verifying their signature, and in the same release scoped REQ subscription ids per connection (so one socket could no longer clobber another's subscription) and fixed NIP-45 COUNT handling ([release notes](https://github.com/greenart7c3/Citrine/releases/tag/v3.1.1)). Treat relay and signer releases as security-relevant, and test your own relay by presenting an AUTH event with a bad signature.
+
+      ## Trade-offs

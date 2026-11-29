@@ -183,13 +183,13 @@ Beyond the replica epic:
 - **#1114 (Sep 3, merged)** — `server: instrument seven silent packet drop sites`. The first step toward *attribution*: before per-node loss estimation, count the drops per drop-site.
 - **#1120 (Sep 3, merged)** — **Ping probabilistic packet loss attribution**. The payoff: compare service nodes too (not only mix layers), fix two ways the loss estimate was wrong (sample bias, CI), explain the attribution maths, attribute loss to nodes *with uncertainty stated*, and `client: report the route a message took to the thin client`. The combination of #1114 + #1120 is **a network-wide attribution layer for Katzenpost packet loss** — thin clients get probabilistic per-node loss estimates with stated confidence. This is the kind of measurement primitive mixnets need to defend against *selective-loss attacks* (a node dropping only specific senders/recipients to deanonymize them), where aggregate counts are insufficient.
 
-See [Mix Networks Friday — September 04 2026 Weekly Update](/briefings/mix-networks/2026-09-04/) for the full weekly delta.
+
 
 ## October 30, 2026 Update — courier reply TTL; still v0.0.107
 
 Latest tag remains **v0.0.107** (Oct 15). [#1241](https://github.com/katzenpost/katzenpost/pull/1241) merged `2026-10-28T00:20:07Z`: the courier keeps successful two-phase replies for a bounded TTL and resets expired retries. Open, not merged: [#1243](https://github.com/katzenpost/katzenpost/pull/1243) would select ML-DSA-65 TLS keys via `QUIC.Signature`. [hpqc #151](https://github.com/katzenpost/hpqc/pull/151) merged `2026-10-28T23:14:06Z` (NIKE sealed box, Go and Python). No deployment announcement.
 
-See [Mix Networks Friday — October 30 2026 Weekly Update](/briefings/mix-networks/2026-10-30/).
+
 
 ## Primary sources
 

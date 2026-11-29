@@ -26,7 +26,7 @@ It started in 2024 as a short list of links to building blocks for a better, mor
 
 Each entry tries to answer the same questions: what problem does this solve, what does it trust, how does it fail, how hard is it to use, and how ready is it. Technology entries carry a readiness rating, from battle-tested to research, and cautionary or historical where that is the honest label. The method is described in [How we evaluate](/method/).
 
-Entries are compiled from our ongoing research notes, which track these fields week by week, and from guides written for this site. Dated briefings preserve what was known at the time; explainers and deep dives are revised as things change.
+Entries are compiled from our ongoing research notes, which track these fields week by week, and from guides written for this site. The [What's new](/whats-new/) changelog dates each change; explainers and deep dives are revised as things change.
 
 ## What it is not
 

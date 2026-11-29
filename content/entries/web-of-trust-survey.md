@@ -4,7 +4,7 @@ slug: web-of-trust-survey
 type: reference
 pillars: ["identity"]
 description: "A long survey of webs of trust: how decentralized systems decide which keys and people to trust, from PGP to Nostr, with algorithms and attacks."
-dek: "Status pointer (2026-10-29): living measurements are in Web of Trust Thursday — October 29 2026 Weekly Update. Dated sections below stay as historical notes. GnuPG's download-page stable is still 2.5.24 (2026-09-23); T8466 is Open, Normal. kind:10203 on nos.lol is 5 events, not EOSE at 1; the October dates are derived pairs, not a release-day stair-step."
+dek: "A web of trust answers which keys, accounts, relays or claims to treat as credible without a certificate authority, platform or KYC provider: each participant starts from local trust anchors."
 updated: 2026-10-25
 created: 2026-04-16
 origin: vault

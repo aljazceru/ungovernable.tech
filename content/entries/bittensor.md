@@ -166,7 +166,7 @@ Two industry stages now bracket the September calendar:
 
 The Exploit Summit 2026 lineup confirms the SN64 throughput lead from the Aug 25 weekly (Chutes at 425B tokens/day, more than the rest of the DePIN compute networks combined) and the **100+ subnet teams** framing. **Grayscale GTAO S-1 decision window still open** — no SEC ruling this week. Grayscale's Apr 3 S-1 to convert Grayscale Bittensor Trust to a spot ETF on NYSE Arca (ticker GTAO) remains in flight. The Grayscale AI Fund retains its **43% TAO allocation** per the Sep 1 weekly. **Bitwise TAO Strategy ETF** (60% TAO + rest in TAO ETP) is in flight alongside GTAO.
 
-See [Decentralized Compute Tuesday — September 08 2026 Weekly Update](/briefings/compute/2026-09-08/) for the full Exploit Summit / AI Infra Summit lineup and GTAO procedural framing.
+
 
 ## Honest assessment
 
@@ -177,7 +177,7 @@ For a vault focused on sovereignty primitives: Bittensor is interesting because 
 ## Primary sources
 
 - Bittensor whitepaper — [bittensor.com/whitepaper](https://bittensor.com/whitepaper).
-- Source — [github.com/opentensor/bittensor](https://github.com/opentensor/bittensor) (archived; last push 2026-07-10 as of the 2026-10-27 API read). Live chain repo is [github.com/opentensor/subtensor](https://github.com/opentensor/subtensor) (runtime v486, published 2026-10-26, finalized on mainnet from block 9,369,470). v481 (2026-10-19) remains the emission-path change. Detail in [Decentralized Compute Tuesday — October 27 2026 Weekly Update](/briefings/compute/2026-10-27/).
+- Source — [github.com/opentensor/bittensor](https://github.com/opentensor/bittensor) (archived; last push 2026-07-10 as of the 2026-10-27 API read). Live chain repo is [github.com/opentensor/subtensor](https://github.com/opentensor/subtensor) (runtime v486, published 2026-10-26, finalized on mainnet from block 9,369,470). v481 (2026-10-19) remains the emission-path change.
 - Subnet documentation — [docs.bittensor.com](https://docs.bittensor.com).
 - Kamvar et al., *EigenTrust: A Stochastic Approach to Combating Spam in P2P Reputation*, WWW 2003 (Yuma's intellectual ancestor).
 - Dynamic TAO discussion — [forum.bittensor.com](https://forum.bittensor.com).

@@ -6,7 +6,7 @@ Re-running the importer refreshes this file.
 ## Counts
 
 - Entries: **182**
-- Briefings: **115**
+- Weekly notes (changelog lines): **115**
 - Glossary terms: **124**
 
 ### By pillar
