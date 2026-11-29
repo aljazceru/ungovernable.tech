@@ -47,7 +47,7 @@ A swarm is a distributed system with moving nodes, so it inherits distributed-sy
 
 - **Explicit communication** (Wi-Fi, [LoRa](/guides/lora-mesh-field-guide/), ESP-NOW) lets robots share state, but bandwidth is tiny and links drop as robots move. ESP-NOW, Espressif's connectionless Wi-Fi protocol, carries up to 250 bytes per packet in v1.0 (v2.0 raises this to 1470 bytes), which is enough for a position and a few flags and not for video or maps. LoRa is slower still. Design messages as small, periodic, loss-tolerant state updates, not as reliable streams.
 - **Implicit communication** replaces messages with sensing. Each robot watches its neighbors with cameras or range sensors and infers what it needs. [vswarm](/kb/compare-open-source-swarm-projects/) does this for drones; its authors report decentralized flocking from onboard vision with no inter-agent communication and no visual markers.
-- **Shared infrastructure** (GPS, a motion-capture room, a ground computer) is the easy route and most lab demonstrations use it. It is also the dependency that fails first in a disaster or under jamming.
+- **Shared infrastructure** (GPS, a motion-capture room, a ground computer) is the easy route and most lab demonstrations use it. It is also the dependency most likely to be missing in a disaster, or to fail under jamming.
 
 The survey by Coppola, McGuire, De Wagter and de Croon, *A survey on swarming with micro air vehicles: fundamental challenges and constraints* (2020), is the survey to start with on how sensing, communication and onboard computing limit real swarms.
 
