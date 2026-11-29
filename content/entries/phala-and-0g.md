@@ -14,7 +14,7 @@ aliases: ["Phala Cloud", "dstack", "0G Network"]
 tags: ["phala", "0g", "tee", "decentralized-compute", "attestation", "deep-dive"]
 ---
 
-**Status, 2026-10-27.** OpenRouter provider chart on phala.com (server-render) peaked at 183B tokens on 2026-10-23 and printed 41.2B on 2026-10-26. The 2026-10-19 figure of 94.4B was not the peak and did not hold. dstack is still v0.6.1 (2026-10-13), a security release: on AMD SEV-SNP a certificate request could pass against one `os_image_hash` and be issued against another. Register `ec43cb8c5e04b6bb6c53b33b16076a01d83d01f7f4b703f2f78a0d947d6247e6` before deploying 0.6.1 guest images. On-chain registration of that hash was not re-checked. Not v0.7. Detail in [Decentralized Compute Tuesday — October 27 2026 Weekly Update](/briefings/compute/2026-10-27/).
+**Status, 2026-10-27.** OpenRouter provider chart on phala.com (server-render) peaked at 183B tokens on 2026-10-23 and printed 41.2B on 2026-10-26. The 2026-10-19 figure of 94.4B was not the peak and did not hold. dstack is still v0.6.1 (2026-10-13), a security release: on AMD SEV-SNP a certificate request could pass against one `os_image_hash` and be issued against another. Register `ec43cb8c5e04b6bb6c53b33b16076a01d83d01f7f4b703f2f78a0d947d6247e6` before deploying 0.6.1 guest images. On-chain registration of that hash was not re-checked. Not v0.7.
 
 ## Phala — position
 
@@ -233,17 +233,15 @@ The paradox to track: **PHA hit its all-time low Aug 3 ($0.01922)** and trades ~
 
 ### DeAI Dashboard Placement (August 2026)
 
-Per the [DeAI Dashboard coverage](/briefings/compute/2026-08-25/) (Aug 14), Phala's OpenRouter-served tokens and phala.com live chart make it one of the independently-tracked networks; its OpenRouter provider listing remains a key distribution channel — a dependency given Stripe's acquisition of OpenRouter (Aug 19, $7.5B).
+Per DeAI Dashboard coverage (Aug 14), Phala's OpenRouter-served tokens and phala.com live chart make it one of the independently-tracked networks; its OpenRouter provider listing remains a key distribution channel — a dependency given Stripe's acquisition of OpenRouter (Aug 19, $7.5B).
 
 ### September 08, 2026 Update — 40.4B Tokens/Day Peak, dstack Repo Re-org, Audit Settled
 
-The Sept 2–8 weekly update confirmed three structural moves that harden Phala's standing on the OpenRouter provider surface:
+The 2–8 September review recorded three structural moves that hardened Phala's standing on the OpenRouter provider surface:
 
 1. **New peak: 40.4B tokens/day on the Sept 2 home-page snapshot** (vs 28.1B at the Sept 5 server-render — the home page captures the most-recent rolling-window peak, with 10 active models, vs 7 in late August). Phala cleared the 40B/day ceiling for the first time and remains the only DePIN-native network hitting Groq-class last-week token volumes inside the Stripe-owned OpenRouter surface.
 2. **dstack repo re-org is now visible on GitHub.** `Phala-Network/dstack-cloud` was archived by the owner on Jun 10, 2026 (read-only, 6★, 2,263 commits, no successor pointer). The canonical runtime is **`Dstack-TEE/dstack`** — the GitHub org rename is consistent with the `go get github.com/Dstack-TEE/dstack/sdk/go` import path now published on the dstack landing page. Auditors and CI consumers should pin to `Dstack-TEE/dstack` (not `Phala-Network/dstack-cloud`) when wiring in 2026 H2.
 3. **zkSecurity audit (May–June 2026) formally announced (Aug 13)** as the first OS-level TEE platform audit; the dstack Attestation Pipeline Hardening follow-up was published Jun 16. By the time SOC 2 / HIPAA / ISO 27001 buyers come asking, the audit answer is on the public record.
-
-See [Decentralized Compute Tuesday — September 08 2026 Weekly Update](/briefings/compute/2026-09-08/) for the full coverage including Phala's home-page token-trajectory table and the cross-cloud dstack comparison (AWS Nitro / GCP TDX / Phala native).
 
 ## Primary sources
 

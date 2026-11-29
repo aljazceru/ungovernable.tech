@@ -5,8 +5,8 @@ type: deep-dive
 pillars: ["identity"]
 readiness: experimental
 description: "How Nostr uses the social graph to fight spam and rank content without central moderation: trust scores, NIPs, implementations and attacks."
-dek: "Status pointer (2026-10-29): see Web of Trust Thursday — October 29 2026 Weekly Update. Extension is v0.8.19 (AMO public, weekly_downloads 1). nos.lol kind:10203 is 5/5, not EOSE at 1; three-relay union 14 does not replace 26. kind:10040 three-relay union is 439. Amethyst v1.20.0 did not change the Brainstorm default."
-updated: 2026-10-25
+dek: "Nostr lets anyone create a keypair and publish without asking permission; a web of trust is how clients and relays decide whom to believe, using a local, user-chosen social graph."
+updated: 2026-11-29
 created: 2026-05-07
 origin: vault
 source: "02-Cryptography/Nostr Web of Trust.md"
@@ -366,7 +366,7 @@ This is the first production-grade self-hostable Rust backend for Nostr WoT quer
 
 **nostr-wot-sdk** (4 stars, pushed 2026-07-04): `npm install nostr-wot-sdk`. Extension-first design with React hooks (`WoTProvider`, `useWoT`). Falls back to oracle when extension unavailable.
 
-**⚠️ UPDATE (August 13, 2026)**: The nostr-wot extension has **removed its WoT trust-graph layer entirely**. The README now states: "Earlier versions shipped an experimental Web-of-Trust trust-graph layer (oracles, follow-graph sync, trust scoring, a page-injected `window.nostr.wot` API, and trust badges). That subsystem has been removed." The extension is now a pure NIP-07 signer + WebLN wallet. Version 0.4.0 (August 11, 2026) pivoted to **post-quantum identity keys** (ML-KEM-1024 + ML-DSA-87 derived as siblings from the BIP-39 seed) with `kind:10203` attestations and post-quantum NIP-44/NIP-59 messaging. The `@nostr-wot/pq` npm package (v0.2.0) provides the reference wire-format implementation. The nostr-wot-oracle (Rust backend) has been dormant since June 4, 2026. NIP-85 providers (wot.klabo.world) and AlgoRelay are now the sole remaining WoT-filtering infrastructure. See [Web of Trust Thursday — August 13 2026 Weekly Update](/briefings/web-of-trust/2026-08-13/) for full analysis.
+**⚠️ UPDATE (August 13, 2026)**: The nostr-wot extension has **removed its WoT trust-graph layer entirely**. The README now states: "Earlier versions shipped an experimental Web-of-Trust trust-graph layer (oracles, follow-graph sync, trust scoring, a page-injected `window.nostr.wot` API, and trust badges). That subsystem has been removed." The extension is now a pure NIP-07 signer + WebLN wallet. Version 0.4.0 (August 11, 2026) pivoted to **post-quantum identity keys** (ML-KEM-1024 + ML-DSA-87 derived as siblings from the BIP-39 seed) with `kind:10203` attestations and post-quantum NIP-44/NIP-59 messaging. The `@nostr-wot/pq` npm package (v0.2.0) provides the reference wire-format implementation. The nostr-wot-oracle (Rust backend) has been dormant since June 4, 2026. NIP-85 providers (wot.klabo.world) and AlgoRelay are now the sole remaining WoT-filtering infrastructure.
 
 ### nostr-relay-tray — Desktop WoT for Everyone (106 Stars)
 
@@ -424,7 +424,7 @@ The report covers ten funded projects. WoT-relevant: nostr-relay framework (Cody
 
 ## August 20, 2026 Update — The Shadow Protocol Phase; a WoT Provider Dies
 
-Full detail in [Web of Trust Thursday — August 20 2026 Weekly Update](/briefings/web-of-trust/2026-08-20/). Key developments:
+Key developments:
 
 ### Post-quantum Nostr, specified but unratified
 
@@ -435,6 +435,8 @@ The nostr-wot org published its PQ stack as **four NIP draft specs** (Aug 17) in
 nostr-tools PR #541 (PQ keys) was **closed unmerged** after fiatjaf: "I am not thinking about it and I won't think about it until it happens (it will not)... work on a new protocol that is similar to Nostr but does everything post-quantum instead." NIPs PR #2434 (same design, +517 lines, test vectors against NIP-06 fixtures) sits open with no review. nostr-wot's response is the cypherpunk fallback: spec it, ship it, invite forks — "the risk asymmetry is relevant to me" (leonacostaok).
 
 ### Adoption measured — the flat line
+
+NDK, the Dart Nostr development kit, merged hybrid ML-KEM-1024 direct-message encryption on 2026-08-18 ([PR #713](https://github.com/relaystr/ndk/pull/713)), a second independent implementation of the encryption half in a different language; the full three-key `kind:10203` architecture still had one implementer.
 
 Direct relay queries (Aug 20): **24 unique pubkeys** have ever published `kind:10203` (relay.damus.io 21, nos.lol 22, union 24). By first-seen date: 19 on Aug 10 (launch), 4 on Aug 11, **1 on Aug 18, zero otherwise**. Average attestation 12,226 B. `@nostr-wot/pq` at 282 downloads/week. The launch cohort *is* the user base; the opt-in essay (rewritten 3× in one day, final title "Post-quantum direct messages should not be opt-in") locates the cause in identity design: the npub has no algorithm/version/capability field — NIP-44 payloads carry a version byte, the identity beneath them carries nothing — so every key migration is structurally opt-in.
 
@@ -465,7 +467,7 @@ The PageRank NIP-85 provider lost its DNS record (NXDOMAIN Aug 20; apex klabo.wo
 
 ## August 27, 2026 Update — Maintenance Mode; the Org Pivots to an Autonomous Newsroom
 
-Re-measurement week. Every adoption indicator of the post-quantum stack went flat or down, the extension has been frozen since Aug 19, and the organization's engineering velocity moved to a new product: a daily AI-operated news publication. Full detail in [Web of Trust Thursday — August 27 2026 Weekly Update](/briefings/web-of-trust/2026-08-27/).
+Re-measurement week. Every adoption indicator of the post-quantum stack went flat or down, the extension has been frozen since Aug 19, and the organization's engineering velocity moved to a new product: a daily AI-operated news publication.
 
 **Adoption plateau (verified Aug 27, direct relay queries).** nos.lol carries 22 unique `kind:10203` pubkeys — identical to Aug 20, identical first-seen dates (Aug 10: 17, Aug 11: 4, Aug 18: 1 on that relay). Zero new publishers in the nine days since Aug 18. relay.damus.io now rejects unauthenticated WebSocket connections, blocking the two-relay union count; relay.primal.net and nostr.wine carry none. npm downloads collapsed to ambient: `@nostr-wot/pq` 282→**26**/week, `nostr-wot-sdk` 235→**59**/week; neither package has shipped since Aug 16. The PQ stack is a completed, documented, deployed experiment in maintenance mode at ~24 identities — awaiting an environmental change (client default-on or NIP ratification) that no further engineering by the org can cause.
 

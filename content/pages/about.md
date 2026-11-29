@@ -5,7 +5,7 @@ description: "What ungovernable.tech is, who it is for, what it covers and does 
 
 ungovernable.tech is an independent library of the technologies that let people stay private, connected and sovereign: anonymity networks and censorship circumvention, secure messaging and off-grid mesh, sovereign naming and identity, self-custodied money, decentralized storage and compute, confidential computing, and the cryptography underneath it all.
 
-It started in 2024 as a short list of links to building blocks for a better, more decentralized internet, one that enables freedom from surveillance capitalism and governmental overreach, focused on topics that do not get enough attention. It has grown into a reference with explainers, deep dives, practical guides and weekly research briefings.
+It started in 2024 as a short list of links to building blocks for a better, more decentralized internet, one that enables freedom from surveillance capitalism and governmental overreach, focused on topics that do not get enough attention. It has grown into a reference with explainers, deep dives, practical guides, plus a dated changelog of what changes.
 
 ## Who it is for
 
@@ -26,7 +26,7 @@ It started in 2024 as a short list of links to building blocks for a better, mor
 
 Each entry tries to answer the same questions: what problem does this solve, what does it trust, how does it fail, how hard is it to use, and how ready is it. Technology entries carry a readiness rating, from battle-tested to research, and cautionary or historical where that is the honest label. The method is described in [How we evaluate](/method/).
 
-Entries are compiled from our ongoing research notes, which track these fields week by week, and from guides written for this site. Dated briefings preserve what was known at the time; explainers and deep dives are revised as things change.
+Entries are compiled from our ongoing research notes, which track these fields week by week, and from guides written for this site. The [What's new](/whats-new/) changelog dates each change; explainers and deep dives are revised as things change.
 
 ## What it is not
 
@@ -38,4 +38,4 @@ This site sets no cookies and loads no third-party fonts, images or ads. To see 
 
 ## Contribute
 
-The site's source and content are public at <https://github.com/aljazceru/ungovernable.tech>. For corrections, suggestions and new entries, open an issue or a pull request, or send smoke signals over Nostr to [aljaz@nostr.si](https://nostr.at/aljaz@nostr.si).
+The site's source and content are public at <https://github.com/aljazceru/ungovernable.tech>. For corrections, suggestions and new entries, open an issue or a pull request, or send smoke signals over Nostr to [aljaz@nostr.si](https://nostr.at/aljaz@nostr.si). The site is static HTML served from GitHub Pages and rebuilt from that repository on every change.

@@ -32,7 +32,7 @@ Ratings are editorial judgements and change as projects mature, get audited, are
 4. Project documentation, release notes and repositories.
 5. Announcements, roadmaps and claims that have not yet been demonstrated.
 
-Entries link to primary sources wherever possible. Volatile facts (versions, release dates, deployment numbers) belong in dated briefings; explainers and deep dives are revised when those facts change.
+Entries link to primary sources wherever possible. Volatile facts (versions, release dates, deployment numbers) belong in the entries that cover them, each dated where it matters; the [What's new](/whats-new/) changelog records when an entry changed.
 
 ## Claims we treat with suspicion
 

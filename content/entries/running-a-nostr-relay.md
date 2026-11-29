@@ -6,7 +6,7 @@ pillars: ["messaging", "circumvention"]
 description: "Running a Nostr relay with strfry or khatru: configuration, policy, retention and logs, and the privacy limits relays cannot fix."
 dek: "A relay is a dumb, untrusted event store: it validates signatures, stores JSON, and serves filters over a WebSocket. Anyone can run one, and running one is how a person or a group stops depending on somebody else's relay policy, retention, and logs."
 level: intermediate
-updated: 2026-11-09
+updated: 2026-11-29
 created: 2026-11-09
 origin: vault
 source: "07-Encrypted-Messaging/Running a Nostr Relay.md"
@@ -149,6 +149,10 @@ The concern is "relay censorship and the NIP-17 recipient tag". The concrete mec
 ### NIP-42 AUTH: what it does and does not give you
 
 NIP-42 is challenge-response: the relay sends a challenge, the client signs an ephemeral kind-22242 event including it, and the relay then knows the socket belongs to a given pubkey. Uses: gating reads of restricted events (gift-wrapped DMs), paid access, whitelist writes. What it does not do: it is not anonymity (you just *told* the relay which pubkey you are), and it is not a strong identity system (a client can authenticate with a throwaway key). Its privacy value is strictly "the relay only shows my DMs to me" — which is why NIP-17 marks it the mechanism relays SHOULD use for kind-1059 read protection.
+
+## Relay software has had auth bugs too
+
+NIP-42 AUTH is easy to get subtly wrong. **Citrine 3.1.1 (11 September 2026)** fixed a bypass in which kind 22242 AUTH events were added to a connection without verifying their signature, and in the same release scoped REQ subscription ids per connection (so one socket could no longer clobber another's subscription) and fixed NIP-45 COUNT handling ([release notes](https://github.com/greenart7c3/Citrine/releases/tag/v3.1.1)). Treat relay and signer releases as security-relevant, and test your own relay by presenting an AUTH event with a bad signature.
 
 ## Trade-offs
 

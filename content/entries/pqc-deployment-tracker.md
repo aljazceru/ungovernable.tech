@@ -249,7 +249,7 @@ Additional August 2026 milestones:
 - **Cloudflare ML-DSA timeline**: hybrid ML-DSA cert standard July 2026; ML-DSA-in-TLS RFC August 2026; first WebPKI certs early 2027.
 - **GRI Threat Survey**: 28–49% CRQC probability within 10 years (record high).
 
-See [Merkle Tree Certificates](/kb/merkle-tree-certificates/) and [Post-Quantum Saturday — August 01 2026 Weekly Update](/briefings/post-quantum/2026-08-01/) for full details.
+See [Merkle Tree Certificates](/kb/merkle-tree-certificates/) for full details.
 
 ## Primary sources and documentation
 
@@ -300,7 +300,7 @@ See [Merkle Tree Certificates](/kb/merkle-tree-certificates/) and [Post-Quantum 
 | RFC 10024 (hybrid ECDHE+ML-KEM) | TLS | **Published**, Proposed Standard, Aug 2026 — the endorsed default | — |
 | `draft-ietf-tls-mldsa` (ML-DSA auth) | TLS | **Blocked under appeal 2026-09-24** (Deb Cooley, same cause as mlkem); was cleared from 65-day appeal Sept 11, then re-blocked 13 days later. IANA "Waiting on Authors" since Sept 18 | -06, 2026-09-11 |
 | `draft-ietf-lamps-pq-composite-sigs` | LAMPS | **RFC Ed Queue** / "Awaiting Second editor" from "In Progress (First Edit)" 2026-09-23 — first forward motion in 63 days; ~2–6 weeks further to publication. Proposed Standard | -19, 2026-08-26 |
-| `draft-ietf-plants-merkle-tree-certs` | PLANTS | **WG Document / I-D Exists** — **-05 still current as of Oct 10 (no -06 in datatracker)**. The previously-reported "Sept 21 -06 upload" did not appear in datatracker during the W41 cycle. Companion `draft-gray-plants-mtc-deploy-use-cases-01` (last updated 2026-09-18, revision 2026-09-02) — no -02 in W41 either. Chrome Q2 update (post W41) commits "more MTC details to be published this month" — W43 trigger for Chrome MTC disclosure | -05, 2026-07-06 |
+| `draft-ietf-plants-merkle-tree-certs` | PLANTS | **WG Document / I-D Exists** — **-05 still current as of Oct 10 (no -06 in datatracker)**. The previously-reported "Sept 21 -06 upload" did not appear in datatracker during the week 41 cycle. Companion `draft-gray-plants-mtc-deploy-use-cases-01` (last updated 2026-09-18, revision 2026-09-02) — no -02 in week 41 either. Chrome Q2 update (post week 41) commits "more MTC details to be published this month" — week 43 trigger for Chrome MTC disclosure | -05, 2026-07-06 |
 | RFC 9958 (PQC for Engineers) | PQUIP | Published, Informational | — |
 | RFC 9980 (OpenPGP PQC) | OpenPGP | Published 2026-06-30, hybrid-only | — |
 | `draft-ietf-jose-pq-composite-sigs` | JOSE | **WG Document / I-D Exists** — no shepherd, no AD. ~14 days in queue | -04, 2026-09-11 |
@@ -314,7 +314,7 @@ See [Merkle Tree Certificates](/kb/merkle-tree-certificates/) and [Post-Quantum 
 | mlkem-native | **v2.0.0** (2026-08-07) | SUPERCOP aliases removed, `MLK_ERR_FAIL` split; v1.3 LTS bugfix-only through Feb 2027 |
 | mldsa-native | **v2.0.0** (2026-08-07) | **first stable release**; C90; SLOTHY Neon/AVX2; memory/type-safety proofs |
 | AWS-LC | **v5.10.0** (2026-09-23) | fifth release of September; hardening sweep; OpenSSL-compatible rehash -compat; `ca`-command failure-mode fix |
-| OpenSSL | **4.1.0-beta1** (2026-09-23) — feature line | PQ-capable-branch security: 4.0.3 / 3.6.5 / 3.5.9 (Sept 9) — no fresh security release in this window |
+| OpenSSL | **4.1.0-beta1** (2026-09-23) — feature line | PQ-capable-branch security: 4.0.3 / 3.6.5 / 3.5.9 (Sept 9) — no fresh security release in this period |
 
 ### Cryptanalysis ePrints (Sept 19–25 window)
 
@@ -339,19 +339,17 @@ See [Merkle Tree Certificates](/kb/merkle-tree-certificates/) and [Post-Quantum 
 | **2031** | M-26-15 Phase 4 — **signature** migration |
 | 2035 | M-26-15 Phase 5 — full migration |
 
-See [Post-Quantum Saturday — September 26 2026 Weekly Update](/briefings/post-quantum/2026-09-26/) for sourcing and analysis.
-
 ## Library state, 2026-10-10 (status check)
 
 | Project | Version | Notes |
 |---------|---------|-------|
 | liboqs | **0.16.0** (2026-07-09) | **93 days as current tagged release** — longest 2026 gap; the mldsa-native integration from 0.16.0 is the production-credible default; pin to known SHA rather than rely on the tag |
-| oqs-provider | 0.12.0-rc2 (2026-09-16); stable **0.10.0** (2025-07-28) | **470 days as stable tag**, no fresh tag; main-branch last commit `36cafae0` Sept 19 (MAYO/MQOM/SNOVA Round 3) — no new commits in W41 |
-| mlkem-native | **v2.0.0** (2026-08-07) | unchanged from W36; v1.3 LTS bugfix-only through Feb 2027 |
-| mldsa-native | **v2.0.0** (2026-08-07) | unchanged from W36; first stable release; C90; SLOTHY Neon/AVX2; memory/type-safety proofs |
+| oqs-provider | 0.12.0-rc2 (2026-09-16); stable **0.10.0** (2025-07-28) | **470 days as stable tag**, no fresh tag; main-branch last commit `36cafae0` Sept 19 (MAYO/MQOM/SNOVA Round 3) — no new commits in week 41 |
+| mlkem-native | **v2.0.0** (2026-08-07) | unchanged from week 36; v1.3 LTS bugfix-only through Feb 2027 |
+| mldsa-native | **v2.0.0** (2026-08-07) | unchanged from week 36; first stable release; C90; SLOTHY Neon/AVX2; memory/type-safety proofs |
 | AWS-LC | **v5.11.0** (2026-10-01) | **9 days as current**; September weekly cadence broken into October; PR #3601 (Oct 6) carries ML-DSA prehash mutual-exclusion fix toward v5.12.0 (~Oct 17-31) |
 | OpenSSL | **4.1.0-beta1** (2026-09-23) | final October 2026 target; 4.0.3/3.6.5/3.5.9/3.4.8 multi-branch triplet (Sept 29) current; **OpenSSL 3.4 EOL 2026-10-22 (same date as M-26-15 deadline, 12 days out)** |
-| Chrome MTC | n/a (Chromium browser code) | Q2 2026 update commitment: "more MTC details to be published this month [Oct 2026]" — W43 cycle is the operative trigger; Chromium issues-tracker P1/P2 cluster: [#452986180](https://issues.chromium.org/issues/452986180) cert verifier, [#482083310](https://issues.chromium.org/issues/482083310) experiment metrics, [#452983502](https://issues.chromium.org/issues/452983502) signatureful MTC, [#462227032](https://issues.chromium.org/issues/462227032) UX, [#458113212](https://issues.chromium.org/issues/458113212) server roots |
+| Chrome MTC | n/a (Chromium browser code) | Q2 2026 update commitment: "more MTC details to be published this month [Oct 2026]" — week 43 cycle is the operative trigger; Chromium issues-tracker P1/P2 cluster: [#452986180](https://issues.chromium.org/issues/452986180) cert verifier, [#482083310](https://issues.chromium.org/issues/482083310) experiment metrics, [#452983502](https://issues.chromium.org/issues/452983502) signatureful MTC, [#462227032](https://issues.chromium.org/issues/462227032) UX, [#458113212](https://issues.chromium.org/issues/458113212) server roots |
 
 ### Cryptanalysis ePrints (Sept 26 – Oct 10 window)
 
@@ -392,16 +390,14 @@ No first-line PQC cryptanalysis paper published in the Oct 3 → Oct 10 IACR ePr
 ### Sept 26 → Oct 10 deltas (week-over-week deltas vs. the Sept 26 base)
 
 - AWS-LC v5.10.0 → **v5.11.0** (Oct 1) — ML-KEM BMI2+AVX2 gate (correctness), FIPS 3.x EOS to Feb 2030, KEM EVP_PKEY_check APIs (PR #2709)
-- OpenSSL 4.1.0-beta1 (Sept 23) — **unchanged** through W41; final October 2026 target remains
-- liboqs 0.16.0 — **unchanged** through W41
-- oqs-provider — **unchanged** through W41
+- OpenSSL 4.1.0-beta1 (Sept 23) — **unchanged** through week 41; final October 2026 target remains
+- liboqs 0.16.0 — **unchanged** through week 41
+- oqs-provider — **unchanged** through week 41
 - `draft-ietf-tls-mlkem-11` and `draft-ietf-tls-mldsa-06` — **unchanged** (Blocked under Sept 24 appeal); +16 days blocked
 - `draft-ietf-lamps-pq-composite-sigs` — **unchanged** (Awaiting Second editor from Sept 23); +17 days in state
-- `draft-ietf-plants-merkle-tree-certs-05` — **unchanged**; no -06 visible in W41
+- `draft-ietf-plants-merkle-tree-certs-05` — **unchanged**; no -06 visible in week 41
 - `draft-ietf-cose-falcon-04` — **unchanged** (expired Sept 16); no -05
 - FIPS 206 — **unchanged** (NIST silence); +36 days since last Perlner post
-
-See [Post-Quantum Saturday — October 10 2026 Weekly Update](/briefings/post-quantum/2026-10-10/) for the W41 detailed analysis and [Post-Quantum Saturday — October 03 2026 Weekly Update](/briefings/post-quantum/2026-10-03/) for the W40 cycle (the prior week).
 
 ## Library state, 2026-10-17 (status check, refreshed)
 
@@ -409,12 +405,12 @@ See [Post-Quantum Saturday — October 10 2026 Weekly Update](/briefings/post-qu
 |---------|---------|-------|
 | liboqs | **0.16.0** (2026-07-09) | **100 days as current tagged release** — longest 2026 gap (the prior 0.15.0 → 0.14.0 gap was 94 days between Jul 10 2025 and Nov 14 2025); 0.17.0 expected November or December 2026 if cadence holds; pin to known SHA rather than rely on the tag |
 | oqs-provider | stable **0.10.0** (2025-07-28) | **477 days as stable tag**, no fresh tag; main-branch last commit `36cafae0` Sept 19 (MAYO/MQOM/SNOVA Round 3) |
-| mlkem-native | **v2.0.0** (2026-08-07) | unchanged from W36; v1.3 LTS bugfix-only through Feb 2027 |
-| mldsa-native | **v2.0.0** (2026-08-07) | unchanged from W36; first stable release; C90; SLOTHY Neon/AVX2; memory/type-safety proofs |
-| AWS-LC | **v5.11.0** (2026-10-01) | **16 days as current**; September weekly cadence broken into October; no `Prepare v5.12.0` PR open; the W41 PR cluster (#3600, #3601, #3602, #3604, #3609) is the candidate set for v5.12.0; AWS Security Blog "Quantum-resistant signing on AWS" Part 1 published in window — first end-to-end cloud-provider ML-DSA supply-chain guide; AWS CloudHSM ML-DSA in FIPS mode for hsm2m.medium GA since 2026-09-01 |
+| mlkem-native | **v2.0.0** (2026-08-07) | unchanged from week 36; v1.3 LTS bugfix-only through Feb 2027 |
+| mldsa-native | **v2.0.0** (2026-08-07) | unchanged from week 36; first stable release; C90; SLOTHY Neon/AVX2; memory/type-safety proofs |
+| AWS-LC | **v5.11.0** (2026-10-01) | **16 days as current**; September weekly cadence broken into October; no `Prepare v5.12.0` PR open; the week 41 PR cluster (#3600, #3601, #3602, #3604, #3609) is the candidate set for v5.12.0; AWS Security Blog "Quantum-resistant signing on AWS" Part 1 published in window — first end-to-end cloud-provider ML-DSA supply-chain guide; AWS CloudHSM ML-DSA in FIPS mode for hsm2m.medium GA since 2026-09-01 |
 | OpenSSL | **4.1.0-beta2** (2026-10-09) | DTLS 1.3 (RFC 9147), ppc64le ML-DSA/ML-KEM NTT, AVX-512 SHAKE x4 for ML-DSA, AVX-512/VAES for AES-CBC; **2 known DTLS 1.3 security issues (#33172, #33173) force beta2 not final**; **4.1.0 final pushed beyond October 2026**; 4.0.3/3.6.5/3.5.9/3.4.8 multi-branch triplet (Sept 29) current; **OpenSSL 3.4 EOL 2026-10-22 (5 days out, same date as M-26-15 deadline)**; OpenSSL 3.6 EOL 2026-11-01 (15 days out); 4.2 master-branch adds `MLKEM512X25519` + `SecP256r1MLKEM512` hybrid TLS KEMs (draft-rosomakho) + `fips-indicator` gettable context parameter for the 4.x FIPS 140-3 module + ASCON-AEAD128 per NIST SP 800-232 |
 | wolfSSL | **5.9.1** (late Aug / early Sept 2026) | **ML-KEM (FIPS 203) enabled by default**; **context-aware FIPS 204 ML-DSA (Dilithium) API now default** (legacy gated behind `WOLFSSL_DILITHIUM_NO_CTX`); sensitive memory buffers zeroized; private key validation for Ed25519/Ed448/ML-DSA/ML-KEM; **22 CVEs** including ECDSA cert verification with EdDSA or ML-DSA enabled, DTLS 1.3, ECH, ECCSI; DTLS 1.3 / TLS 1.3 write-dup; Brainpool curve support |
-| Chrome MTC | n/a (Chromium browser code) | Q2 2026 update commitment: "more MTC details to be published this month [Oct 2026]" — W43 trigger |
+| Chrome MTC | n/a (Chromium browser code) | Q2 2026 update commitment: "more MTC details to be published this month [Oct 2026]" — week 43 trigger |
 | Apple MTC | n/a (Apple Root Program policy) | **Apple commits to MTCs — draft MTC policy end of October 2026** (apple/apple-root-program); 3 cosignatures (ML-DSA-44 + ECDSA-P256 from issuer, ML-DSA-44 from mirror Operator) + 7-day validity + FIPS 140-3 L3 / CC EAL 4+ HSMs + IANA PENs as Trust Anchor IDs; applications late summer 2027; S/MIME goes composite ML-DSA + ECDSA/RSA in traditional X.509; MTC institutional backing now complete: Chrome + Cloudflare + Let's Encrypt + Apple (Mozilla pending) |
 
 ### Cryptanalysis ePrints (Oct 10 – Oct 17 window)
@@ -424,7 +420,7 @@ See [Post-Quantum Saturday — October 10 2026 Weekly Update](/briefings/post-qu
 | **2026/2480** | Post-Quantum Certificate-Based PSK Provisioning for WireGuard via Mutual TLS, DTLS, and QUIC: Design and Performance Study | First Tamarin-verified hybrid PQ + ML-DSA-authenticated WireGuard; external TLS 1.3 control channel + PSK injection; classical / pure PQ / hybrid key establishment + classical / ML-DSA certs + 3 transports evaluated | WireGuard + ML-KEM + ML-DSA |
 | **2026/2474** | Software-Pipelining The Number Theoretic Transform on Neural Processing Units: A Loop-Fission Methodology | First NTT acceleration on AMD AI Engine NPUs; radix-2/4/8; 14-bit / 30-bit moduli; polynomial degree 4096/2048; TCHES 2027 | ML-KEM / ML-DSA / FHE NTT |
 | **2026/2402** | Revisiting Lattice-based Blind Signatures Again | Breaks a Crypto'20 lattice-based blind signature scheme; bug in blindness security proof + attack exploiting tree-leaf correlations; repair discussed | Lattice-based blind signatures |
-| **2026/2091** (W41 carry) | Keep Track of Your Errors: Solving ILWE and Improving Attacks on ML-DSA | **ML-DSA secret recovery from 139M → 2.25M signatures** (factor 62) via belief-propagation soft-analytic ILWE solver; reveals recently discovered timing leakage in ML-DSA | ML-DSA |
+| **2026/2091** (week 41 carry) | Keep Track of Your Errors: Solving ILWE and Improving Attacks on ML-DSA | **ML-DSA secret recovery from 139M → 2.25M signatures** (factor 62) via belief-propagation soft-analytic ILWE solver; reveals recently discovered timing leakage in ML-DSA | ML-DSA |
 | 2026/974 (carry) | LoTRS: Practical Post-Quantum Structured Threshold Ring Signatures from Lattices | First practical lattice threshold ring signature; **ACM CCS 2026**; t-out-of-N selection-hiding + 2-round aggregated signing | Lattice ring signatures |
 
 **The week's cryptanalysis headline** is **the lattice-standardization side-channel reality check** — the **ePrint 2026/2091 ILWE soft-analytic paper** (139M → 2.25M signatures) and the **SEALSQ LightSec 2026 paper** on ML-KEM key-generation encoding side-channel together establish that **both lattice-based NIST standards (ML-KEM and ML-DSA) carry side-channel fragility comparable to classical ECC in adversary cost**, an order-of-magnitude change from pre-2026 expectations. **For freedom-tech deployers**: constant-time + masked implementations are required for both ML-KEM and ML-DSA in production, not only in HSM contexts.
@@ -432,7 +428,7 @@ See [Post-Quantum Saturday — October 10 2026 Weekly Update](/briefings/post-qu
 ### IACR CHES 2026 + LightSec 2026 anchors (Oct 11-15 Antalya)
 
 - **SEALSQ "Cross-information lattice attack on ML-KEM" at LightSec 2026** (Oct 11, affiliated event of CHES 2026) — peer-reviewed paper; combines profiling-based techniques with lattice reduction against the **ML-KEM key-generation encoding step**; recovers sensitive information under realistic conditions; pairs the attack with practical countermeasures; complements SEALSQ's QS7001 secure element (Common Criteria EAL5+ in progress). **First third-party confirmation of lattice-standardization side-channel fragility for ML-KEM**.
-- **[Electronics 2026, 15(2), 475](https://www.mdpi.com/2079-9292/15/2/475)** "Lattice-Based Cryptographic Accelerators for the Post-Quantum Era" — W41 carry survey of FPGA/ASIC implementations; **18.7× energy-efficiency gain** at >50,000-unit volumes for ASIC lattice-PQ vs general-purpose CPU; cites both mlkem-native v2.0.0 and mldsa-native v2.0.0 as canonical software anchors. Most current hardware-PQC survey.
+- **[Electronics 2026, 15(2), 475](https://www.mdpi.com/2079-9292/15/2/475)** "Lattice-Based Cryptographic Accelerators for the Post-Quantum Era" — week 41 carry survey of FPGA/ASIC implementations; **18.7× energy-efficiency gain** at >50,000-unit volumes for ASIC lattice-PQ vs general-purpose CPU; cites both mlkem-native v2.0.0 and mldsa-native v2.0.0 as canonical software anchors. Most current hardware-PQC survey.
 - **ePrint 2026/2474** (TCHES 2027) — first NTT acceleration on AMD AI Engine NPUs.
 
 ### Federal clock (refreshed 2026-10-17)
@@ -457,17 +453,17 @@ See [Post-Quantum Saturday — October 10 2026 Weekly Update](/briefings/post-qu
 | 2035 | M-26-15 Phase 5 — full migration |
 | 2035 | NSM-10 PQC risk-mitigation |
 
-### Oct 10 → Oct 17 deltas (week-over-week vs. the W41 base)
+### Oct 10 → Oct 17 deltas (week-over-week vs. the week 41 base)
 
-- AWS-LC v5.11.0 — **unchanged** through W42 (16 days current, +7d from W41)
-- OpenSSL 4.1.0-beta1 → **4.1.0-beta2** (Oct 9, in-window) — **first pre-release with DTLS 1.3 (RFC 9147) + ppc64le ML-DSA/ML-KEM NTT + AVX-512 SHAKE x4 + AVX-512/VAES AES-CBC**; 2 known DTLS 1.3 security issues force beta2 not final; **4.1.0 final pushed beyond October 2026**
+- AWS-LC v5.11.0 — **unchanged** through week 42 (16 days current, +7d from week 41)
+- OpenSSL 4.1.0-beta1 → **4.1.0-beta2** (Oct 9, in the period) — **first pre-release with DTLS 1.3 (RFC 9147) + ppc64le ML-DSA/ML-KEM NTT + AVX-512 SHAKE x4 + AVX-512/VAES AES-CBC**; 2 known DTLS 1.3 security issues force beta2 not final; **4.1.0 final pushed beyond October 2026**
 - OpenSSL 4.2 master — `MLKEM512X25519` + `SecP256r1MLKEM512` hybrid TLS KEMs (draft-rosomakho) + `fips-indicator` gettable context parameter for the 4.x FIPS 140-3 module + ASCON-AEAD128 (NIST SP 800-232) added
-- liboqs 0.16.0 — **unchanged** through W42 (100 days current, +7d from W41)
-- oqs-provider — **unchanged** through W42 (477 days as stable tag, +7d from W41)
-- wolfSSL — **5.9.1** ships (W41 release, in window) — ML-KEM default-on + context-aware ML-DSA API default + 22 CVEs
+- liboqs 0.16.0 — **unchanged** through week 42 (100 days current, +7d from week 41)
+- oqs-provider — **unchanged** through week 42 (477 days as stable tag, +7d from week 41)
+- wolfSSL — **5.9.1** ships (week 41 release, in window) — ML-KEM default-on + context-aware ML-DSA API default + 22 CVEs
 - `draft-ietf-tls-mlkem-11` and `draft-ietf-tls-mldsa-06` — **unchanged** (Blocked under Sept 24 appeal); +23 days blocked
 - `draft-ietf-lamps-pq-composite-sigs-19` (Ounsworth et al, April 2026) — **expires 23 October 2026** (6 days out); still in RFC Editor "Awaiting Second editor" state from Sept 23; +24 days in state; companion `draft-ietf-lamps-cms-composite-sigs` expires 23 November 2026
-- `draft-ietf-plants-merkle-tree-certs-05` → **-06** (Sept 21, 2026) — **correction**: the prior W41 "MTC -05" note was itself wrong; the datatracker page now shows -06 as the current document; still in WG Document state, no shepherd, no AD, no IANA review
+- `draft-ietf-plants-merkle-tree-certs-05` → **-06** (Sept 21, 2026) — **correction**: the prior week 41 "MTC -05" note was itself wrong; the datatracker page now shows -06 as the current document; still in WG Document state, no shepherd, no AD, no IANA review
 - `draft-gray-plants-mtc-deploy-use-cases-01` — **unchanged** (revision 2026-09-02; last updated 2026-09-18); expires 6 March 2027
 - `draft-ietf-cose-falcon-04` — **unchanged** (expired Sept 16); no -05
 - FIPS 206 — **unchanged** (NIST silence); +43 days since last Perlner post
@@ -475,11 +471,9 @@ See [Post-Quantum Saturday — October 10 2026 Weekly Update](/briefings/post-qu
 - **AWS Security Blog "Quantum-resistant signing on AWS" Part 1** — first end-to-end cloud-provider ML-DSA supply-chain guide
 - **IACR CHES 2026** (Oct 11-15 Antalya) + **LightSec 2026** (Oct 11) — SEALSQ "Cross-information lattice attack on ML-KEM" peer-reviewed paper
 
-See [Post-Quantum Saturday — October 17 2026 Weekly Update](/briefings/post-quantum/2026-10-17/) for the W42 detailed analysis and [Post-Quantum Saturday — October 10 2026 Weekly Update](/briefings/post-quantum/2026-10-10/) for the W41 cycle (the prior week).
-
 ## Library state, 2026-10-24 (status check)
 
-The 2026-10-17 snapshot above is kept as that week's record. Several of its "current" cells were already wrong on 2026-10-17. This table is the verified state on 2026-10-24. Detail: [Post-Quantum Saturday — October 24 2026 Weekly Update](/briefings/post-quantum/2026-10-24/).
+The 2026-10-17 snapshot above is kept as that week's record. Several of its "current" cells were already wrong on 2026-10-17. This table is the verified state on 2026-10-24.
 
 | Library / draft | State on 2026-10-24 | Source |
 |-----------------|---------------------|--------|
@@ -510,8 +504,6 @@ The 2026-10-17 snapshot above is kept as that week's record. Several of its "cur
 - WPEC 2026 is October 26–28, not 26–29. Page updated 2026-10-23.
 - OMB M-26-15 deadline 2026-10-22 passed. No public submission roster found.
 
-See [Post-Quantum Saturday — October 24 2026 Weekly Update](/briefings/post-quantum/2026-10-24/).
-
 ### Oct 24 → Oct 31 deltas
 
 | Item | State verified 2026-10-31 | Source |
@@ -525,9 +517,7 @@ See [Post-Quantum Saturday — October 24 2026 Weekly Update](/briefings/post-qu
 | wolfSSL | Still v5.9.4-stable. #11842 not on that tag. | GitHub API |
 | Composite ML-DSA | Still blocked: Final Approval Pending. Newest history row 2026-10-20. | datatracker |
 | FIPS 206 IPD | Three NIST URLs 404. News page unchanged (updated 2026-08-05). | HTTP + news page |
-| cose-falcon | Expired & archived. Last updated 2026-09-16. Predates this window. | datatracker |
-
-See [Post-Quantum Saturday — October 31 2026 Weekly Update](/briefings/post-quantum/2026-10-31/).
+| cose-falcon | Expired & archived. Last updated 2026-09-16. Predates this period. | datatracker |
 
 ## Primary sources
 

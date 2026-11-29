@@ -125,6 +125,7 @@ Yggdrasil is not an anonymity tool. Use Tor or I2P for anonymity; use Yggdrasil 
 - No incoming-connection authorization at the network layer; every Yggdrasil node can attempt to connect. Use app-layer auth.
 - Routing is eventually consistent, so topology churn shows in latency.
 - The public peer list is community-maintained; you depend on it for bootstrap.
+- `GroupPassword` (v0.5.14, published 2026-06-19) limits session traffic to nodes with the same value, and public-testnet services become unreachable. Peering is not affected, and forwarding continues. It is not a private mesh.
 - No bandwidth-aware routing; heavy traffic can crowd a single peer.
 
 ## Attack surface
@@ -133,6 +134,8 @@ Yggdrasil is not an anonymity tool. Use Tor or I2P for anonymity; use Yggdrasil 
 |--------|-----------|
 | Peer compromise | E2E encryption protects content; rotate peers |
 | Tree-root takeover | Anyone can be root; resolved by lowest-pubkey rule |
+| Disjoint spanning tree | v0.5.15 (2026-10-24) rejects incomplete or looping ancestry during parent selection, which the release notes say could produce a disjoint tree. Older builds do not |
+| Low-order or identity-point keys | Rejected at v0.5.15. Classical curve hygiene, not a post-quantum migration |
 | Sybil flooding | Limited by per-peer rate limiting |
 | Endpoint compromise | Standard endpoint hygiene |
 | Misconfigured incoming services | Bind to Yggdrasil interface only; firewall on LAN |
@@ -145,12 +148,20 @@ Yggdrasil is not an anonymity tool. Use Tor or I2P for anonymity; use Yggdrasil 
 - Performance work: better routing convergence on lossy links.
 - OpenWrt packages: turnkey for routers.
 
+### Currency (read 2026-11-29)
+
+Latest release is **v0.5.15**, published 2026-10-24. The repo had 5,603 stars and `pushed_at` 2026-10-24; the commit list showed no commits after that tag on this read. v0.5.15 requires Go 1.26 to build. Routing fixes in the release notes: cost calculations for direct peers of the root and for peers with stale or incomplete ancestry; parent selection rejects incomplete or looping ancestry that could produce a disjoint tree; stale bloom-filter bits are cleaned up; repeated lookups are throttled. Low-order and identity-point public keys are rejected. QUIC listeners no longer block other incoming connections while waiting for a peer to open a stream (connections that do not open a stream within 5 seconds are closed). Mobile bindings now apply `GroupPassword`, `NodeInfo`, and `NodeInfoPrivacy`. Admin-socket reads are capped at 1 MB with a 10-second timeout.
+
+**v0.5.14** (published 2026-06-19) added `GroupPassword`. Session traffic is exchanged only with nodes that share the value. Peering connections are not affected, and traffic forwarding continues as normal. Packet queues were capped at 1 MB in the same release, against unbounded growth under some load patterns.
+
 ## Primary sources
 
 - [Yggdrasil project status](https://yggdrasil-network.github.io/)
 
 - Yggdrasil Network — [yggdrasil-network.github.io](https://yggdrasil-network.github.io/)
 - Source — [github.com/yggdrasil-network/yggdrasil-go](https://github.com/yggdrasil-network/yggdrasil-go)
+- Release v0.5.15 — [github.com/yggdrasil-network/yggdrasil-go/releases/tag/v0.5.15](https://github.com/yggdrasil-network/yggdrasil-go/releases/tag/v0.5.15) (published 2026-10-24)
+- Release v0.5.14 — [github.com/yggdrasil-network/yggdrasil-go/releases/tag/v0.5.14](https://github.com/yggdrasil-network/yggdrasil-go/releases/tag/v0.5.14) (published 2026-06-19)
 - Configuration manual — [yggdrasil-network.github.io/configurationref.html](https://yggdrasil-network.github.io/configurationref.html)
 - Public peers — [github.com/yggdrasil-network/public-peers](https://github.com/yggdrasil-network/public-peers)
 - cjdns (predecessor / inspiration) — [github.com/cjdelisle/cjdns](https://github.com/cjdelisle/cjdns)

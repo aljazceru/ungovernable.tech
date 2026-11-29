@@ -210,15 +210,13 @@ The i2p.i2p Java repo shows **27 commits Aug 24 → Sep 2**, concentrated in `i2
 - **I2CP** (Aug 26, 30): `I2CP: Add new discardMessage() to session API` (Aug 26, was new last week), `I2CP: API interface javadoc clarifications` (Aug 30).
 - **i2psnark KRPC** (Aug 26, 31): `i2psnark: Compress KRPC DG1 messages`, `i2psnark: Send sorted dictionaries in extensions as required by spec`, `i2psnark: Don't NPE on missing map in extension handshake` (Aug 31), `i2psnark: Compress UDP connect requests` (Aug 26 — was new last week).
 
-**No I2P core release this window**; I2P 2.13.0 (Jul 24, 2026) remains current. Per proposal 169, **I2P 2.14.0 is targeted for October 2026 with the Hybrid MLKEM SSU2 release** (PQ handshake for the UDP transport layer). Proposal status table (Apr 9):
+**No I2P core release this period**; I2P 2.13.0 (Jul 24, 2026) remains current. Per proposal 169, **I2P 2.14.0 is targeted for October 2026 with the Hybrid MLKEM SSU2 release** (PQ handshake for the UDP transport layer). Proposal status table (Apr 9):
 - **Ratchet**: Complete in Java I2P and i2pd (shipped)
 - **NTCP2**: Beta Q1 2026 → Release Q2 2026 (shipped in 2.12.0)
 - **SSU2**: Beta Q2 2026 → Release Q3 2026 (the missing piece, now ~3 months late from the Apr 9 schedule but on track for Oct)
 - **MLDSA SigTypes 12-14**: On hold until 2027
 
 The Oct 2026 2.14.0 target now looks achievable — the Aug/Sep i2psnark work and the I2CP API additions are the kind of housekeeping that precedes a major protocol-version cut-over.
-
-See [Mix Networks Friday — September 04 2026 Weekly Update](/briefings/mix-networks/2026-09-04/) for the full weekly delta.
 
 ## October 23, 2026 Update — 2.14.0 shipped; SSU2-PQ did not
 
@@ -228,17 +226,13 @@ The 2.14.0 history section (lines before the `2026-07-20 2.13.0` header) has no 
 
 Same day, the C++ router jumped a major version: [i2pd 3.0.0](https://github.com/PurpleI2P/i2pd/releases/tag/3.0.0) published `2026-10-20T19:06:15Z` (from 2.61.0 on Jul 20). Release body: torrent tunnels (RPC, magnets, PEX, DHT, datagram trackers), full SAM 3.3, multi-destination client tunnels, offline keys for an encrypted LeaseSet, a new UDP-tunnel window. No PQ item there either.
 
-See [Mix Networks Friday — October 23 2026 Weekly Update](/briefings/mix-networks/2026-10-23/).
-
 ## October 30, 2026 Update — outbound NTCP2-PQ does not complete on 2.14.0
 
 2.14.0 remains the latest tag. No 2.15.0 target in the master history head. The new fact is [i2p#180](https://github.com/i2p/i2p.i2p/issues/180) (closed 2026-10-23T14:23:25Z): on 2.12.0–2.14.0, an outbound NTCP2 connection to a peer advertising `pq=3|4|5` never completes, because `OutboundNTCP2State` still uses non-PQ message sizes. The issue titles this as proposal 169. That supersedes the "NTCP2 PQ in production" sentence higher in this file for the **outbound** handshake. It is a connectivity failure, not a claim this note can make about confidentiality of sessions that do complete.
 
 The fix is commit `52456c82` (2026-10-25) and the master history.txt line the same day. [CoreVersion.java](https://raw.githubusercontent.com/i2p/i2p.i2p/master/core/java/src/net/i2p/CoreVersion.java) is still `2.14.0` / API `0.9.71`. A download of the release tag does not include the fix. SSU2-PQ is still absent from release notes. Proposal-169 spec URLs 404'd this update.
 
-i2pd remains 3.0.0. No Java follow-up for SAM 3.3 or offline LeaseSet keys in this window's commit subjects.
-
-See [Mix Networks Friday — October 30 2026 Weekly Update](/briefings/mix-networks/2026-10-30/).
+i2pd remains 3.0.0. No Java follow-up for SAM 3.3 or offline LeaseSet keys in this period's commit subjects.
 
 ## Primary sources
 

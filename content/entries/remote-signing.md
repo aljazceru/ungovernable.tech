@@ -6,7 +6,7 @@ pillars: ["identity", "endpoint"]
 readiness: usable
 description: "Remote signers and bunkers (NIP-46 and others) keep Nostr private keys on one device and sign for many apps, ending the habit of pasting keys."
 dek: "The ecosystem that replaced \"paste your nsec into every client\" with proper key custody. NIP-46 bunkers, NIP-07 browser extensions, Amber on Android, hardware-wallet signing — same goal, different threat models. This file maps the landscape and the trust calculus for each option."
-updated: 2026-10-25
+updated: 2026-11-29
 created: 2026-04-26
 origin: vault
 source: "11-Identity/Remote Signing.md"
@@ -133,7 +133,7 @@ Architecture:
 
 For Android Nostr users, Amber is the de-facto standard. UX is comparable to a password manager.
 
-iOS lacks an Amber equivalent (Apple's intent system is more locked-down); iOS users typically use NIP-46 to a web bunker or a desktop signer. As of 2026-10-25 that is still true for a production same-device signer: the Nostr WoT iOS draft has not been opened upstream (`nips/signing/PUBLISHING.md` still says nothing has been done). What did ship is an experimental local phone bridge (extension v0.8.14, Wi-Fi / Web Bluetooth, no fallback to local keys on disconnect). See [Identity and Pseudonymity Sunday — October 25 2026 Weekly Update](/briefings/identity/2026-10-25/).
+iOS lacks an Amber equivalent (Apple's intent system is more locked-down); iOS users typically use NIP-46 to a web bunker or a desktop signer. As of 2026-10-25 that is still true for a production same-device signer: the Nostr WoT iOS draft has not been opened upstream (`nips/signing/PUBLISHING.md` still says nothing has been done). What did ship is an experimental local phone bridge (extension v0.8.14, Wi-Fi / Web Bluetooth, no fallback to local keys on disconnect).
 
 ## Hardware-wallet signing
 
@@ -192,6 +192,23 @@ As of early 2026: tooling is alpha. Production-grade UX is at least 6-12 months 
 
 A typical recommendation: hardware wallet for high-stakes events (profile changes, account rotations, kind-0 metadata), NIP-46 or Amber for everything else. The signer's policy distinguishes between event kinds.
 
+## Signer security record
+
+A signer holds the keys, so its own bugs matter more than relay bugs. Amber has published seven GitHub security advisories so far. **Amber 6.5.0 (14 August 2026)** fixed four:
+
+- [GHSA-vx4h-56qj-wcp7](https://github.com/greenart7c3/Amber/security/advisories/GHSA-vx4h-56qj-wcp7) (high): the relay-auth whitelist silently authorized any requester, so any caller could obtain a signed kind 22242 NIP-42 AUTH event for relays the user never approved.
+- [GHSA-h9fv-9247-3582](https://github.com/greenart7c3/Amber/security/advisories/GHSA-h9fv-9247-3582) (medium): NIP-46 requests had no freshness or replay protection.
+- [GHSA-5fjp-ghh8-wch8](https://github.com/greenart7c3/Amber/security/advisories/GHSA-5fjp-ghh8-wch8) (medium): NIP-46 connection secrets and local private keys were stored in plaintext in the app database.
+- [GHSA-8844-q5vh-9j8f](https://github.com/greenart7c3/Amber/security/advisories/GHSA-8844-q5vh-9j8f) (low): a batch of eight defence-in-depth items.
+
+**Amber 6.6.9 (14 October 2026)** fixed three more, all affecting 6.6.8 and earlier (the key-loss one only from 6.5.0):
+
+- [GHSA-8f7m-9g64-vrjw](https://github.com/greenart7c3/Amber/security/advisories/GHSA-8f7m-9g64-vrjw) (high): revoked or rejected permissions could keep authorizing signing requests, because a cache race let a stale grant outlive the revocation.
+- [GHSA-g62f-m6pm-jv9p](https://github.com/greenart7c3/Amber/security/advisories/GHSA-g62f-m6pm-jv9p) (high): on Android 10 and later, a copied nsec, ncryptsec or seed phrase was usually not cleared from the clipboard after the promised 60 seconds.
+- [GHSA-wv7c-hq2j-ppc5](https://github.com/greenart7c3/Amber/security/advisories/GHSA-wv7c-hq2j-ppc5) (medium): changing the "require unlocked device" setting could permanently lose the stored private keys.
+
+The lesson applies to any signer: ask what it will authorize without a prompt (an AUTH event is a signature too), whether a revoked permission stops working at once, whether requests carry a nonce or expiry, and how secrets are stored and cleared at rest.
+
 ## Threat models in practice
 
 | You're worried about | Solution |
@@ -200,7 +217,7 @@ A typical recommendation: hardware wallet for high-stakes events (profile change
 | Your laptop is compromised | NIP-46 to phone (Amber) or TEE bunker |
 | Your phone is compromised | Hardware wallet for high-value signatures |
 | Targeted attack against you specifically | TEE bunker + hardware wallet for cold ops |
-| Account takeover (key theft) | FROST threshold. Keep Android v1.3.2 (2026-10-21) is a consumer NIP-55 signer; the live risk is ceremony and bunker-grant bugs, not "no product". See [Identity and Pseudonymity Sunday — October 25 2026 Weekly Update](/briefings/identity/2026-10-25/) |
+| Account takeover (key theft) | FROST threshold. Keep Android v1.3.2 (2026-10-21) is a consumer NIP-55 signer; the live risk is ceremony and bunker-grant bugs, not "no product". |
 | Coercion (someone forces you to sign) | Threshold with one party offline / abroad |
 | Mass surveillance of relay metadata | Use Tor / `.onion` relays for bunker traffic |
 

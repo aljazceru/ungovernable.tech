@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}
+{% block title %}What&#39;s new — ungovernable.tech{% endblock %}
+{% block main %}
+<div class="gut"><div class="wrap">
+{{ m.crumb([{'name': "What's new"}]) }}
+<header class="page-head tex">
+  <p class="kicker">Changelog · newest first</p>
+  <h1>What&#39;s new</h1>
+  <p class="dek">Every change to the library, dated, with a link to the entry it touched. New entries, rewritten guides, security fixes and weekly research refreshes land here. For the current view of any topic, open the entry itself.</p>
+</header>
+{% for g in wn_groups %}
+<section class="wn-month" aria-labelledby="wn-{{ g.key }}">
+  <h2 class="sec-h" id="wn-{{ g.key }}">{{ g.label }}<span class="count">{{ g.lines|length }} update{{ '' if g.lines|length == 1 else 's' }}</span></h2>
+  <ol class="wn-list">
+    {% for it in g.lines %}
+    <li><time datetime="{{ it.date }}">{{ it.date }}</time><div class="wn-text">{{ it.html|safe }}</div></li>
+    {% endfor %}
+  </ol>
+</section>
+{% endfor %}
+</div></div>
+{% endblock %}

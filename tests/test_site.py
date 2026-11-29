@@ -396,3 +396,57 @@ def test_list_right_after_paragraph_renders_as_list():
     assert '<table>' in html and '<li>' not in html
     html, _ = build.render_md('````\n```\n- y\n```\n````\nIntro:\n- a')
     assert html.count('<li>') == 1 and '- y' in html
+
+
+def test_retired_briefing_urls_redirect_to_whats_new():
+    paths = [l.strip() for l in open(os.path.join(ROOT, 'content', 'redirects.txt'),
+                                     encoding='utf-8')
+             if l.strip() and not l.startswith('#')]
+    assert '/briefings/' in paths and '/briefings/identity/2026-10-25/' in paths
+    assert len(paths) >= 120
+    for path in paths:
+        p = os.path.join(PUBLIC, path.strip('/'), 'index.html')
+        assert os.path.isfile(p), path
+        assert is_stub(p), path
+        assert 'url=/whats-new/"' in open(p, encoding='utf-8').read(), path
+
+
+def test_no_briefing_pages_or_links_are_published():
+    sm = open(os.path.join(PUBLIC, 'sitemap.xml'), encoding='utf-8').read()
+    assert '/briefings/' not in sm and '/whats-new/' in sm
+    for f in html_files():
+        if is_stub(f):
+            continue
+        t = open(f, encoding='utf-8').read()
+        assert 'href="/briefings/' not in t, os.path.relpath(f, PUBLIC)
+    for name in ('feed.xml', 'llms.txt', os.path.join('assets', 'search.json')):
+        assert '/briefings/' not in open(os.path.join(PUBLIC, name), encoding='utf-8').read(), name
+
+
+def test_whats_new_page_is_dated_linked_and_in_nav():
+    t = open(os.path.join(PUBLIC, 'whats-new', 'index.html'), encoding='utf-8').read()
+    soup = BeautifulSoup(t, 'html.parser')
+    rows = soup.select('ol.wn-list li')
+    assert len(rows) >= 30
+    dates = [r.find('time')['datetime'] for r in rows]
+    assert dates == sorted(dates, reverse=True)
+    for r in rows:
+        if r.select_one('.wn-text a') is None:
+            raise AssertionError('changelog line without a link: ' + r.get_text(' ', strip=True))
+    for a in soup.select('.wn-text a'):
+        href = a['href']
+        assert href.startswith('/'), href
+        assert os.path.isfile(os.path.join(PUBLIC, href.strip('/'), 'index.html')), href
+    for page in ('index.html', 'about/index.html', 'whats-new/index.html'):
+        pt = open(os.path.join(PUBLIC, page), encoding='utf-8').read()
+        assert pt.count('href="/whats-new/"') >= 2, page
+
+
+def test_curated_changelog_links_name_real_entries():
+    cur = yaml.safe_load(open(os.path.join(ROOT, 'content', 'whats-new.yml'), encoding='utf-8'))
+    ents = entries()
+    for it in cur:
+        assert re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(it['date']))
+        for kind, slug in re.findall(r'\]\(/(kb|guides)/([a-z0-9-]+)/\)', it['text']):
+            assert slug in ents, slug
+            assert (kind == 'guides') == (ents[slug]['type'] == 'guide'), slug

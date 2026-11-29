@@ -501,6 +501,10 @@ identity-and-pseudonymity:
       - [NIPs README: NIP-26 status](https://github.com/nostr-protocol/nips)
       - [NIP-46 remote signing](https://github.com/nostr-protocol/nips/blob/master/46.md)
     old: '## Primary sources'
+  - old: '## June 14, 2026 — Sunday Weekly Update'
+    new: '## June 14, 2026 update'
+  - old: 'For the UngovernableTech vault: '
+    new: ''
   updated: '2026-10-25'
 lightning-network:
   replace:
@@ -673,6 +677,8 @@ mix-networks:
 
       - [Tor Browser downloads](https://www.torproject.org/download/)
     old: '## Primary sources'
+  - old: '## Relation to other vault topics'
+    new: '## Relation to other topics'
   updated: '2026-10-25'
 mix-networks-tracker:
   replace:
@@ -883,6 +889,11 @@ nostr-protocol:
 
 nostr-web-of-trust:
   replace:
+  - old: 'Direct relay queries (Aug 20):'
+    new: |-
+      NDK, the Dart Nostr development kit, merged hybrid ML-KEM-1024 direct-message encryption on 2026-08-18 ([PR #713](https://github.com/relaystr/ndk/pull/713)), a second independent implementation of the encryption half in a different language; the full three-key `kind:10203` architecture still had one implementer.
+
+      Direct relay queries (Aug 20):
   - new: The NIPs README marks NIP-26 delegated event signing as unrecommended. Historical discussion
       of revocation does not make delegation a recommended custody mechanism. NIP-46 remote signing does
       not require NIP-26.
@@ -909,7 +920,7 @@ nostr-web-of-trust:
       - [NIPs README: NIP-26 status](https://github.com/nostr-protocol/nips)
       - [NIP-46 remote signing](https://github.com/nostr-protocol/nips/blob/master/46.md)
     old: '## Primary sources'
-  updated: '2026-10-25'
+  updated: '2026-11-29'
 nvidia-gpu-tee:
   replace:
   - new: '│  │  │  Protected GPU memory      │     │  │
@@ -1117,6 +1128,10 @@ phala-and-0g:
 
       - [NVIDIA H100 memory and transfer protections](https://developer.nvidia.com/blog/confidential-computing-on-h100-gpus-for-secure-and-trustworthy-ai/)
     old: '## Primary sources'
+  - old: 'Per the [DeAI Dashboard coverage](/briefings/compute/2026-08-25/) (Aug 14),'
+    new: 'Per DeAI Dashboard coverage (Aug 14),'
+  - old: 'The Sept 2–8 weekly update confirmed three structural moves that harden'
+    new: 'The 2–8 September review recorded three structural moves that hardened'
   updated: '2026-10-25'
 pir-use-cases:
   replace:
@@ -1204,6 +1219,9 @@ pkarr:
   updated: '2026-10-25'
 post-quantum-cryptography:
   replace:
+  - old: Neither change is a parameter break.
+    new: |-
+      Neither change is a parameter break. Side-channel key-recovery papers from the same weeks: [ePrint 2026/2643](https://eprint.iacr.org/2026/2643) (single-trace ML-DSA secret-key recovery), [2026/2658](https://eprint.iacr.org/2026/2658) (recovering the Fisher-Yates permutation in ML-DSA) and [2026/2656](https://eprint.iacr.org/2026/2656) (Falcon key recovery from sampler leakage).
   - new: '- **Google set a 2029 PQC migration target on 25 March 2026.** Its announcement prioritizes
       authentication services as well as the existing store-now-decrypt-later threat. It does not predict
       that a cryptographically relevant quantum computer will arrive in 2029.'
@@ -1247,6 +1265,8 @@ post-quantum-cryptography:
 
       - [OpenSSH post-quantum defaults](https://www.openssh.com/pq.html)
     old: '## Primary sources'
+  - old: 'postdate the May 23 vault state'
+    new: 'postdate the earlier May 23 review'
   updated: '2026-10-25'
 pqc-deployment-tracker:
   replace:
@@ -1465,7 +1485,17 @@ tor:
 
       - [Tor Browser downloads](https://www.torproject.org/download/)
     old: '## Primary sources'
-  updated: '2026-10-25'
+  - old: '## Staying current'
+    new: |-
+      ## Security record, mid-2026
+
+      - **Tails 7.10.1 (2026-08-05) was an emergency release.** It updated the Linux kernel to 6.12.100 to fix CVE-2026-64560, which could let a malicious website exploited through Tor Browser gain administrator privileges in Tails and deanonymize the user; Tails calls the attack very unlikely but possible for a strong attacker. The same release fixed the expat XML library ([Tails 7.10.1](https://tails.net/news/version_7.10.1/)). Lesson: a Tor client is only as strong as the operating system under the browser, so update Tails and Whonix promptly.
+      - **Arti 2.5.0 (2026-06-30)** fixed two medium-severity denial-of-service bugs, TROVE-2026-24 (a malicious directory mirror could crash the document parser and stop `tor-dirmgr`) and TROVE-2026-27 (an inefficient algorithm could stall the CPU); neither was seen exploited. **Arti 2.6.0 (2026-09-01)** made congestion control and Counter Galois Onion always on in `arti` ([Arti changelog](https://gitlab.torproject.org/tpo/core/arti/-/blob/main/CHANGELOG.md)).
+
+      ## Staying current
+  - old: ' Missed by the Oct 16 weekly.'
+    new: ''
+  updated: '2026-11-29'
 unstoppable-domains:
   replace:
   - new: '| Renewal required | No (one-time) | Yes (annual rent) | Yes (RENEW covenant; approximately two years on mainnet) | Yes (every 200 days) |'
@@ -2343,6 +2373,26 @@ remote-attestation:
   updated: '2026-10-25'
 remote-signing:
   replace:
+  - old: '## Threat models in practice'
+    new: |-
+      ## Signer security record
+
+      A signer holds the keys, so its own bugs matter more than relay bugs. Amber has published seven GitHub security advisories so far. **Amber 6.5.0 (14 August 2026)** fixed four:
+
+      - [GHSA-vx4h-56qj-wcp7](https://github.com/greenart7c3/Amber/security/advisories/GHSA-vx4h-56qj-wcp7) (high): the relay-auth whitelist silently authorized any requester, so any caller could obtain a signed kind 22242 NIP-42 AUTH event for relays the user never approved.
+      - [GHSA-h9fv-9247-3582](https://github.com/greenart7c3/Amber/security/advisories/GHSA-h9fv-9247-3582) (medium): NIP-46 requests had no freshness or replay protection.
+      - [GHSA-5fjp-ghh8-wch8](https://github.com/greenart7c3/Amber/security/advisories/GHSA-5fjp-ghh8-wch8) (medium): NIP-46 connection secrets and local private keys were stored in plaintext in the app database.
+      - [GHSA-8844-q5vh-9j8f](https://github.com/greenart7c3/Amber/security/advisories/GHSA-8844-q5vh-9j8f) (low): a batch of eight defence-in-depth items.
+
+      **Amber 6.6.9 (14 October 2026)** fixed three more, all affecting 6.6.8 and earlier (the key-loss one only from 6.5.0):
+
+      - [GHSA-8f7m-9g64-vrjw](https://github.com/greenart7c3/Amber/security/advisories/GHSA-8f7m-9g64-vrjw) (high): revoked or rejected permissions could keep authorizing signing requests, because a cache race let a stale grant outlive the revocation.
+      - [GHSA-g62f-m6pm-jv9p](https://github.com/greenart7c3/Amber/security/advisories/GHSA-g62f-m6pm-jv9p) (high): on Android 10 and later, a copied nsec, ncryptsec or seed phrase was usually not cleared from the clipboard after the promised 60 seconds.
+      - [GHSA-wv7c-hq2j-ppc5](https://github.com/greenart7c3/Amber/security/advisories/GHSA-wv7c-hq2j-ppc5) (medium): changing the "require unlocked device" setting could permanently lose the stored private keys.
+
+      The lesson applies to any signer: ask what it will authorize without a prompt (an AUTH event is a signature too), whether a revoked permission stops working at once, whether requests carry a nonce or expiry, and how secrets are stored and cleared at rest.
+
+      ## Threat models in practice
   - old: NIP-04 / NIP-44 ChaCha20-Poly1305 to a session key
     new: NIP-44 v2, which uses ChaCha20 and HMAC-SHA-256
   - old: ' Acquired by Open Sats steward; multi-key support.'
@@ -2406,7 +2456,7 @@ remote-signing:
     url: https://coldcard.com/docs/message-signing/
   - title: Frostr FROST implementation
     url: https://github.com/cmdruid/frost
-  updated: '2026-10-25'
+  updated: '2026-11-29'
 slh-dsa:
   replace:
   - old: The `f` variants take roughly 10x more bandwidth to gain about 50x faster signing.
@@ -3570,6 +3620,8 @@ globaleaks:
     new: — [globaleaks.org](https://www.globaleaks.org/).
   - old: — docs.securedrop.org
     new: — [docs.securedrop.org](https://docs.securedrop.org/en/stable/)
+  - old: 'and OnionShare in one mixnet weekly; GlobaLeaks had no entry anywhere, despite being the platform'
+    new: 'and OnionShare elsewhere; this note adds GlobaLeaks, the platform'
 duress-and-plausible-deniability:
   replace:
   - old: — veracrypt.io/en/
@@ -3652,3 +3704,47 @@ parallel-polis-and-agorism:
     url: https://www.mondragon-corporation.com/en/
   - title: Platform Cooperativism Consortium
     url: https://platform.coop/
+running-a-nostr-relay:
+  replace:
+  - old: '## Trade-offs'
+    new: |-
+      ## Relay software has had auth bugs too
+
+      NIP-42 AUTH is easy to get subtly wrong. **Citrine 3.1.1 (11 September 2026)** fixed a bypass in which kind 22242 AUTH events were added to a connection without verifying their signature, and in the same release scoped REQ subscription ids per connection (so one socket could no longer clobber another's subscription) and fixed NIP-45 COUNT handling ([release notes](https://github.com/greenart7c3/Citrine/releases/tag/v3.1.1)). Treat relay and signer releases as security-relevant, and test your own relay by presenting an AUTH event with a bad signature.
+
+      ## Trade-offs
+  updated: '2026-11-29'
+web-of-trust:
+  replace:
+  - old: 'This update covers the five-week gap since the July 02 weekly.'
+    new: 'This section covers developments since early July.'
+  - old: 'This update covers the eight-week gap since the August 6 reading.'
+    new: 'This section covers developments since early August.'
+  - old: 'the [Aug 6](/briefings/web-of-trust/2026-08-06/) three-tier'
+    new: 'the three-tier'
+  - old: ' Updated weekly as part of UngovernableTech research rotation.'
+    new: ''
+nym:
+  replace:
+  - old: '| Aug 7 weekly update |'
+    new: '| — |'
+aethir:
+  replace:
+  - old: 'the typical vault user'
+    new: 'the typical user'
+bittensor:
+  replace:
+  - old: 'For a vault focused on sovereignty primitives:'
+    new: 'For readers focused on sovereignty primitives:'
+  - old: 'per the Sep 1 weekly.'
+    new: 'as of 1 September.'
+  - old: 'the SN64 throughput lead from the Aug 25 weekly ('
+    new: 'the SN64 throughput lead reported on 25 August ('
+akash:
+  replace:
+  - old: 'The Sep 1 weekly confirmed AEP-46'
+    new: 'As of 1 September, AEP-46'
+hopr:
+  replace:
+  - old: 'In-window since the Oct 16 weekly:'
+    new: 'Since 16 October:'

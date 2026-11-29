@@ -38,7 +38,7 @@ STARK-based signatures, isogeny-based KEMs (SIKE was broken in 2022, a cautionar
 ## Deployment status (August 2026)
 
 - TLS 1.3 hybrid KEMs (X25519+ML-KEM-768) shipped: Chrome, Firefox, Cloudflare, Google edge, AWS KMS. **RFC 10024 (PQ/T hybrid key agreement for TLS 1.3) published August 2026 as Proposed Standard** — the endorsed default is now citeable as an RFC.
-- **Pure ML-KEM for TLS**: IETF-wide Last Call closed **August 13, 2026**; IESG decision pending as of Aug 22. Code points would be `Recommended=N` in an Informational RFC. Most contentious PQC standards decision in IETF history — Bernstein's final filing documents 75 non-withdrawn objections and alleges the last-call list blocked it. See [Post-Quantum Saturday — August 22 2026 Weekly Update](/briefings/post-quantum/2026-08-22/) §3.
+- **Pure ML-KEM for TLS**: IETF-wide Last Call closed **August 13, 2026**; IESG decision pending as of Aug 22. Code points would be `Recommended=N` in an Informational RFC. Most contentious PQC standards decision in IETF history — Bernstein's final filing documents 75 non-withdrawn objections and alleges the last-call list blocked it.
 - SSH: OpenSSH added `mlkem768x25519-sha256` in 9.9 and made it the default in 10.0 (April 2025).
 - Signal Protocol: PQXDH in production since 2023, hybrid X3DH plus ML-KEM-1024 for initial keys.
 - iMessage PQ3 (Apple, 2024): post-quantum ratcheting.
@@ -47,7 +47,7 @@ STARK-based signatures, isogeny-based KEMs (SIKE was broken in 2022, a cautionar
 - Blockchain: hash-based signatures (Lamport / XMSS / SLH-DSA) for quantum-safe wallets under active proposal; Ethereum has a long roadmap.
 - **NIST Additional Signatures Round 3** (May 14, 2026): 9 candidates from 4 mathematical families (FAEST, HAWK, MAYO, MQOM, QR-UOV, SDitH, SNOVA, SQIsign, UOV). ~2-year evaluation. **HAWK took a ring-specific key-recovery hit in July 2026** (see below).
 - **Bernstein "Exploiting ML-DSA bugs" paper** (June 2026): Demonstrates sub-second key recovery from software bugs that pass all standard tests. Estimates 25% of ML-DSA libraries will ship with severe vulnerabilities. Quantitative case for hybrid Ed25519+ML-DSA.
-- **Google Cloud dated PQC roadmap** (Aug 11, 2026): SNDL mitigation end-2027 (LB hybrid TLS default-on Oct 2026), signatures + KMS foundations end-2028, Google Trust Services MTC support 2028 — signatures trail confidentiality by one year. See [Post-Quantum Saturday — August 22 2026 Weekly Update](/briefings/post-quantum/2026-08-22/) §7.
+- **Google Cloud dated PQC roadmap** (Aug 11, 2026): SNDL mitigation end-2027 (LB hybrid TLS default-on Oct 2026), signatures + KMS foundations end-2028, Google Trust Services MTC support 2028 — signatures trail confidentiality by one year.
 
 ## Relevance to confidential computing / inference
 
@@ -69,7 +69,7 @@ STARK-based signatures, isogeny-based KEMs (SIKE was broken in 2022, a cautionar
 - Parameter selection mistakes. Insecure parameter sets lurking in old demos.
 - Fault attacks on signing. Reuse of randomness or poor decoders can leak secret keys.
 - "PQ-washing." Products claim "post-quantum" by bolting PQ onto one layer while classical crypto still gates the overall system.
-- **AI-assisted cryptanalysis (July 2026).** Anthropic's Claude Mythos Preview recovered signing-equivalent keys from two HAWK-256 challenge public keys (tier-2, ring-specific: Galois involution ζ→−ζ in the power-of-two cyclotomic ring); a separate team hit HAWK independently with GPT-5.6; Mythos also improved the 13-year-old best attack on 7-round AES-128. No deployed standard touched. Economics: a publishable cryptanalytic result now costs ~$100K and a week of model time — the argument for crypto-agility is now an AI-cadence argument. See [Post-Quantum Saturday — August 22 2026 Weekly Update](/briefings/post-quantum/2026-08-22/) §5.
+- **AI-assisted cryptanalysis (July 2026).** Anthropic's Claude Mythos Preview recovered signing-equivalent keys from two HAWK-256 challenge public keys (tier-2, ring-specific: Galois involution ζ→−ζ in the power-of-two cyclotomic ring); a separate team hit HAWK independently with GPT-5.6; Mythos also improved the 13-year-old best attack on 7-round AES-128. No deployed standard touched. Economics: a publishable cryptanalytic result now costs ~$100K and a week of model time — the argument for crypto-agility is now an AI-cadence argument.
 - **Criminal adoption.** The Kyber ransomware (active since September 2025, confirmed April 2026) uses ML-KEM-1024 for key exchange — meaning the PQ toolkit is in the attacker arsenal alongside defenders. This makes attribution harder and underscores that PQ is operationally neutral.
 
 ## Implementation libraries
@@ -201,7 +201,7 @@ liboqs activity on `main` in late May 2026 confirms active maintenance:
 - **2026-05-27**: Patched an **AVX512VL implementation bug in SHA3-512** (`#2442`) — incorrect incremental absorption that would produce wrong hashes when processing data in multiple steps. The AVX512 code path is critical for high-throughput applications; any code using liboqs's SHA3-512 for incremental hashing should verify its version.
 - **2026-05-22**: Added NIST LMS signature verification KATs (`#2435`), expanding hash-based signature coverage in the test suite.
 
-These commits postdate the May 23 vault state and indicate the PQ reference library is actively hardening after the v0.15.0 (November 2025) release.
+These commits postdate the earlier May 23 review and indicate the PQ reference library is actively hardening after the v0.15.0 (November 2025) release.
 
 ### Production ML-DSA implementations: ePrint audit findings (ePrint 2026/1032)
 
@@ -271,7 +271,7 @@ Daniel J. Bernstein (cryptographer behind Ed25519, Curve25519) published a 59-pa
 - **Solo ML-DSA produces ~10× more breakable keys than hybrid Ed25519+ML-DSA** for the first 5-10 years after quantum computers arrive.
 - Directly challenges the April 2026 position of Filippo Valsorda that hybrid ECC+ML-DSA signatures are unnecessary.
 
-**Implication for ungovernable systems**: any high-value signing key — Nostr npubs, ENS names, code-signing chains, certificate authority keys, blockchain validator keys — should use **hybrid Ed25519+ML-DSA** until ML-DSA implementations have a multi-year production track record. See [Post-Quantum Saturday — June 20 2026 Weekly Update](/briefings/post-quantum/2026-06-20/) for full analysis.
+**Implication for ungovernable systems**: any high-value signing key — Nostr npubs, ENS names, code-signing chains, certificate authority keys, blockchain validator keys — should use **hybrid Ed25519+ML-DSA** until ML-DSA implementations have a multi-year production track record.
 
 ### NIST IR 8610 — Round 3 selection for additional signatures
 
@@ -407,8 +407,6 @@ M-26-15's five phases run 2026→2035, with **key establishment by 2030 and sign
 
 On **August 13, 2026** EF researcher Justin Drake announced Ethereum L1 is abandoning Poseidon for SHA-2 or BLAKE2s; the $992K Poseidon1 Collision Prize (scheduled to January 2029) had been paused August 1. Nobody broke full-round Poseidon — binary-field proof systems (Binius; Diamond–Posen, EUROCRYPT 2025) made standard bit-oriented hashes cheap enough to prove that an arithmetization-friendly hash was no longer necessary. With lean Ethereum making the hash the single primitive across consensus (leanXMSS aggregate signatures, ~3,000 bytes vs 96 for BLS), data availability, and zkVM, and ~898K active validators implying roughly 374,000 hash verifications/second, the hash choice *is* the roadmap. **The transferable lesson: a primitive chosen to fit the performance constraint of its moment becomes a liability when the constraint moves, and constraints move faster than confidence accumulates around a young design.** See [STARKs](/kb/starks/) and [Bitcoin PQ Migration](/kb/bitcoin-post-quantum-migration/).
 
-Full detail in [Post-Quantum Saturday — September 05 2026 Weekly Update](/briefings/post-quantum/2026-09-05/).
-
 ## Updated deployment status (Late September 2026)
 
 ### Both pure PQ-TLS documents re-blocked under appeal on the same day
@@ -422,7 +420,7 @@ A new **mlkem-11** was uploaded Sept 16 by Deirdre Connolly (Selkie Cryptography
 ### Authentication-side PQ-Web-PKI rail shows first collective forward motion since June
 
 In a 48-hour window (Sept 21–23), two documents that had been static for ~60 days moved:
-- **`draft-ietf-plants-merkle-tree-certs-06`** uploaded Sept 21 by David Benjamin (Google) — first revision since -05 in June. Document remains WG Document / I-D Exists as of this September section. See [Merkle Tree Certificates](/kb/merkle-tree-certificates/). **Correction 2026-10-24:** current draft is **-07** (7 October 2026). See [Post-Quantum Saturday — October 24 2026 Weekly Update](/briefings/post-quantum/2026-10-24/).
+- **`draft-ietf-plants-merkle-tree-certs-06`** uploaded Sept 21 by David Benjamin (Google) — first revision since -05 in June. Document remains WG Document / I-D Exists as of this September section. See [Merkle Tree Certificates](/kb/merkle-tree-certificates/). **Correction 2026-10-24:** current draft is **-07** (7 October 2026).
 - **`draft-ietf-lamps-pq-composite-sigs`** moved from "In Progress (First Edit)" to "Awaiting Second editor" on Sept 23 — the first forward motion in 63 days for the composite ML-DSA in X.509 PKI document. ~2–6 weeks further to publication.
 
 The TLS-side rail (pure ML-KEM, pure ML-DSA) is held; the LAMPS / PLANTS / JOSE side is advancing. The institutional dispute on pure PQ-TLS is the gating constraint on the TLS authentication rail specifically.
@@ -446,14 +444,12 @@ The operational upshot: **ML-KEM + HQC hybrid is now the most explicitly-named d
 
 - **liboqs `main`** added AES-192 support (commit b196b57, Sept 24), fixed XMSS code-scan issues (#2577 Sept 21), and shipped a security fix for OOB access in `xmss_core_sign` on secret-key OID mismatch (#2511 Sept 21). Current tagged release remains **0.16.0** (2026-07-09). 3,071 stars.
 - **AWS-LC v5.10.0** (Sept 23) — fifth release of September. Hardening sweep across multiple code paths; OpenSSL-compatible rehash -compat support; `ca`-command failure-mode fix.
-- **OpenSSL 4.1.0-beta1** (Sept 23) — first beta of the 4.1 feature line, three weeks after alpha1. PQ-capable-branch security releases (4.0.3 / 3.6.5 / 3.5.9 from Sept 9) had no fresh advisory in this window.
+- **OpenSSL 4.1.0-beta1** (Sept 23) — first beta of the 4.1 feature line, three weeks after alpha1. PQ-capable-branch security releases (4.0.3 / 3.6.5 / 3.5.9 from Sept 9) had no fresh advisory in this period.
 - **oqs-provider** commit 36cafae0 (Sept 19) updated MAYO, MQOM, and SNOVA to NIST Round 3 variants; tagged 0.12.0-rc2 Sept 16.
-
-Full detail in [Post-Quantum Saturday — September 26 2026 Weekly Update](/briefings/post-quantum/2026-09-26/).
 
 ## Updated deployment status (October 31 2026)
 
-Apple's announced end-of-October Merkle Tree Certificate draft did not land in [apple/apple-root-program](https://github.com/apple/apple-root-program) (`pushed_at` still 2026-10-16). Chrome's did: CQRP policy **Version 0.4.0 (RC 1.0.0)**, last updated 2026-10-28, aligned to `draft-ietf-plants-merkle-tree-certs-07`, still marked draft, live at the draft-policy URL. OpenSSL closed DTLS issue #33242 on 2026-10-30; the fixing commit is not in tag `openssl-4.1.0`. liboqs tag is still 0.16.0; `main` disabled Classic McEliece by default and merged SDitH. Neither change is a parameter break. Full citations and the side-channel papers (2026/2643, 2026/2658, 2026/2656) are in [Post-Quantum Saturday — October 31 2026 Weekly Update](/briefings/post-quantum/2026-10-31/).
+Apple's announced end-of-October Merkle Tree Certificate draft did not land in [apple/apple-root-program](https://github.com/apple/apple-root-program) (`pushed_at` still 2026-10-16). Chrome's did: CQRP policy **Version 0.4.0 (RC 1.0.0)**, last updated 2026-10-28, aligned to `draft-ietf-plants-merkle-tree-certs-07`, still marked draft, live at the draft-policy URL. OpenSSL closed DTLS issue #33242 on 2026-10-30; the fixing commit is not in tag `openssl-4.1.0`. liboqs tag is still 0.16.0; `main` disabled Classic McEliece by default and merged SDitH. Neither change is a parameter break. Side-channel key-recovery papers from the same weeks: [ePrint 2026/2643](https://eprint.iacr.org/2026/2643) (single-trace ML-DSA secret-key recovery), [2026/2658](https://eprint.iacr.org/2026/2658) (recovering the Fisher-Yates permutation in ML-DSA) and [2026/2656](https://eprint.iacr.org/2026/2656) (Falcon key recovery from sampler leakage).
 
 ## Primary sources
 

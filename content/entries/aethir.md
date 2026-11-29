@@ -14,7 +14,7 @@ aliases: ["Aethir Cloud"]
 tags: ["aethir", "depin", "gpu", "decentralized-compute", "ath", "deep-dive"]
 ---
 
-**Status, 2026-10-27.** No Q3 2026 transparency report. The October 21 tokenomics post says daily ATH burns, funded by network fees, start in November 2026, with a floating network fee read off a TWAP and a public burn address still to come. Cloud Host emissions are unchanged. DefiLlama fees, read 2026-10-27: 7d $3,752,771, 30d $4,008,877, cumulative $187,147,076.27. Detail in [Decentralized Compute Tuesday — October 27 2026 Weekly Update](/briefings/compute/2026-10-27/).
+**Status, 2026-10-27.** No Q3 2026 transparency report. The October 21 tokenomics post says daily ATH burns, funded by network fees, start in November 2026, with a floating network fee read off a TWAP and a public burn address still to come. Cloud Host emissions are unchanged. DefiLlama fees, read 2026-10-27: 7d $3,752,771, 30d $4,008,877, cumulative $187,147,076.27.
 
 ## Position
 
@@ -108,7 +108,7 @@ Treat ATH as exposure to GPU compute capacity (via the Strategic Compute Reserve
 - No confidential computing by default. Depends on Cloud Host honesty.
 - Token-economic dependency. ATH price affects Cloud Host margins.
 - Centralization in Cloud Host operators (large operators dominate inventory).
-- Less interesting for the typical vault user. Most users in the threat models this library addresses don't need enterprise H200 fleets.
+- Less interesting for the typical user. Most users in the threat models this library addresses don't need enterprise H200 fleets.
 
 ## Attack surface
 
@@ -200,8 +200,6 @@ ACCELERATE was the largest structural commitment in Aethir's history (Aug 24 ann
 The Own Your Mind Aug 24 assessment ("ATH's value accrual low for having no fee distribution and no buy-and-burn") was the structural critique Aethir is responding to. With burn + variable fee now in the protocol roadmap, the answer is concrete — the question is whether it arrives before prepay-funded site builds outpace token-minted reward obligations.
 
 The Sep 2 community article **"AI Model Routing in 2026: Inside the Stripe & OpenRouter Deal"** is a direct piece of competitive content: Aethir is publishing positioning copy for its $2B buildout against the new reality that inference demand routes through a TradFi-owned aggregator. Whether Aethir ends up inside or outside OpenRouter's catalog is a Sep/Oct decision to watch.
-
-See [Decentralized Compute Tuesday — September 08 2026 Weekly Update](/briefings/compute/2026-09-08/) for the full ACCELERATE buildout table and IDC tokenomics framing.
 
 ## Honest assessment
 

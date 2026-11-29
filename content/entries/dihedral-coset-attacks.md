@@ -5,7 +5,7 @@ type: deep-dive
 pillars: ["pqc"]
 readiness: research
 description: "The dihedral coset problem and the line of quantum attacks on lattice cryptography it inspires: what has been claimed, refuted and still matters."
-dek: "Deep-dive companion to Post-Quantum Saturday — August 22 2026 Weekly Update and Overview - Post-Quantum Cryptography. This note consolidates the twenty-year research program connecting the Dihedral Coset Problem to lattice problems and LWE — Regev 2004 → BKSW 2018 → Chen 2024 → Bai et al."
+dek: "This note consolidates the twenty-year research program connecting the Dihedral Coset Problem to lattice problems and LWE — Regev 2004 → BKSW 2018 → Chen 2024 → Bai et al. 2025 → Wen–Zheng 2026 → Simon 2026 → GRZ 2026 — including what was claimed, what survived, and where the live edges are."
 updated: 2026-10-25
 created: 2026-08-22
 origin: vault
@@ -90,7 +90,7 @@ Daniel R. Simon (AWS Cryptography), "A Polynomial-Time Quantum Algorithm for the
 
 **Author credibility was maximal** — creator of Simon's algorithm (1994), the result Shor built on. Acknowledgments thanked Micciancio, Vaikuntanathan, Vidick, Ragavan, Menda. The final corollary rested on unpublished personal communications from Ragavan and Micciancio.
 
-**Death by no-go theorem, Aug 15** (full timeline in the [August 22 update](/briefings/post-quantum/2026-08-22/) §1): Gupte–Ragavan–Zhandry (ePrint 2026/1693) proved the algorithm itself cannot work —
+**Death by no-go theorem, Aug 15**: Gupte–Ragavan–Zhandry (ePrint 2026/1693) proved the algorithm itself cannot work —
 
 - after step 3 it never touches the classical Fourier labels, using them only via top log n bits of block inner products;
 - implementable up to error poly(n)·2^(−n/3) from the top third of labels alone;
@@ -158,9 +158,6 @@ The pattern: extraordinary claims die fast and publicly; incremental honest resu
 
 ## Related
 
-- [Post-Quantum Saturday — August 22 2026 Weekly Update](/briefings/post-quantum/2026-08-22/) — the refutation week in detail
-- [Post-Quantum Saturday — August 15 2026 Weekly Update](/briefings/post-quantum/2026-08-15/) — Simon claim + Wen–Zheng first analysis
-- [Post-Quantum Saturday — August 08 2026 Weekly Update](/briefings/post-quantum/2026-08-08/) — the Luo preprint; ML-DSA bug economics
 - [Overview - Post-Quantum Cryptography](/kb/post-quantum-cryptography/) — standards and deployment context
 - [ML-KEM](/kb/ml-kem/) / [ML-DSA](/kb/ml-dsa/) / [FN-DSA Falcon](/kb/fn-dsa-falcon/) / [HQC](/kb/hqc/) / [SLH-DSA](/kb/slh-dsa/) — the exposed algorithms
 - [Hybrid KEM Migration](/guides/hybrid-kem-migration/) — operational playbook (RFC 10024)

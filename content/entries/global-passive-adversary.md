@@ -259,7 +259,7 @@ The harvest-now-decrypt-later threat: an adversary records all mixnet traffic to
 
 **Practical reality**: the harvest-now-decrypt-later threat is real but distant. The classical cryptography protecting current mixnet traffic would require a CRQC to break, and those don't exist yet. But mixnet traffic has a long shelf life — messages may need to remain private for decades. For journalists, dissidents, and whistleblowers with multi-decade secrecy requirements, Katzenpost's PQ-first design is the right bet today.
 
-## Integration Points in the Vault
+## How it connects to other topics
 
 ### + Private Information Retrieval
 

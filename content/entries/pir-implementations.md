@@ -201,7 +201,7 @@ This is Google's implementation of the hintless PIR paradigm. The `private_infer
 
 ### Hardware-Accelerated PIR
 
-> **Aug 19 2026 update**: the new published GPU ceiling is the TCHES 2026(3) DPF-PIR paper (Tan, Zeng, Feng, Peng, Wang, He — Wuhan/Shandong): 8.20–9.39× throughput over Lam et al. (ASPLOS 2024) on RTX 4090 for 2^19–2^24 databases; pipelined variant 1.14–1.87× with up to 99% lower memory; ≥2.27× over preprocessing-PIR baselines. Techniques: GPU-oriented DPF tree expansion, distribution-aware access with thread-level coalescing, CUDA reduction primitives. DOI: 10.46586/tches.v2026.i3.933-957. See [PIR Wednesday — August 19 2026 Weekly Update](/briefings/pir/2026-08-19/).
+> **Aug 19 2026 update**: the new published GPU ceiling is the TCHES 2026(3) DPF-PIR paper (Tan, Zeng, Feng, Peng, Wang, He — Wuhan/Shandong): 8.20–9.39× throughput over Lam et al. (ASPLOS 2024) on RTX 4090 for 2^19–2^24 databases; pipelined variant 1.14–1.87× with up to 99% lower memory; ≥2.27× over preprocessing-PIR baselines. Techniques: GPU-oriented DPF tree expansion, distribution-aware access with thread-level coalescing, CUDA reduction primitives. DOI: 10.46586/tches.v2026.i3.933-957.
 
 #### GPIR (GPU)
 | Field | Value |

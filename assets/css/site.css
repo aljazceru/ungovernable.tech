@@ -464,12 +464,23 @@ a{color:var(--ink)}
 .glance .dl{margin-top:.2rem;grid-template-columns:6.6rem minmax(0,1fr)}
 .glance .dl dd{font-size:.88rem}
 
-/* ---------- briefings ---------- */
-.dated{border:1px solid var(--amber);border-left:3px solid var(--amber);
-  padding:.75rem .95rem;margin-top:1.4rem;max-width:var(--measure);background:var(--surface)}
-.dated .d-line{font:600 .7rem/1.6 var(--mono);letter-spacing:.08em;
-  text-transform:uppercase;color:var(--amber);margin:0 0 .3rem}
-.dated p{font:400 .9rem/1.5 var(--serif);color:var(--ink-2);margin:0}
+/* ---------- what's new ---------- */
+.wn-month{margin-top:2rem}
+.wn-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.wn-list li{display:grid;grid-template-columns:7.2rem minmax(0,1fr);gap:1rem;
+  padding:.85rem .2rem;border-bottom:1px solid var(--line)}
+.wn-list li:hover{background:var(--surface)}
+.wn-list time{font:600 .74rem/1.7 var(--mono);letter-spacing:.06em;color:var(--signal)}
+.wn-text{font:400 .95rem/1.55 var(--serif);color:var(--ink-2);max-width:48rem}
+.wn-text p{margin:0}
+.wn-text a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-2);
+  text-underline-offset:3px}
+.wn-text a:hover{color:var(--signal);text-decoration-color:var(--signal)}
+.wn-compact li{grid-template-columns:6.4rem minmax(0,1fr);padding:.65rem .2rem}
+.wn-compact .wn-text{font-size:.88rem;line-height:1.5}
+@media (max-width:640px){.wn-list li,.wn-compact li{grid-template-columns:1fr;gap:.2rem}}
+
+/* ---------- prev/next ---------- */
 .pn{display:grid;grid-template-columns:1fr auto 1fr;gap:1rem;margin-top:2.4rem;
   border-top:1px solid var(--line);padding-top:1rem}
 .pn a,.pn .pn-hub{text-decoration:none;display:grid;gap:.2rem;padding:.4rem .2rem}

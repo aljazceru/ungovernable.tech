@@ -61,7 +61,7 @@ PIR has seen major practical advances since ~2022, moving from theoretical curio
 - KPIR (USENIX Security 2025): Practical keyword PIR from key-to-index mappings (KPIRkvs, KPIRhash, KPIRindex).
 - IM-PIR (arXiv 2509.06514): Processing-in-memory PIR using DPUs.
 - Conflux (HPCA 2026, Chen et al.): High-performance keyword PIR for dynamic datasets.
-- Applebaum–Ishai–Shechter arithmetic PIR (CRYPTO 2026): single-server code-based PIR provably cannot beat n download; breaks ISIT'20/'24 code-based schemes in minutes. See [PIR Wednesday — August 19 2026 Weekly Update](/briefings/pir/2026-08-19/).
+- Applebaum–Ishai–Shechter arithmetic PIR (CRYPTO 2026): single-server code-based PIR provably cannot beat n download; breaks ISIT'20/'24 code-based schemes in minutes.
 - Chen–Ishai–Jain–Mour–Rosen–Xing doubly-efficient SK-PIR (ePrint 2026/1480): first benchmarked SK-PIR — 4.2× storage overhead on 37 GB DB, <600 KB server reads per query.
 - UC VPIR / UVPIR (ePrint 2026/1651): first universally-composable verifiable PIR, with authorized database updates.
 - GPU DPF-PIR (TCHES 2026(3), Tan et al.): 8.2–9.4× throughput over prior GPU SOTA on RTX 4090; pipelined variant uses 99% less memory.

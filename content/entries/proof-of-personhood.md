@@ -155,8 +155,6 @@ For ungovernable system design: **Polkadot PoP is the most architecturally compl
 
 ## World ID 4.0: account abstraction and OPRF nullifiers (August 2026)
 
-Documented in depth in the [August 16 weekly update](/briefings/identity/2026-08-16/); the architectural essentials:
-
 **From secret to abstract account.** In World ID ≤ 3.0, the identity was a single long-lived secret commitment in a Semaphore-style tree. In [World ID 4.0](https://world.org/blog/engineering/introducing-world-id-4.0), a World ID is a record in an on-chain `WorldIDRegistry` that authorizes multiple **Authenticators** (keypair-controlling agents), supports key rotation and expiry, and recovers through delegated **Recovery Agents** (Orb biometric at launch) — Ethereum-style account abstraction applied to PoP. Key compromise becomes survivable; identity loss becomes recoverable.
 
 **vOPRF nullifiers.** With no single user secret, nullifier determinism moves to a distributed network of **OPRF Nodes** ([TACEO:OPRF](https://core.taceo.io/articles/taceo-oprf/)): `n = OPRF(k_rp, DS || leafIndex || rpId || action)`, queried with **blinded inputs** so no node learns which human is proving. Nullifiers are enforced **one-time-use** via an oblivious nullifier pool — reuse becomes impossible, not merely discouraged, killing the reused-nullifier-as-pseudonym linkability channel.
