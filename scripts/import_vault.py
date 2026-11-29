@@ -1221,10 +1221,14 @@ def strip_briefing_links(text):
         if line.lstrip().startswith('|'):
             line = re.sub(r'\s*(?:See|Detail:)\s+' + _BLINK + r'(?:\s*\u00a7\s*\d+)?', '', line)
         else:
+            line = re.sub(r'\s*\((?:[Ss]ee |[Dd]etail: |per |full timeline in |full detail in )?(?:the )?'
+                          + _BLINK + r'(?:\s*\u00a7\s*\d+)?\)', '', line)
             parts = re.split(r'(?<=[.!?])\s+', line)
-            parts = [x for x in parts if not (_BPOINTER.match(x) and '/briefings/' in x)]
+            # a sentence is only a pointer when it opens like one, or when it names a
+            # whole weekly note by its title ("... are in [PIR Wednesday ... Weekly Update](...)")
+            parts = [x for x in parts if not ('/briefings/' in x and (
+                _BPOINTER.match(x) or re.search(r'Weekly Update\]\(/briefings/', x)))]
             line = ' '.join(parts)
-        line = re.sub(r'\s*\((?:[Ss]ee |[Dd]etail: |per )?(?:the )?' + _BLINK + r'\)', '', line)
         line = re.sub(r'\[([^\]]*)\]\(/briefings/[^)\s]*\)', r'\1', line)   # leftovers: keep the words
         out.append(line.rstrip())
     return '\n'.join(out)

@@ -90,7 +90,7 @@ Daniel R. Simon (AWS Cryptography), "A Polynomial-Time Quantum Algorithm for the
 
 **Author credibility was maximal** — creator of Simon's algorithm (1994), the result Shor built on. Acknowledgments thanked Micciancio, Vaikuntanathan, Vidick, Ragavan, Menda. The final corollary rested on unpublished personal communications from Ragavan and Micciancio.
 
-**Death by no-go theorem, Aug 15** (full timeline in the August 22 update §1): Gupte–Ragavan–Zhandry (ePrint 2026/1693) proved the algorithm itself cannot work —
+**Death by no-go theorem, Aug 15**: Gupte–Ragavan–Zhandry (ePrint 2026/1693) proved the algorithm itself cannot work —
 
 - after step 3 it never touches the classical Fourier labels, using them only via top log n bits of block inner products;
 - implementable up to error poly(n)·2^(−n/3) from the top third of labels alone;

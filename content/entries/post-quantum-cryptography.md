@@ -453,7 +453,7 @@ The operational upshot: **ML-KEM + HQC hybrid is now the most explicitly-named d
 
 ## Updated deployment status (October 31 2026)
 
-Apple's announced end-of-October Merkle Tree Certificate draft did not land in [apple/apple-root-program](https://github.com/apple/apple-root-program) (`pushed_at` still 2026-10-16). Chrome's did: CQRP policy **Version 0.4.0 (RC 1.0.0)**, last updated 2026-10-28, aligned to `draft-ietf-plants-merkle-tree-certs-07`, still marked draft, live at the draft-policy URL. OpenSSL closed DTLS issue #33242 on 2026-10-30; the fixing commit is not in tag `openssl-4.1.0`. liboqs tag is still 0.16.0; `main` disabled Classic McEliece by default and merged SDitH. Neither change is a parameter break. Full citations and the side-channel papers (2026/2643, 2026/2658, 2026/2656) are in Post-Quantum Saturday — October 31 2026 Weekly Update.
+Apple's announced end-of-October Merkle Tree Certificate draft did not land in [apple/apple-root-program](https://github.com/apple/apple-root-program) (`pushed_at` still 2026-10-16). Chrome's did: CQRP policy **Version 0.4.0 (RC 1.0.0)**, last updated 2026-10-28, aligned to `draft-ietf-plants-merkle-tree-certs-07`, still marked draft, live at the draft-policy URL. OpenSSL closed DTLS issue #33242 on 2026-10-30; the fixing commit is not in tag `openssl-4.1.0`. liboqs tag is still 0.16.0; `main` disabled Classic McEliece by default and merged SDitH. Neither change is a parameter break.
 
 ## Primary sources
 

@@ -67,13 +67,17 @@ def test_briefing_pointers_are_stripped_from_entries():
             '- %s \u2014 the refutation week\n'
             'A claim (see the [Aug 6](/briefings/web-of-trust/2026-08-06/)) stands.\n'
             '| Row | Detail: [x](/briefings/pir/2026-10-21/) |\n'
-            'Words in [the August 22 update](/briefings/post-quantum/2026-08-22/) stay.' % (link, link))
+            'Words in [the August 22 update](/briefings/post-quantum/2026-08-22/) stay.\n'
+            'Fact **A** (full timeline in the [August 22 update](/briefings/post-quantum/2026-08-22/) \u00a71): B.\n'
+            'Full citations are in %s. Next point.' % (link, link, link))
     out = iv.strip_briefing_links(text)
     assert '/briefings/' not in out
     assert 'Keep this sentence. Keep this too.' in out
     assert 'the refutation week' not in out
     assert 'A claim stands.' in out
     assert 'Words in the August 22 update stay.' in out
+    assert 'Fact **A**: B.' in out
+    assert 'Full citations' not in out and 'Next point.' in out
 
 
 def test_entry_text_without_briefing_links_is_unchanged():
