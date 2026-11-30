@@ -431,6 +431,7 @@ ENTRY_APPEND = {
     'fhe-bootstrapping-and-verification': 'Continue with [Compare fully homomorphic encryption libraries](/kb/compare-fhe-libraries/).',
     'decentralized-compute': 'Continue with [Compare decentralized compute platforms](/kb/compare-decentralized-compute/).',
     'bacalhau': 'Continue with [Compare decentralized compute platforms](/kb/compare-decentralized-compute/).',
+    'swarm-robotics': 'Project-by-project maintenance is in [Open-Source Swarm Projects Compared](/kb/compare-open-source-swarm-projects/). A simulation-first learning path is [Getting Started with Swarm Robotics](/guides/getting-started-with-swarm-robotics/).',
 }
 ENTRY_APPEND['off-grid-networks'] += (
     '\n\nFor reach, hardware, encryption and readiness across the options, see '
@@ -499,7 +500,8 @@ _NOV2026_RELATED = {
     'nostr-protocol': ['running-a-nostr-relay', 'nostr-groups-and-git', 'value-for-value'],
     'pubky': ['running-a-pubky-homeserver'],
     'financial-sovereignty': ['parallel-polis-and-agorism', 'legal-exposure-parallel-economy', 'accepting-bitcoin-in-person'],
-    'off-grid-networks': ['lora-mesh-field-guide', 'amateur-radio-resilience', 'license-free-radio'],
+    'off-grid-networks': ['lora-mesh-field-guide', 'amateur-radio-resilience', 'license-free-radio', 'swarm-robotics'],
+    'swarm-robotics': ['compare-open-source-swarm-projects', 'getting-started-with-swarm-robotics', 'off-grid-networks', 'lora-mesh-field-guide', 'meshtastic', 'reticulum'],
     'decentralized-compute': ['local-ai-inference'],
 }
 for _k, _v in _NOV2026_RELATED.items():
@@ -1124,7 +1126,8 @@ def resolve_line(l, index, unresolved):
         stem_text = strip_wikilinks_text('[[' + target + ']]')
         disp = alias or stem_text
         if not target.split('#')[0].strip():
-            return disp
+            frag = target.split('#', 1)[1].strip()
+            return frag or disp
         r = index.resolve(target)
         if r and r[0] == 'url':
             return '[%s](%s)' % (disp, r[1])
