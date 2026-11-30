@@ -16,7 +16,7 @@ tags: ["swarm", "drones", "ros2", "aerostack2", "ros2swarm", "vswarm", "crazyswa
 
 ## Summary
 
-Open-source swarm work ranges from a maintained, actively developed multi-drone framework to single-paper research code that targets end-of-life Ubuntu and ROS releases. The table below was checked against each repository on **29 November 2026**: license from the repository, "last push" from GitHub, and maintenance status from the project's own words where it states one. Stars are a rough size indicator, nothing more. For the concepts behind these projects see [Swarm Robotics: Coordination Without a Controller](/kb/swarm-robotics/); to start using them see [Getting Started with Swarm Robotics](/guides/getting-started-with-swarm-robotics/).
+Open-source swarm work ranges from a maintained, actively developed multi-drone framework to single-paper research code that targets end-of-life Ubuntu and ROS releases. The table below was checked against each repository on **29 November 2026**: license from the repository, "last push" from GitHub, and maintenance status from the project's own words where it states one. Stars are a rough size indicator, nothing more. For the concepts behind these projects see [Swarming Technology](/kb/swarm-robotics/); to start using them see [Getting Started with Swarm Robotics](/guides/getting-started-with-swarm-robotics/).
 
 ## At a glance
 

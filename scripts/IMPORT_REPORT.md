@@ -5,7 +5,7 @@ Re-running the importer refreshes this file.
 
 ## Counts
 
-- Entries: **182**
+- Entries: **183**
 - Weekly notes (changelog lines): **115**
 - Glossary terms: **124**
 
@@ -14,7 +14,7 @@ Re-running the importer refreshes this file.
 - anonymity: 20
 - circumvention: 6
 - messaging: 16
-- mesh: 23
+- mesh: 24
 - naming: 16
 - identity: 32
 - money: 19
@@ -30,7 +30,7 @@ Re-running the importer refreshes this file.
 ### By type
 
 - explainer: 44
-- deep-dive: 109
+- deep-dive: 110
 - comparison: 2
 - threat-model: 4
 - guide: 14
@@ -41,7 +41,7 @@ Re-running the importer refreshes this file.
 
 - battle-tested: 16
 - usable: 67
-- experimental: 34
+- experimental: 35
 - research: 9
 - historical: 2
 - cautionary: 5
