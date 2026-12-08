@@ -45,7 +45,7 @@ Mesh networking research started in military and academic settings:
 - FIPS (2024+) — Nostr-keyed mesh routing protocol.
 - Nostr VPN (2026 releases) — application of FIPS + Nostr identity for full Tailscale-replacement mesh VPN (no central server, gift-wrapped discovery, dual encryption layers). See dedicated note.
 - Blackout Comms (2025+) — encrypted LoRa mesh with advanced features (Mesh Memory, frequency hopping); hardware + firmware focus, comparisons to Meshtastic/MeshCore.
-- Swarming technology (2026-11-30) — open multi-robot coordination. A ground station or a motion-capture room is the common case, not a peer mesh. See [Swarming Technology](/kb/swarm-robotics/). Not a substitute for Meshtastic or Reticulum.
+- Swarming technology (2026-11-30) — open multi-robot coordination. A ground station or a motion-capture room is the common case, not a peer mesh. See [Swarm Robotics: Coordination Without a Controller](/kb/swarm-robotics/). Not a substitute for Meshtastic or Reticulum.
 
 ### Older lineages still alive in 2026
 

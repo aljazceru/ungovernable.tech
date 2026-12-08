@@ -1,23 +1,76 @@
 ---
-title: "Swarming Technology"
+title: "Swarm Robotics: Coordination Without a Controller"
 slug: swarm-robotics
-type: deep-dive
-pillars: ["mesh"]
+type: explainer
+pillars: [mesh]
 readiness: experimental
-description: "Most open-source multi-robot stacks still depend on a ground station, a motion-capture room, or a leader's relay."
-dek: "Most open-source multi-robot stacks still depend on a ground station, a motion-capture room, or a leader's relay. Peer coordination on local sensing is the exception."
-updated: 2026-11-30
-created: 2026-11-30
-origin: vault
-source: "05-Off-Grid-Networks/Swarming Technology.md"
-aliases: ["Multi-drone coordination", "Open-source robot swarms", "Multi-robot coordination", "Swarm robotics"]
-tags: ["swarming", "robotics", "off-grid", "multi-robot", "deep-dive", "threat-model"]
-related: ["compare-open-source-swarm-projects", "getting-started-with-swarm-robotics", "off-grid-networks", "lora-mesh-field-guide", "meshtastic", "reticulum"]
+description: "How groups of drones and robots coordinate through local sensing and simple rules, why that suits off-grid and resilient systems, and how mature it is."
+dek: "A swarm is a group of robots that coordinate through what each one can sense and hear nearby, with no central controller and no dependence on the internet. Mostly research and demos today, with a useful open-source toolbox."
+updated: 2026-12-08
+created: 2026-11-29
+origin: original
+related: [compare-open-source-swarm-projects, getting-started-with-swarm-robotics, off-grid-networks, lora-mesh-field-guide, meshtastic, reticulum, internet-shutdown-preparedness, off-grid-power-and-antennas, compare-off-grid, local-first-crdts, openmanet]
+aliases: ["Swarming technology", "Multi-drone coordination", "Open-source robot swarms", "Multi-robot coordination", "Drone swarms", "Swarm intelligence", "Multi-agent robotics"]
+tags: ["swarm", "drones", "multi-robot", "decentralized", "ros2", "flocking", "mesh", "explainer"]
 ---
 
-The sovereignty question is the same as the rest of this folder: does coordination still work when the base station, the cloud, or the motion-capture room is gone? For the stacks below, the usual answer is no. Peers with local sensing and a thin radio are the exception, and the exceptions are small, old, or a research extension on top of a ground-station framework.
-
 ## Summary
+
+Swarm robotics is the study and engineering of many simple robots, usually drones or small wheeled vehicles, that produce coordinated group behavior from **local rules**: each robot reacts to its own sensors and to what nearby neighbors do or say. No robot is in charge, and there is no ground station whose failure ends the mission. The same idea shows up across this library. A [LoRa mesh](/kb/meshtastic/) keeps working when one node dies. A [local-first app](/kb/local-first-crdts/) keeps working without its server. A swarm applies that design to machines that move. (Not to be confused with [Swarm](/kb/swarm/), the Ethereum storage network.)
+
+This entry is a map of what exists, what is possible and how mature it is. It is not a build manual; for hands-on steps see [Getting Started with Swarm Robotics](/guides/getting-started-with-swarm-robotics/), and for a project-by-project comparison see [Open-Source Swarm Projects Compared](/kb/compare-open-source-swarm-projects/). The scope is civilian, research and education work.
+
+## Why it belongs on a resilience site
+
+- **No single point of control.** A central controller is also a central point of failure, of jamming, and of coercion. Decentralized coordination removes a dependency that centralized designs share.
+- **Works when links do not.** Real radio links are lossy, slow and short-ranged. Systems built for that from the start, such as [vswarm](/kb/compare-open-source-swarm-projects/), which uses no inter-agent communication at all, are the swarm equivalent of the [off-grid networks](/kb/off-grid-networks/) this library covers.
+- **Scales by adding cheap parts.** The research bet is that many small, inexpensive, replaceable units can match one large, fragile one. Fieldwork on mapping with nano-drones found that mapping time fell as agents were added (see [the swarm project comparison](/kb/compare-open-source-swarm-projects/)).
+- **Same constraints as the mesh pillar.** Low bandwidth, intermittent links, tight power budgets and no infrastructure are exactly the conditions [Meshtastic](/kb/meshtastic/), [Reticulum](/kb/reticulum/) and [off-grid power](/guides/off-grid-power-and-antennas/) design for.
+
+## How a swarm coordinates
+
+Most open-source swarm work combines a few classic building blocks:
+
+| Building block | Idea | Typical source |
+|---|---|---|
+| **Flocking** | Each agent steers by three local rules: keep apart, match neighbors' heading, stay close. | Reynolds, *Flocks, herds and schools* (1987); Olfati-Saber, *Flocking for multi-agent dynamic systems* (2006) |
+| **Formation control** | Agents hold assigned positions relative to neighbors or to a virtual shape. | Oh, Park and Ahn, *A survey of multi-agent formation control* (2015) |
+| **Consensus** | Agents repeatedly average information with neighbors until they agree on a value, such as a heading, a meeting point or a target. | Olfati-Saber and Murray, *Consensus problems in networks of agents with switching topology and time-delays* (2004) |
+| **Coverage control** | Agents spread out to divide an area among themselves. | Cortés et al., *Coverage control for mobile sensing networks* (2004) |
+| **Collision avoidance** | Local rules or safety filters keep agents apart and away from obstacles. | Control barrier functions; potential-field methods |
+
+The first two are well understood in simulation. The hard parts are everything outside it: sensing neighbors reliably, tolerating delayed or dropped messages, and staying safe when one unit fails.
+
+## Communication is the constraint
+
+A swarm is a distributed system with moving nodes, so it inherits distributed-systems problems.
+
+- **Explicit communication** (Wi-Fi, [LoRa](/guides/lora-mesh-field-guide/), ESP-NOW) lets robots share state, but bandwidth is tiny and links drop as robots move. ESP-NOW, Espressif's connectionless Wi-Fi protocol, carries up to 250 bytes per packet in v1.0 (v2.0 raises this to 1470 bytes), which is enough for a position and a few flags and not for video or maps. LoRa is slower still. Design messages as small, periodic, loss-tolerant state updates, not as reliable streams.
+- **Implicit communication** replaces messages with sensing. Each robot watches its neighbors with cameras or range sensors and infers what it needs. [vswarm](/kb/compare-open-source-swarm-projects/) does this for drones; its authors report decentralized flocking from onboard vision with no inter-agent communication and no visual markers.
+- **Shared infrastructure** (GPS, a motion-capture room, a ground computer) is the easy route and most lab demonstrations use it. It is also the dependency most likely to be missing in a disaster, or to fail under jamming.
+
+The survey by Coppola, McGuire, De Wagter and de Croon, *A survey on swarming with micro air vehicles: fundamental challenges and constraints* (2020), is the survey to start with on how sensing, communication and onboard computing limit real swarms.
+
+## What it can be used for
+
+These are research and early-deployment directions, not mature products:
+
+- **Search and rescue.** Many cheap units can cover a collapsed building or a wooded area faster than one, and losing a unit does not end the mission. Research systems have flown teams through cluttered forests using only onboard sensing and planning (the EGO-Swarm project in the [comparison](/kb/compare-open-source-swarm-projects/)).
+- **Mapping.** ETH Zürich's nano-drone project builds a shared map from several nano-drones with a 35 g payload budget, with no external infrastructure and all processing on tiny microcontrollers.
+- **Environmental monitoring.** Spread-out sensors that adapt their positions, for instance to hold a coverage pattern over a changing area.
+- **Communications relays.** A mobile node can extend a mesh into a gap. The research question is how to place and keep relays connected with little bandwidth. A [Meshtastic](/kb/meshtastic/) or [Reticulum](/kb/reticulum/) node is the natural payload, but practical, tested deployments are scarce, so treat this as an open direction.
+- **Education.** Wheeled platforms such as HeRoSwarm and simulators such as ARGoS make multi-robot algorithms teachable at low cost.
+
+## Maturity: an honest read
+
+- **Simulation is mature; the field is not.** Several projects run well in Gazebo. Few have been flown outdoors by many drones without a ground station, and the sim-to-real gap is large.
+- **Many "swarms" are centrally run.** The widely used Crazyswarm2 stack, for example, runs a server on a ground computer that talks to every Crazyflie through radio dongles. That is a fine research testbed and a poor model of a resilient system.
+- **Maintenance is uneven.** Of the ten projects in [Open-Source Swarm Projects Compared](/kb/compare-open-source-swarm-projects/), two (Aerostack2 and Crazyswarm2) are actively developed and two (ARGoS and Buzz) are maintained slowly. ROS2swarm says outright that it is no longer maintained, and vswarm, Nano Swarm Mapping and EGO-Swarm are paper code with no recent development. HeRoSwarm is a lab release with little activity, and Flockwork is a weeks-old single-author repository. The table gives dates. Published decentralized outdoor flocking experiments involve tens of drones, for example the 30-drone flock validated by Vásárhelyi et al. (2018).
+- **Rating: experimental.** Useful as a toolbox and a research map; do not build anything life-critical on it.
+
+## Which stacks actually coordinate without a controller
+
+This section and the ones after it, through Evidence at a glance, were added on 30 November 2026 from a sourced review of the open-source stacks. They test the open-source stacks against the idea above: coordination that keeps working when the ground station, the cloud or the motion-capture room is gone.
 
 | Stack | What actually coordinates | Positioning the docs require or accept | What a lost link does |
 |-------|---------------------------|----------------------------------------|------------------------|
@@ -31,8 +84,6 @@ The sovereignty question is the same as the rest of this folder: does coordinati
 | Open-RMF | A centralized traffic-schedule database, plus fleet adapters that negotiate. The contrast case. | Whatever the vendor fleet already uses, indoors, on a route graph. | The schedule node is the conflict detector. The FAQ's worst case is a real deadlock, not a peer handover. |
 | Gazebo and ROS 2 | Simulator and middleware. Not a coordination protocol. | n/a | A shared ROS 2 network can command robots that are not yours. Crazyswarm2 says so. |
 
-## What the word is doing
-
 "Swarm" in a README often means "more than one robot namespace." That is not decentralization. This note uses four tests, and a stack passes one only when a doc or a paper says so:
 
 1. Is there a central controller or a ground station in the launch path?
@@ -40,13 +91,15 @@ The sovereignty question is the same as the rest of this folder: does coordinati
 3. Can a peer keep a civilian job going on local sensing and a thin radio after that outside piece is gone?
 4. What count was actually flown, as opposed to a simulator ID space or a comms sketch?
 
-## Aerostack2
+## Stack by stack
+
+### Aerostack2
 
 [aerostack2/aerostack2](https://github.com/aerostack2/aerostack2). GitHub API, 2026-11-30: 416 stars, not a fork, BSD-3-Clause, default branch `main`, pushed 2026-11-26. Latest release **1.1.3**, published 2025-07-23. The three commits on 2026-11-25 and 2026-11-26 are docs and CI (`#1076`, `#1077`, `#1079`), not a coordination change. The README's own adjective is "Swarm ready." Ignore it. The citation the README asks for is Fernandez-Cortizas et al., arXiv:[2303.18237](https://arxiv.org/abs/2303.18237) (2023). This update did not re-read that preprint.
 
 The current docs at [aerostack2.org/docs](https://aerostack2.org/docs) say each drone runs its own copy of the stack under its own namespace, so one drone and a swarm are built the same way, and that the stack runs on laptops and onboard computers. The homepage says it has been used to fly several heterogeneous drones at once, indoors and outdoors. Neither page gives a number. "Several" is not a measurement.
 
-The inter-process page on the older Sphinx site ([aerostack2.github.io](https://aerostack2.github.io/_01_aerostack2_concepts/as2_communications/index.html)) is about one robot: motion reference, actuator commands, sensor measurements, self localization, and an emergency channel. External devices, "such as a motion capture system," publish into the state estimator on that robot. That is an input, not a peer protocol.
+The inter-process communications page in the Aerostack2 docs ([as2 communications](https://aerostack2.org/docs/concepts/as2-communications)) is about one robot: motion reference, actuator commands, sensor measurements, self localization, and an emergency channel. External devices, "such as a motion capture system," publish into the state estimator on that robot. That is an input, not a peer protocol.
 
 The shipped multi-drone example says the quiet part. [aerostack2/project_gazebo](https://github.com/aerostack2/project_gazebo) README, read 2026-11-30: launch the per-drone nodes with `./launch_as2.bash`, then "Launch aerostack2 nodes for the ground station" with `./launch_ground_station.bash`. The swarm flag is `-m` on both. A swarm mission is `python3 mission_swarm.py`, after the swarm has been launched. Namespacing is real. The ground station is still a separate process in the example that the project calls a swarm.
 
@@ -54,7 +107,7 @@ Peer coordination without that station is a paper, not a release. arXiv:[2607.24
 
 Civilian job it can actually support: a research mission you write yourself, in simulation or on a platform the project already flies (the site names Crazyflie, Tello, DJI, PX4). It is not a search-and-rescue product and not an off-grid mesh. Fail closed: if the mission script or the ground station is the coordinator, a lost link is a gap, which is the failure the 2026 paper is written against. One failed peer is not reassigned by the core.
 
-## ROS2swarm
+### ROS2swarm
 
 [ROS2swarm/ROS2swarm](https://github.com/ROS2swarm/ROS2swarm). API, 2026-11-30: 121 stars, Apache-2.0, pushed 2026-08-03, no GitHub releases. The newest commit that day is "Clarify package maintenance status in README." The README says "Currently, the package is not further maintained." The previous behavior commit in the API window is 2023-08-25. Version string in the README is 1.2.0. Supported ROS 2 lines named there are Dashing, Foxy, and Galactic, all end-of-life. The ICRA 2022 paper named in the README refers to version 1.0.0. This update did not re-read that paper.
 
@@ -62,7 +115,7 @@ What the README does specify: movement patterns (aggregation, attraction, disper
 
 So the movement logic can be local sensing. The start signal, and any voting, are a shared ROS 2 graph. There is no thin long-range radio in this repo. Fail closed: an unmaintained stack on a dead distro fails closed before the radio does. One failed peer is not discussed as a recovery protocol.
 
-## vswarm
+### vswarm
 
 [lis-epfl/vswarm](https://github.com/lis-epfl/vswarm). API, 2026-11-30: 91 stars, MIT, pushed 2022-08-09, only release **v1.1** the same day ("First release with DOI update"). Requirements in the README: Ubuntu 18.04 and ROS Melodic. That tree is stale. The paper is the artifact.
 
@@ -72,7 +125,7 @@ Schilling, Schiano, and Floreano, "Vision-based Drone Flocking in Outdoor Enviro
 
 Civilian job: outdoor flocking of a handful of camera-equipped quadcopters, as a 2021 research result, not as software you should deploy from an unmaintained Melodic tree. Fail closed: no inter-agent radio, so a lost radio does not dissolve the flock; a blinded camera does. The waypoint square and the takeoff command still come from outside the flock. One failed peer is outside the abstract's claim. Three is the demonstrated count. Do not scale it.
 
-## ETH nano swarm mapping
+### ETH nano swarm mapping
 
 [ETH-PBL/Nano_Swarm_Mapping](https://github.com/ETH-PBL/Nano_Swarm_Mapping). API, 2026-11-30: 64 stars, GPL-3.0, pushed 2025-03-15, no releases. The README quotes the paper and is the source for the numbers below.
 
@@ -82,13 +135,13 @@ Hardware the README lists: Crazyflie 2.1, a custom time-of-flight deck, Flow dec
 
 Civilian job: distributed indoor mapping on nano-drones, which is the one result in this note that matches "no external infrastructure" for the job itself. It is not search and rescue, and it is not a communications relay. Fail closed: if the bridge that sends take-off is absent, the README's own start path does not run. After that, fusion is onboard. One failed peer costs coverage; the README's proportionality claim is the reason, not a recovery protocol. The radio is Crazyflie peer-to-peer, not LoRa and not [Meshtastic](/kb/meshtastic/).
 
-## HeRoSwarm
+### HeRoSwarm
 
 [herolab-uga/heroswarmv2](https://github.com/herolab-uga/heroswarmv2). API, 2026-11-30: 33 stars, MIT, pushed 2025-11-13, no releases. The README capability list: proximity, RGB, sound, IMU, altitude, humidity and pressure; Wi-Fi and Bluetooth; a Raspberry Pi Zero that can run ROS; wheel odometry; inductive or magnetic charging. The design paper it cites is arXiv:[2211.03014](https://arxiv.org/abs/2211.03014), Starks, Gupta, Oruganti, and Parasuraman, IEEE/SICE SII 2023. This update did not re-read that paper. The README's formation image is a lab pattern of 9 robots. That is a lab count, not a field deployment.
 
 Civilian job: a miniature ground-robot teaching and research platform. It does not leave the room as an off-grid network. This note does not extract demonstration procedures.
 
-## Crazyswarm2
+### Crazyswarm2
 
 GitHub still marks [IMRCLab/crazyswarm2](https://github.com/IMRCLab/crazyswarm2) as a fork. API, 2026-11-30: `fork: true`, parent and source both `USC-ACTLab/crazyswarm`. The parent's README, same day: "This repository is not actively maintained anymore. For new projects, please consider Crazyswarm2." Parent: 380 stars, pushed 2026-10-28, not archived. The fork is the development line, not a mirror. Fork stats are not the parent's: 268 stars, 136 forks, pushed 2026-11-23, MIT, no GitHub releases. Newest commit that day is a merge of teleoperation improvements (`#912`). Docs title on [imrclab.github.io/crazyswarm2](https://imrclab.github.io/crazyswarm2/): "Crazyswarm2 1.0a1". The docs cite Preiss, Hönig, Sukhatme, and Ayanian, "Crazyswarm: A large nano-quadcopter swarm," ICRA 2017, [DOI 10.1109/ICRA.2017.7989376](https://doi.org/10.1109/ICRA.2017.7989376). Semantic Scholar confirmed the title and year; the publisher elided the abstract, so this note does not repeat a vehicle count from memory.
 
@@ -102,7 +155,7 @@ Platform firmware [bitcraze/crazyflie-firmware](https://github.com/bitcraze/craz
 
 Civilian job: indoor lab flight of nano-quadcopters, including teleoperation, which the November commits were about. Not outdoor search and rescue. Fail closed: lost Crazyradio, or lost mocap if that is the source, and the server no longer has a command path or a position. One failed peer is a gap in the server's robot list, not a reallocation protocol. The docs also warn that on a shared lab network you can control other robots unless `ROS_LOCALHOST_ONLY=1` and each user picks a distinct `ROS_DOMAIN_ID` between 0 and 101. That is an address, not a key.
 
-## PX4 and ArduPilot
+### PX4 and ArduPilot
 
 These are autopilots. Multi-vehicle support is not a swarm protocol. Read them before calling either decentralized.
 
@@ -118,7 +171,7 @@ These are autopilots. Multi-vehicle support is not a swarm protocol. Read them b
 
 Civilian job: ordinary GPS aircraft under a pilot or a ground station, including a leader-follower offset if you accept a telemetry path and a hold-in-place failure. Not an off-grid swarm. One failed peer is a missing icon on the ground station, unless you have built something the firmware does not ship.
 
-## Open-RMF
+### Open-RMF
 
 [open-rmf/rmf](https://github.com/open-rmf/rmf). API, 2026-11-30: 471 stars, Apache-2.0, pushed 2026-11-12. README: "The Open-RMF platform for multi-fleet robot management." ROS 2 distros named there: Humble, Jazzy, Kilted, Rolling. Latest release tag **release-jazzy-240617**, published 2024-06-17. The core implementation repo [open-rmf/rmf_ros2](https://github.com/open-rmf/rmf_ros2) reported `pushed_at` 2026-11-30; the newest commit on `main` is 2026-11-27, "Merge pull request #576" (cancel-releases interruptions). No swarm feature hides in that gap. This note does not invent a 30 November change.
 
@@ -126,7 +179,7 @@ The book is the architecture, and it is the contrast case. [RMF Core](https://os
 
 Civilian job: indoor multi-fleet traffic in a building that already has doors, lifts, and a route graph. Not a field mesh, not a disaster network, and not a substitute for [OpenMANET](/kb/openmanet/) or [Meshtastic](/kb/meshtastic/). Fail closed: lose the schedule node and conflict detection stops; a failed negotiation can stall the fleets rather than hand control to a neighbor.
 
-## Gazebo and ROS 2
+### Gazebo and ROS 2
 
 [gazebosim/gz-sim](https://github.com/gazebosim/gz-sim): 1,598 stars, Apache-2.0, pushed 2026-11-27. Latest release **gz-sim 10.0.0** ("Gazebo Sim 10: Jetty"), published 2025-10-14. It is the simulator PX4 and Open-RMF demos run in. A world with many models is not a protocol.
 
@@ -152,10 +205,6 @@ LoRa, as [Meshtastic](/kb/meshtastic/) already records from the project's radio-
 | Building traffic among vendor fleets | Open-RMF | Central schedule. Deadlock if negotiation fails. |
 | Disaster communications relay | None of these | A relay is a separate radio stack. See [Meshtastic](/kb/meshtastic/), [Reticulum](/kb/reticulum/), [LoRa Mesh Field Guide](/guides/lora-mesh-field-guide/). |
 | Search and rescue | None of these, as a swarm | A PX4 or ArduPilot aircraft under a ground station can fly outdoors. That is an autopilot, not peer coordination, and it is not a rescue procedure. |
-
-## Dual-use
-
-Multi-robot coordination is dual-use. The same formation, relative-localization, and task-allocation methods show up in civilian research and in military robotics programs. This note stops there. It does not cover weapons, targeting, payload integration, jamming, or operational employment.
 
 ## Trade-offs
 
@@ -183,33 +232,7 @@ No stack in this note has a cryptographic identity between peers. Positions are 
 - **Metadata is the mission.** Relative positions, GPS follow targets, and ROS topics are the coordination signal. There is no mix, no gift wrap, and no claim of anonymity in any of these docs.
 - **An unmaintained tree is an attack surface.** ROS2swarm's last act was to say it is unmaintained, on distros that no longer receive fixes. vswarm's last push is 2022-08-09, on Ubuntu 18.04.
 
-## Maintenance, remeasured 2026-11-30
-
-The 2026-11-29 baseline was in the research-track note, not on this page. Stars barely moved. The new facts are release tags and the fork parent, which that table did not resolve.
-
-| Project | Repo | Stars | Pushed | Release that matters | License |
-|---------|------|------:|--------|----------------------|---------|
-| Aerostack2 | aerostack2/aerostack2 | 416 | 2026-11-26 | 1.1.3, published 2025-07-23 | BSD-3-Clause |
-| ROS2swarm | ROS2swarm/ROS2swarm | 121 | 2026-08-03 | none; README 1.2.0; unmaintained | Apache-2.0 |
-| vswarm | lis-epfl/vswarm | 91 | 2022-08-09 | v1.1, 2022-08-09 | MIT |
-| ETH nano mapping | ETH-PBL/Nano_Swarm_Mapping | 64 | 2025-03-15 | none | GPL-3.0 |
-| HeRoSwarm | herolab-uga/heroswarmv2 | 33 | 2025-11-13 | none | MIT |
-| Crazyswarm2 | IMRCLab/crazyswarm2 | 268 | 2026-11-23 | none; docs say 1.0a1 | MIT |
-| Crazyswarm parent | USC-ACTLab/crazyswarm | 380 | 2026-10-28 | README: unmaintained, use Crazyswarm2 | (parent) |
-| Crazyflie firmware | bitcraze/crazyflie-firmware | 1,583 | 2026-11-27 | 2026.08, 2026-08-20 | GPL-3.0 |
-| PX4 | PX4/PX4-Autopilot | 13,113 | 2026-11-29 | v1.18.0, 2026-11-24 | BSD-3-Clause |
-| ArduPilot | ArduPilot/ardupilot | 16,452 | 2026-11-29 | Copter-4.7.3, 2026-11-19 | GPL-3.0 |
-| Open-RMF | open-rmf/rmf | 471 | 2026-11-12 | release-jazzy-240617, 2024-06-17 | Apache-2.0 |
-| Gazebo Sim | gazebosim/gz-sim | 1,598 | 2026-11-27 | gz-sim 10.0.0, 2025-10-14 | Apache-2.0 |
-| ROS 2 | ros2/ros2 | 6,363 | 2026-11-27 | Humble patch 15, 2026-09-14 | not stated |
-
-`IMRCLab/crazyswarm2` is a fork of `USC-ACTLab/crazyswarm`. Treat the fork as the Crazyswarm2 line because the parent says to. Do not add the star counts.
-
-## Papers
-
-First catalog. Later runs should patch this note only when a watched release, or a cs.RO / cs.MA paper, is newer than `updated:` above.
-
-Nothing in the window. arXiv API queries `cat:cs.RO AND submittedDate:[202611290000 TO 202611302359]` and the same window for `cs.MA` both returned `totalResults` 0 on 2026-11-30.
+## Papers behind the stack-by-stack review
 
 | ID | Date | What it supports |
 |----|------|------------------|
@@ -238,26 +261,33 @@ Nothing in the window. arXiv API queries `cat:cs.RO AND submittedDate:[202611290
 | Follow holds on silence | [follow-mode.html](https://ardupilot.org/copter/docs/follow-mode.html) | 2026-11-30 | `FOLL_TIMEOUT`, `FOLL_DIST_MAX` |
 | Open-RMF schedule is central | [rmf-core.html](https://osrf.github.io/ros2multirobotbook/rmf-core.html) | 2026-11-30 | "centralized database" |
 | ESP-NOW caps | `esp_now.h` at IDF v6.1.1 | 2026-11-30 | 20 peers, 6 encrypted, 250 / 1,470 bytes, 1 Mbps |
-| No new cs.RO or cs.MA paper in the window | arXiv API `submittedDate` 2026-11-29 to 2026-11-30 | 2026-11-30 | `totalResults` 0 in both categories |
 | ROS2swarm is unmaintained | README plus commit 1049932 | 2026-08-03 | Not a deployable stack |
+
+## Dual use, stated plainly
+
+Coordination software is dual-use. The control laws that let search-and-rescue drones spread out are mathematically the same ones used for any group of vehicles, and some projects restrict their licenses: Flockwork's license bars military use, which makes it source-available rather than open source in the OSI sense. This library covers civilian, research and education uses, documents public open-source work, and gives no guidance on weapons or on defeating safety systems. Multi-aircraft flight is regulated in most countries, often with strict limits on how many aircraft one pilot may fly, so check your national aviation authority before any outdoor test, and keep early work in simulation or indoors with safety nets.
+
+## Where to go next
+
+- Compare the actual projects, with licenses and activity: [Open-Source Swarm Projects Compared](/kb/compare-open-source-swarm-projects/).
+- Start building, simulation first: [Getting Started with Swarm Robotics](/guides/getting-started-with-swarm-robotics/).
+- Comms for constrained nodes: [LoRa Mesh Field Guide](/guides/lora-mesh-field-guide/), [Off-Grid Communication Compared](/kb/compare-off-grid/), [OpenMANET and Wi-Fi HaLow](/kb/openmanet/).
+- The wider picture: [Off-Grid and Mesh Networks](/pillars/mesh/).
 
 ## Primary sources
 
-- Aerostack2 docs: [aerostack2.org/docs](https://aerostack2.org/docs), [communications](https://aerostack2.github.io/_01_aerostack2_concepts/as2_communications/index.html), [project_gazebo](https://github.com/aerostack2/project_gazebo)
-- Crazyswarm2: [imrclab.github.io/crazyswarm2](https://imrclab.github.io/crazyswarm2/), [usage](https://imrclab.github.io/crazyswarm2/usage.html), [overview](https://imrclab.github.io/crazyswarm2/overview.html)
+- C. W. Reynolds, *Flocks, herds and schools: a distributed behavioral model*, SIGGRAPH 1987: <https://doi.org/10.1145/37402.37406>
+- R. Olfati-Saber, *Flocking for multi-agent dynamic systems: algorithms and theory*, IEEE TAC 51(3), 2006: <https://doi.org/10.1109/TAC.2005.864190>
+- K.-K. Oh, M.-C. Park, H.-S. Ahn, *A survey of multi-agent formation control*, Automatica 53, 2015: <https://doi.org/10.1016/j.automatica.2014.10.022>
+- R. Olfati-Saber, R. M. Murray, *Consensus problems in networks of agents with switching topology and time-delays*, IEEE TAC 49(9), 2004: <https://doi.org/10.1109/TAC.2004.834113>
+- G. Vásárhelyi et al., *Optimized flocking of autonomous drones in confined environments*, Science Robotics, 2018: <https://doi.org/10.1126/scirobotics.aat3536>
+- J. Cortés, S. Martínez, T. Karatas, F. Bullo, *Coverage control for mobile sensing networks*, IEEE TRA 20(2), 2004: <https://arxiv.org/abs/math/0212212>
+- M. Brambilla, E. Ferrante, M. Birattari, M. Dorigo, *Swarm robotics: a review from the swarm engineering perspective*, Swarm Intelligence 7, 2013: <https://doi.org/10.1007/s11721-012-0075-2>
+- M. Coppola, K. N. McGuire, C. De Wagter, G. C. H. E. de Croon, *A survey on swarming with micro air vehicles: fundamental challenges and constraints*, Frontiers in Robotics and AI, 2020: <https://doi.org/10.3389/frobt.2020.00018>
+- X. Zhou et al., *Swarm of micro flying robots in the wild*, Science Robotics, 2022: <https://doi.org/10.1126/scirobotics.abm5954>
+- Espressif, *ESP-NOW* (ESP-IDF programming guide): <https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/network/esp_now.html>
+- Crazyswarm2 documentation, *Overview*: <https://imrclab.github.io/crazyswarm2/overview.html>
+- Aerostack2 docs: [aerostack2.org/docs](https://aerostack2.org/docs), [communications](https://aerostack2.org/docs/concepts/as2-communications), [project_gazebo](https://github.com/aerostack2/project_gazebo)
 - PX4: [multi-vehicle simulation](https://docs.px4.io/main/en/simulation/multi-vehicle-simulation), [Gazebo Classic multi-vehicle](https://docs.px4.io/main/en/sim_gazebo_classic/multi_vehicle_simulation), release v1.18.0
 - ArduPilot: [swarming](https://ardupilot.org/planner/docs/swarming.html), [follow mode](https://ardupilot.org/copter/docs/follow-mode.html), [multi-vehicle flying](https://ardupilot.org/copter/docs/common-multi-vehicle-flying.html)
 - Open-RMF: [core](https://osrf.github.io/ros2multirobotbook/rmf-core.html), [FAQ](https://osrf.github.io/ros2multirobotbook/rmf-core_faq.html)
-- Espressif: [ESP-NOW](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_now.html), IDF v6.1.1 `esp_now.h`
-- Papers listed above. GitHub API reads dated 2026-11-30.
-
-## Related
-
-- [Overview - Off-Grid Networks](/kb/off-grid-networks/)
-- [Meshtastic](/kb/meshtastic/) — different radio, different job
-- [Reticulum](/kb/reticulum/)
-- [LoRa Mesh Field Guide](/guides/lora-mesh-field-guide/)
-- [OpenMANET](/kb/openmanet/) — IP mesh, not a robot coordinator
-- [Swarm](/kb/swarm/) — Ethereum storage. Do not merge.
-
-Project-by-project maintenance is in [Open-Source Swarm Projects Compared](/kb/compare-open-source-swarm-projects/). A simulation-first learning path is [Getting Started with Swarm Robotics](/guides/getting-started-with-swarm-robotics/).

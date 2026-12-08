@@ -18,7 +18,7 @@ tags: ["swarm", "drones", "ros2", "gazebo", "simulation", "esp-now", "lora", "gu
 
 ## Summary
 
-This is a learning path, not a recipe for any particular vehicle. You will get a multi-robot simulation running, implement the classic coordination algorithms, add realistic communication limits, and only then consider hardware. It assumes you can use Linux and a terminal and have seen ROS 2 before. For background read [Swarming Technology](/kb/swarm-robotics/); for project details and maintenance status see [Open-Source Swarm Projects Compared](/kb/compare-open-source-swarm-projects/).
+This is a learning path, not a recipe for any particular vehicle. You will get a multi-robot simulation running, implement the classic coordination algorithms, add realistic communication limits, and only then consider hardware. It assumes you can use Linux and a terminal and have seen ROS 2 before. For background read [Swarm Robotics: Coordination Without a Controller](/kb/swarm-robotics/); for project details and maintenance status see [Open-Source Swarm Projects Compared](/kb/compare-open-source-swarm-projects/).
 
 ## 1. Stay in simulation first
 
