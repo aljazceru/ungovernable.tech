@@ -255,7 +255,7 @@ These drafts are IETF-side maintenance of RFC 9580 and independent of the GnuPG/
 
 ### Mitigation: First-Party Approved Certifications Become More Critical
 
-The certificate poisoning lesson from SKS keyservers (see ) applies even more now. If cross-signing between LibrePGP and RFC 9580 implementations becomes unreliable, the WoT value of third-party certifications degrades. First-party approved third-party certifications (draft-dkg-openpgp-1pa3pc) become the safe path: only certifications explicitly approved by the certificate holder travel with the certificate, reducing attack surface from both poisoning and cross-standard fragmentation.
+The certificate poisoning lesson from SKS keyservers (see Certificate poisoning) applies even more now. If cross-signing between LibrePGP and RFC 9580 implementations becomes unreliable, the WoT value of third-party certifications degrades. First-party approved third-party certifications (draft-dkg-openpgp-1pa3pc) become the safe path: only certifications explicitly approved by the certificate holder travel with the certificate, reducing attack surface from both poisoning and cross-standard fragmentation.
 
 ### What This Means for Freedom-Tech Deployments
 

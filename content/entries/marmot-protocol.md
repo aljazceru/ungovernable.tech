@@ -25,7 +25,11 @@ Marmot is a specification (a series of MIPs, Marmot Implementation Protocols) fo
 
 It addresses a real gap in the Nostr ecosystem: NIP-04 and NIP-17 are per-message DM ciphers without forward secrecy and without group support. Marmot is the next layer.
 
-Status: experimental. Active development through 2024-2026, specification under iteration.
+Status: the repository README says **adopted** (read 2026-11-30). MIP-era documents are a deprecated version of the protocol. The 2026-04-25 text below treated this as experimental and MIP-organized. See Currency.
+
+## Currency (2026-11-30)
+
+[marmot-protocol/marmot](https://github.com/marmot-protocol/marmot) README, read 2026-11-30: "Status: adopted." The MIP-era documents describe a deprecated version. The spec is organized by surface (foundation, protocol-core, transports, app components, features). `mip-coverage.md` is a historical map, not the spec. No GitHub releases. Newest commits the same read: 2026-11-28, "Add the agents in chats feature: kinds 1201 and 1202 (draft)" (`#524`) and "Adopt agents in chats" (`#525`). Transport is described as agnostic; clients currently move messages over Nostr relays, and transports MUST support redundant delivery. 155 stars, not archived, pushed 2026-11-28.
 
 ## How it plugs into Nostr
 
@@ -186,7 +190,7 @@ Group communication over the FIPS mesh: KeyPackages discovered via Nostr relays 
 
 - [NIP-59: gift-wrap routing tags and recipient metadata](https://github.com/nostr-protocol/nips/blob/master/59.md)
 
-- Marmot Protocol — [github.com/marmot-protocol/marmot](https://github.com/marmot-protocol/marmot) (MIP-00 through MIP-05).
+- Marmot Protocol — [github.com/marmot-protocol/marmot](https://github.com/marmot-protocol/marmot). README status "adopted" (read 2026-11-30). MIP-era documents are deprecated; `mip-coverage.md` is a historical map.
 - RFC 9420, *Messaging Layer Security*, IETF, 2023.
 - RFC 9750, *MLS Protocol Architecture*.
 - Cohn-Gordon et al., *On Ends-to-Ends Encryption: Asynchronous Group Messaging with Strong Security Guarantees* (TreeKEM origin), CCS 2018.
