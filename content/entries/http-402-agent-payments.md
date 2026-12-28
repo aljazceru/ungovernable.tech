@@ -33,7 +33,7 @@ All three share the same basic HTTP handshake:
 | --- | --- | --- | --- | --- |
 | **[Cashu NUT-24](https://github.com/cashubtc/nuts/blob/main/24.md)** | [Cashu](/kb/cashu-ecash/) Chaumian ecash | Strongest: blind-signed bearer tokens unlink payment from withdrawal | Custodial mint risk; client and server must agree on an accepted mint | Optional NUT spec (MIT), depends on NUT-18 & NUT-26 |
 | **[L402 (Aperture)](https://github.com/lightninglabs/aperture)** | [Lightning Network](/kb/lightning-network/) + macaroons | Good: onion-routed Lightning payments, no on-chain link | Non-custodial, but requires Lightning node/wallet liquidity; macaroons allow reusable session capabilities | Production reverse proxy (MIT, v0.6.4); used by Lightning Loop |
-| **[x402](https://x402.org/)** | Stablecoins (e.g. USDC), crypto or fiat schemes | Weakest on public chains: on-chain addresses and facilitator logs are traceable | Broad web/SDK adoption ([x402-foundation/x402](https://github.com/x402-foundation/x402), Apache-2.0), but inherits [stablecoin issuer freeze risk](/kb/stablecoin-issuer-risk/) | Active open standard & middleware |
+| **[x402](https://x402.org/)** | Stablecoins (e.g. USDC) and other crypto schemes | Weakest on public chains: on-chain addresses and facilitator logs are traceable | Broad web/SDK adoption ([x402-foundation/x402](https://github.com/x402-foundation/x402), Apache-2.0), but inherits [stablecoin issuer freeze risk](/kb/stablecoin-issuer-risk/) | Active open standard & middleware |
 
 ## Protocol details
 

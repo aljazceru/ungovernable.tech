@@ -3,7 +3,7 @@ title: "Client-Side DPI Bypass: zapret2 and ByeDPI"
 slug: client-side-dpi-bypass
 type: explainer
 pillars: [circumvention]
-readiness: battle-tested
+readiness: usable
 description: "How serverless client-side packet manipulation tools like zapret2 and ByeDPI defeat stateful Deep Packet Inspection without a remote VPN or proxy server."
 dek: "When censors block VPN endpoints or you cannot rent a foreign VPS, client-side DPI bypass tools split and desynchronize TCP and TLS handshakes locally so direct connections slip past middleboxes at line speed — without hiding your IP."
 updated: 2026-12-28
