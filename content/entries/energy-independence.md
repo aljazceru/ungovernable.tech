@@ -3,8 +3,8 @@ title: "Energy Independence: Becoming Energy Ungovernable"
 slug: energy-independence
 type: guide
 pillars: [mesh, endpoint]
-description: "A practical starting-point hub for household energy autonomy: measuring critical loads, starting small, cloud-free storage, heating and water, and where to dig deeper."
-dek: "A grid outage, a smart-meter shutoff or a cloud-locked inverter can turn off your comms and home in seconds. This is a starting-point roadmap and resource hub for becoming energy ungovernable—not a solar installation manual."
+description: "A starting-point resource hub for household energy autonomy: critical loads, outage continuity, cloud-free open hardware, heating and water, and where to dig deeper."
+dek: "A grid outage, a smart-meter shutoff or a cloud-locked inverter can take down your comms and home in seconds. This is a starting-point roadmap and curated resource hub for becoming energy ungovernable — not a solar installation manual."
 level: beginner
 updated: 2026-12-28
 created: 2026-12-28
@@ -14,59 +14,47 @@ aliases: ["Becoming energy ungovernable", "Household energy independence", "Ener
 tags: ["energy", "off-grid", "resilience", "open-hardware", "solar", "batteries", "guide"]
 ---
 
-Every sovereign communication tool, local server and mesh node eventually hits the same wall: electricity. If your power depends on a single utility line, or on a battery inverter that refuses to run without a vendor cloud account, your stack is only as resilient as someone else's switch.
+Every sovereign communication tool, local server and mesh node eventually depends on electricity. If your power relies on a single utility line, or on a battery inverter that requires a vendor cloud account to operate, your stack inherits someone else's kill switch.
 
-This page is **not** an electrical code or solar deployment manual. It lays out a practical sequence for reducing your dependence on centralized energy infrastructure and points you to the best open-hardware projects, communities and reference hubs for digging deeper.
+This page is **not** an electrical code or solar deployment guideline manual. It is an initial resource hub: curated pointers to the open hardware, communities and reference sites worth bookmarking, followed by a brief five-step orientation sequence for deciding what to research first. For powering individual LoRa radios, antennas and field nodes, see [Off-Grid Power and Antennas](/guides/off-grid-power-and-antennas/).
 
-For powering individual LoRa radios, antennas and field nodes, see [Off-Grid Power and Antennas](/guides/off-grid-power-and-antennas/).
+## Start here: curated resource hub
 
-## 1. Measure First and Separate Critical Loads
+- **[Off-Grid Energy and Open Power Hardware directory](/directory/#mesh):** This site's curated list of cloud-free power electronics and resilience references.
+- **[Appropedia](https://www.appropedia.org/):** Open wiki covering appropriate technology, off-grid solar, solar thermal water heating, wood and rocket stoves, rainwater catchment and low-cost resilience engineering.
+- **[Open Source Ecology](https://www.opensourceecology.org/):** Open-source hardware blueprints and modular documentation for homestead and industrial self-sufficiency, including power and fabrication machines.
+- **[DIY Solar Power Forum](https://diysolarforum.com/):** Active practitioner community reviewing LiFePO4 cells, inverters, Battery Management Systems (BMS), wiring safety and real-world failure modes — including which commercial inverters phone home or require cloud accounts.
+- **[Low-tech Magazine](https://solar.lowtechmagazine.com/):** Researched essays on passive heating, thermal storage, human-scale energy systems and living on intermittent renewable power (hosted on its own solar-powered server).
+- **[Libre Solar](https://libre.solar/):** Open-source MPPT solar charge controllers and modular LiFePO4 BMS designs with no cloud dependency. Firmware ([LibreSolar/bms-firmware](https://github.com/LibreSolar/bms-firmware), built on [Zephyr RTOS](https://www.zephyrproject.org/)) is **Apache-2.0**; hardware board designs are **CC-BY-SA-4.0** (with one BMS board under GPL-3.0).
+- **[diyBMS v4](https://github.com/stuartpittaway/diyBMSv4):** Modular DIY lithium and LiFePO4 battery management system with cell monitoring, relay control and local web/MQTT reporting. *License note:* published under **CC BY-NC-SA 2.0 UK** (non-commercial) rather than an OSI open-source license — usable for personal builds, not for commercial resale without permission.
 
-Most people overestimate what they need to keep their core life running and underestimate how much standby electronics waste. Before buying panels or batteries:
+## Five-step orientation sequence
 
-- **Measure real daily consumption** in watt-hours (Wh) using a plug-in power meter on individual circuits and appliances, or a local energy monitor.
-- **Separate critical loads from comfort loads.** Communications (router, mesh nodes, phone/laptop charging), lighting, refrigeration, medical devices and water pumping usually take a fraction of a household's total draw. Electric cooking, space heating and clothes dryers dominate peak watts and battery cost.
-- **Track locally, not in a vendor cloud.** [Home Assistant Energy](https://www.home-assistant.io/docs/energy/) gives you local-first monitoring across smart plugs, current-transformer (CT) clamps and local inverter integrations without handing your daily occupancy patterns to a utility or cloud vendor.
+### 1. Measure use and separate critical loads
 
-## 2. Start Small: Comms and Outage Continuity
+Before buying any hardware, measure actual daily watt-hours (Wh) rather than guessing. Separate critical loads (communications, lighting, refrigeration, medical devices, water pumping) from heavy resistive comfort loads (space heating, electric dryers, ovens), which dominate peak wattage and battery cost. Dig deeper → [Home Assistant Energy](https://www.home-assistant.io/docs/energy/) for local-first consumption tracking without handing occupancy data to a vendor cloud.
 
-You do not need a roof array to gain meaningful autonomy. The highest-leverage first step is keeping communications, computing and lighting alive through a multi-day outage:
+### 2. Start small with outage continuity
 
-- **LiFePO4 over NMC chemistry.** Lithium iron phosphate (LiFePO4) cells offer much longer cycle life and far better thermal stability than consumer lithium-ion packs, making them the standard choice for stationary and portable backup.
-- **Portable power stations and balcony solar.** A modest 500–2,000 Wh LiFePO4 unit paired with foldable or balcony panels can keep a laptop, router, [Starlink](/kb/starlink-risk/) or [off-grid mesh](/kb/off-grid-networks/) nodes running indefinitely in good sun.
-- **Watch for cloud lock-in.** Many consumer power stations and residential inverters require a mobile app, mandatory firmware updates or vendor servers to change settings or even unlock features. Prefer units that operate fully offline via physical buttons, local Modbus/CAN/RS-485 interfaces or open firmware.
+The highest-leverage first milestone is keeping communications, computing and lighting running through a multi-day outage. Lithium iron phosphate (LiFePO4) cells are the standard stationary and portable chemistry for cycle life and thermal stability. Watch for vendor lock-in: prefer portable power stations and balcony solar kits that operate fully offline via physical controls or local interfaces (Modbus, CAN, RS-485) rather than mandatory cloud apps. Note that continuous loads such as [Starlink](/kb/starlink-risk/) draw far more daily energy than a laptop or [off-grid mesh](/kb/off-grid-networks/) node — always size from measured watts. Dig deeper → [DIY Solar Power Forum](https://diysolarforum.com/).
 
-## 3. Home Storage and Open-Hardware Power Electronics
+### 3. Home storage and cloud-free power electronics
 
-Once you move beyond a portable backup into dedicated home storage (whether for an apartment backup circuit, a cabin or a house), the weak link in commercial gear is usually proprietary, unrepairable Battery Management Systems (BMS) and charge controllers. Two open-hardware ecosystems stand out:
+When scaling up to dedicated household storage, proprietary BMS and inverter software is the usual single point of failure and unrepairability. Stationary battery banks carry serious short-circuit and fire hazards even at 12–48 V DC; proper fusing, conductor sizing, disconnects and local electrical code compliance are non-negotiable. Dig deeper → [Libre Solar](https://libre.solar/) and [diyBMS v4](https://github.com/stuartpittaway/diyBMSv4) for inspectable, offline DC electronics.
 
-- **[Libre Solar](https://libre.solar/):** Open-source hardware and firmware for MPPT solar charge controllers and modular LiFePO4 BMS boards. Its [bms-firmware](https://github.com/LibreSolar/bms-firmware) is Apache-2.0 licensed, built on [Zephyr RTOS](https://www.zephyrproject.org/), and actively maintained (supporting bq769x0, bq769x2 and ISL94202 monitor ICs) with no cloud dependency.
-- **[diyBMS v4](https://github.com/stuartpittaway/diyBMSv4):** A widely built, modular DIY battery management system for lithium-ion and LiFePO4 packs with active cell monitoring, relay control and local web/MQTT reporting. *License caveat:* diyBMS v4 is published under a **CC BY-NC-SA 2.0 UK** (non-commercial) license rather than an OSI open-source license—fine for personal builds, not for commercial resale without permission.
+### 4. Go beyond electricity: heating, cooking and water
 
-**Safety note:** Stationary battery banks carry serious short-circuit and fire hazards even at 12–48 V DC. Proper fusing, wire gauge, disconnect switches and local electrical code compliance are non-negotiable; do not improvise mains-voltage tie-ins.
+Generating electricity to run resistive heaters is the most expensive way to stay warm. Household resilience treats thermal energy and water separately: passive insulation and draft sealing first, then non-electric heating (wood stoves, thermal-mass designs, solar thermal pre-heating), backup cooking fuel and gravity-fed water storage and filtration. Dig deeper → [Appropedia](https://www.appropedia.org/) and [Low-tech Magazine](https://solar.lowtechmagazine.com/).
 
-## 4. Beyond Electricity: Heating, Cooking and Water
+### 5. Plan for seasonal troughs and repairability
 
-Generating electricity to run resistive heaters is the most expensive way to stay warm. Real household resilience treats thermal energy and water as separate problems:
+Solar output drops sharply during multi-day winter storms, especially at higher latitudes. Resilient setups pair battery storage with a secondary charging layer (such as a fuel generator or vehicle power), keep spare fuses and connectors on hand, and store manuals locally alongside an [Offline Maps and Knowledge Kit](/guides/offline-maps-and-knowledge-kit/). Dig deeper → [Open Source Ecology](https://www.opensourceecology.org/).
 
-- **Heating:** Passive insulation and draft sealing save more energy than any generator produces. Where combustion is viable, wood stoves and high-efficiency thermal-mass designs (such as rocket mass heaters) decouple heat from the electric grid; solar thermal collectors can pre-heat domestic water directly at much higher efficiency than PV-to-electric heating.
-- **Cooking:** Induction cooktops pair well with moderate inverters for short bursts, while camp stoves, propane/butane reserves, retained-heat cookers (hayboxes) and solar cookers cover prolonged grid loss.
-- **Water:** Gravity-fed filtration, rainwater catchment where permitted, and modest potable storage keep water independent of electric booster pumps.
+## Primary sources
 
-## 5. Resilience and Multi-Layer Backup
-
-Solar alone has seasonal and weather troughs, especially at higher latitudes in winter. Practical resilience combines layers:
-
-- **Right-sized storage plus fuel backup:** A battery bank handles quiet daily cycling, while a small inverter generator or vehicle-to-load (V2L) source recharges the bank during multi-day winter storms.
-- **Repairability and spare parts:** Keep spare fuses, MC4 connectors, charge-controller spares and offline documentation alongside your [Offline Maps and Knowledge Kit](/guides/offline-maps-and-knowledge-kit/).
-- **Load shedding by design:** Wire or label your critical loads so you can drop non-essential draw in minutes when an outage starts.
-
-## Where to Dig Deeper
-
-These curated resources cover sizing, hardware design, appropriate technology and community-vetted builds:
-
-- **[Appropedia](https://www.appropedia.org/):** The largest open wiki for appropriate technology, off-grid energy, solar thermal, rocket stoves, rainwater harvesting and low-cost resilience engineering.
-- **[Open Source Ecology](https://www.opensourceecology.org/):** Open-source blueprints and modular hardware documentation for industrial and homestead self-sufficiency, including power and fabrication tools.
-- **[DIY Solar Power Forum](https://diysolarforum.com/):** Active practitioner community reviewing LiFePO4 cells, inverters, BMS boards, wiring diagrams and real-world failure modes (including which commercial inverters phone home).
-- **[Low-tech Magazine](https://solar.lowtechmagazine.com/):** Deep, well-researched essays on passive heating, thermal storage, human-scale energy systems and living well on intermittent renewable power (hosted on its own solar-powered server).
-- **[Libre Solar](https://libre.solar/) and [diyBMS v4](https://github.com/stuartpittaway/diyBMSv4):** Primary repositories and schematics if you want cloud-free, inspectable DC power electronics.
+- [Libre Solar project documentation](https://libre.solar/) and [LibreSolar/bms-firmware](https://github.com/LibreSolar/bms-firmware)
+- [diyBMS v4 hardware repository](https://github.com/stuartpittaway/diyBMSv4)
+- [Home Assistant Energy documentation](https://www.home-assistant.io/docs/energy/)
+- [Appropedia appropriate technology wiki](https://www.appropedia.org/)
+- [Open Source Ecology](https://www.opensourceecology.org/)
+- [Low-tech Magazine](https://solar.lowtechmagazine.com/)
