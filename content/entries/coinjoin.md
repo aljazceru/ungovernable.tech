@@ -12,7 +12,7 @@ origin: vault
 source: "06-Financial-Sovereignty/CoinJoin Implementation.md"
 aliases: ["CoinJoin", "Wabisabi", "Payjoin"]
 tags: ["coinjoin", "bitcoin", "privacy", "payjoin", "wabisabi", "joinmarket", "deep-dive", "financial"]
-related: ["silent-payments", "zcash", "btcpay-server", "compare-p2p-bitcoin-acquisition", "payjoin-and-ark"]
+related: ["silent-payments", "zcash", "btcpay-server", "compare-p2p-bitcoin-acquisition", "payjoin-and-ark", "coinswap-openswap"]
 ---
 
 ## Why CoinJoin

@@ -12,6 +12,7 @@ origin: vault
 source: "11-Identity/Verifiable Credentials.md"
 aliases: ["VC", "W3C Verifiable Credentials", "VC 2.0"]
 tags: ["vc", "w3c", "sd-jwt", "bbs", "mdl", "deep-dive", "identity"]
+related: [zk-passport-credentials]
 ---
 
 ## The three-party model

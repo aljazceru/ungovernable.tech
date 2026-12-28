@@ -12,7 +12,7 @@ origin: vault
 source: "05-Off-Grid-Networks/Reticulum in Practice.md"
 aliases: ["reticulum-setup", "lxmf", "rnode", "Reticulum Setup"]
 tags: ["reticulum", "rns", "lxmf", "rnode", "off-grid", "mesh", "deep-dive"]
-related: ["reticulum", "off-grid-power-and-antennas", "lora-mesh-field-guide"]
+related: ["reticulum", "off-grid-power-and-antennas", "lora-mesh-field-guide", "reticulum-ble-and-bridges"]
 ---
 
 [Reticulum](/kb/reticulum/) is the stack sketch. This note is the operating one. Reticulum is not a network you join and not a chat app. The manual's own line, in *Getting Started Fast* for 1.5.5: it is a toolkit. You choose the medium, the trust boundary, and whether a node forwards for others.

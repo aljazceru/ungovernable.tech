@@ -12,6 +12,7 @@ origin: vault
 source: "05-Off-Grid-Networks/Yggdrasil.md"
 aliases: ["Yggdrasil Network"]
 tags: ["yggdrasil", "overlay", "ipv6", "mesh", "off-grid", "deep-dive"]
+related: [iroh]
 ---
 
 ## Readiness

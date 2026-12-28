@@ -12,7 +12,7 @@ origin: vault
 source: "05-Off-Grid-Networks/Reticulum.md"
 aliases: ["Reticulum Stack", "RNS", "LXMF"]
 tags: ["reticulum", "rns", "lxmf", "mesh", "off-grid", "encryption", "deep-dive"]
-related: ["reticulum-in-practice"]
+related: ["reticulum-in-practice", "reticulum-ble-and-bridges"]
 ---
 
 Operating detail — interfaces, LXMF propagation, RNode, and client versions as of 2026-11-05 — is in [Reticulum in Practice](/guides/reticulum-in-practice/). This note is the stack sketch. Where the two disagree, the practice note is the one checked against the 1.5.5 manual.
