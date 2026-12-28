@@ -12,7 +12,7 @@ origin: vault
 source: "14-Endpoint-Security/Street and Protest Surveillance.md"
 aliases: ["protest-and-street-surveillance", "imsi-catchers", "Street surveillance"]
 tags: ["endpoint-security", "privacy", "threat-model", "anonymity", "deep-dive"]
-related: ["device-seizure-and-borders", "phone-hardening", "mobile-location-privacy", "documenting-abuses"]
+related: ["device-seizure-and-borders", "phone-hardening", "mobile-location-privacy", "documenting-abuses", "alpr-counter-surveillance"]
 ---
 
 A locked, encrypted phone does not make its owner invisible on the street. The radio still registers with towers if it is on. Wi-Fi and Bluetooth still announce a device if those radios are on. A camera, a license-plate reader, or a photo with a face and a timestamp does the rest. Encryption of messages does not hide that the handset was there.

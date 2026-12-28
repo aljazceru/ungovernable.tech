@@ -507,6 +507,21 @@ _NOV2026_RELATED = {
 for _k, _v in _NOV2026_RELATED.items():
     ENTRY_RELATED[_k] = list(dict.fromkeys(ENTRY_RELATED.get(_k, []) + _v))
 
+# Back-links from vault-origin entries to the December 2026 original entries.
+_DEC2026_RELATED = {
+    'off-grid-power-and-antennas': ['energy-independence'],
+    'street-and-protest-surveillance': ['alpr-counter-surveillance'],
+    'modern-anti-dpi-protocols': ['client-side-dpi-bypass'],
+    'yggdrasil': ['iroh'],
+    'reticulum': ['reticulum-ble-and-bridges'],
+    'reticulum-in-practice': ['reticulum-ble-and-bridges'],
+    'cashu-ecash': ['http-402-agent-payments'],
+    'verifiable-credentials': ['zk-passport-credentials'],
+    'coinjoin': ['coinswap-openswap'],
+}
+for _k, _v in _DEC2026_RELATED.items():
+    ENTRY_RELATED[_k] = list(dict.fromkeys(ENTRY_RELATED.get(_k, []) + _v))
+
 # glossary slug -> replacement definition_md / extra see-slugs
 GLOSSARY_DEF = {
     'lora': 'Low-power long-range radio modulation (sub-GHz ISM bands) used by '

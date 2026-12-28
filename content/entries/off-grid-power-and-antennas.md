@@ -12,7 +12,7 @@ origin: vault
 source: "05-Off-Grid-Networks/Off-Grid Power and Antennas.md"
 aliases: ["off-grid-power-and-antennas", "Power, antennas and field kit", "Off-grid power budget"]
 tags: ["off-grid", "meshtastic", "openmanet", "deep-dive", "threat-model"]
-related: ["lora-mesh-field-guide", "meshtastic", "openmanet", "reticulum-in-practice"]
+related: ["lora-mesh-field-guide", "meshtastic", "openmanet", "reticulum-in-practice", "energy-independence"]
 ---
 
 [LoRa Mesh Field Guide](/guides/lora-mesh-field-guide/) is the note for channel keys and position leaks. [OpenMANET](/kb/openmanet/) is the note for HaLow and batman-adv. This note is the one for the battery, the panel, the feedline, and the mast. A radio that is correct and dark is not a network.

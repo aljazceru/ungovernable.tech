@@ -9,7 +9,7 @@ dek: "Phishing-resistant sign-in still needs a plan for lost devices, account re
 updated: 2026-10-25
 created: 2026-10-25
 origin: original
-related: [encrypting-files-and-backups, threat-modeling, suspected-device-compromise, heads-firmware]
+related: [encrypting-files-and-backups, threat-modeling, suspected-device-compromise, heads-firmware, tillitis-tkey]
 tags: [passkeys, webauthn, fido2, security-keys]
 ---
 

@@ -12,7 +12,7 @@ origin: vault
 source: "06-Financial-Sovereignty/Cashu and Chaumian Ecash.md"
 aliases: ["Ecash", "Chaumian Ecash", "NIP-60"]
 tags: ["cashu", "ecash", "chaumian", "blind-signatures", "fedimint", "lightning", "nostr", "financial-privacy", "deep-dive"]
-related: ["fedimint", "bitcoin-self-custody", "btcpay-server", "zcash"]
+related: ["fedimint", "bitcoin-self-custody", "btcpay-server", "zcash", "http-402-agent-payments"]
 ---
 
 ## Why ecash for sovereignty

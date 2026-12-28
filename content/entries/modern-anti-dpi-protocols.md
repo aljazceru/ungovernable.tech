@@ -12,7 +12,7 @@ origin: vault
 source: "08-Mix-Networks/Modern Anti-DPI Protocols.md"
 aliases: ["xray-reality", "amneziawg", "hysteria", "compare-circumvention-tools", "shadowsocks", "censorship-circumvention"]
 tags: ["mix-networks", "censorship-resistance", "dpi", "circumvention", "deep-dive"]
-related: ["censorship-circumvention", "pluggable-transports", "self-hosted-circumvention-server", "ooni"]
+related: ["censorship-circumvention", "pluggable-transports", "self-hosted-circumvention-server", "ooni", "client-side-dpi-bypass"]
 ---
 
 These four are reachability tools. They are not anonymity systems. The server you connect to sees your IP and, unless you add another hop, the destinations you ask it to open. [Tor](/kb/tor/) and [I2P](/kb/i2p/) are the anonymity networks. [Nym](/kb/nym/) and the rest of [Overview - Mix Networks](/kb/mix-networks/) are the mixnet layer. [Metadata Resistance](/kb/metadata-resistance/) is the property these proxies do not provide on their own. [MOC - Censorship Resistance](/kb/map-censorship-resistance/) is the stack this note sits in: transport, under naming and above hosting.
