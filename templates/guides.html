@@ -1,5 +1,9 @@
 {% extends "base.html" %}{% import "macros.html" as m with context %}
 {% block title %}Guides — ungovernable.tech{% endblock %}
+{% block head %}
+{% if jsonld_page %}<script type="application/ld+json">{{ jsonld_page|safe }}</script>{% endif %}
+{% if jsonld_crumb %}<script type="application/ld+json">{{ jsonld_crumb|safe }}</script>{% endif %}
+{% endblock %}
 {% block main %}
 <div class="gut"><div class="wrap">
 {{ m.crumb([{'name': 'Guides'}]) }}

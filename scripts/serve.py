@@ -152,7 +152,7 @@ class H(BaseHTTPRequestHandler):
             self.send_header('Vary', 'Accept-Encoding')
         if use_gz:
             self.send_header('Content-Encoding', 'gzip')
-        if rel in ('llms.txt', 'robots.txt') or rel.startswith('assets/search'):
+        if rel in ('llms.txt', 'llms-full.txt', 'robots.txt') or rel.startswith('assets/search'):
             self.send_header('Access-Control-Allow-Origin', '*')
         self.common()
         self.end_headers()
