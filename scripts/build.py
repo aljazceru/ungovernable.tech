@@ -890,6 +890,27 @@ def main():
         with open(p, mode) as f:
             f.write(content)
 
+    def crumb_ld(items):
+        return jsonld({
+            '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+            'itemListElement': [
+                {'@type': 'ListItem', 'position': i, 'name': name, 'item': url}
+                for i, (name, url) in enumerate(items, 1)]})
+
+    def collection_ld(name, path, description, list_items=None, page_type='CollectionPage'):
+        node = {'@context': 'https://schema.org', '@type': page_type,
+                'name': name, 'description': description, 'url': SITE + path,
+                'isPartOf': {'@type': 'WebSite', 'name': 'ungovernable.tech', 'url': SITE},
+                'inLanguage': 'en'}
+        if list_items is not None:
+            node['mainEntity'] = {
+                '@type': 'ItemList',
+                'numberOfItems': len(list_items),
+                'itemListElement': [
+                    {'@type': 'ListItem', 'position': i, 'name': n, 'url': u}
+                    for i, (n, u) in enumerate(list_items, 1)]}
+        return jsonld(node)
+
     def render(tpl, rel, **kw):
         page = env.get_template(tpl).render(**{**ctx, **kw})
         w(rel, page)
@@ -963,14 +984,18 @@ def main():
            jsonld=[home_jsonld])
 
     # ---------- pillars -------------------------------------------------
+    pillars_desc = ('The fifteen pillars of ungovernable.tech: anonymity networks, '
+                    'censorship circumvention, secure messaging, off-grid mesh, '
+                    'sovereign naming, identity, money, storage, compute, '
+                    'sovereign applications, confidential computing, cryptography, zero-knowledge, '
+                    'post-quantum and operational security.')
     render('pillars.html', 'pillars/index.html',
            title='Pillars', nav='pillars',
-           description='The fifteen pillars of ungovernable.tech: anonymity networks, '
-                       'censorship circumvention, secure messaging, off-grid mesh, '
-                       'sovereign naming, identity, money, storage, compute, '
-                       'sovereign applications, confidential computing, cryptography, zero-knowledge, '
-                       'post-quantum and operational security.',
-           canonical='/pillars/', pillar_stats=pillar_stats)
+           description=pillars_desc,
+           canonical='/pillars/', pillar_stats=pillar_stats,
+           jsonld_page=collection_ld('Pillars', '/pillars/', pillars_desc,
+                                     [(p['name'], '%s/pillars/%s/' % (SITE, p['key'])) for p in pillars]),
+           jsonld_crumb=crumb_ld([('Home', SITE + '/'), ('Pillars', SITE + '/pillars/')]))
 
     rsort = {r: i for i, r in enumerate(READINESS_ORDER)}
     for p in pillars:
@@ -1102,23 +1127,32 @@ def main():
                body_class='on-entry')
 
     if guides:
+        guides_sorted = sorted(guides, key=lambda g: g['title'].lower())
+        guides_desc = ('Practical guides from ungovernable.tech: threat modeling, '
+                       'secure messengers, Tor, self-custody, off-grid meshes and '
+                       'publishing sites that cannot be seized.')
         render('guides.html', 'guides/index.html', title='Guides', nav='guides',
-               description='Practical guides from ungovernable.tech: threat modeling, '
-                           'secure messengers, Tor, self-custody, off-grid meshes and '
-                           'publishing sites that cannot be seized.',
+               description=guides_desc,
                canonical='/guides/',
                guides=[dict(title=g['title'], url=g['url'], dek=g.get('dek'),
                             level=g.get('level'), time=g.get('time'))
-                       for g in sorted(guides, key=lambda g: g['title'].lower())])
+                       for g in guides_sorted],
+               jsonld_page=collection_ld('Guides', '/guides/', guides_desc,
+                                         [(g['title'], SITE + g['url']) for g in guides_sorted]),
+               jsonld_crumb=crumb_ld([('Home', SITE + '/'), ('Guides', SITE + '/guides/')]))
 
     # ---------- paths ------------------------------------------------------
     if data['paths']:
+        paths_desc = ('Learning paths by persona: ordered reading lists for '
+                      'people under surveillance, behind firewalls, holding '
+                      'sovereign money, running infrastructure or building '
+                      'freedom technology.')
         render('paths.html', 'paths/index.html', title='Paths', nav='paths',
-               description='Learning paths by persona: ordered reading lists for '
-                           'people under surveillance, behind firewalls, holding '
-                           'sovereign money, running infrastructure or building '
-                           'freedom technology.',
-               canonical='/paths/', paths=data['paths'])
+               description=paths_desc,
+               canonical='/paths/', paths=data['paths'],
+               jsonld_page=collection_ld('Paths', '/paths/', paths_desc,
+                                         [(p['name'], '%s/paths/%s/' % (SITE, p['key'])) for p in data['paths']]),
+               jsonld_crumb=crumb_ld([('Home', SITE + '/'), ('Paths', SITE + '/paths/')]))
         for i, p in enumerate(data['paths']):
             steps = []
             for s in p['steps']:
@@ -1127,18 +1161,27 @@ def main():
                               'type': t['type'], 'readiness': t.get('readiness'),
                               'why': s['why']})
             nxt = data['paths'][(i + 1) % len(data['paths'])]
+            p_desc = ('%s %s' % (p['who'], p['intro']))[:300]
+            p_path = '/paths/%s/' % p['key']
             render('path.html', 'paths/%s/index.html' % p['key'],
                    title='%s (path)' % p['name'], nav='paths',
-                   description=('%s %s' % (p['who'], p['intro']))[:300],
-                   canonical='/paths/%s/' % p['key'], p=dict(p, steps=steps),
-                   next_path=nxt if len(data['paths']) > 1 else None)
+                   description=p_desc,
+                   canonical=p_path, p=dict(p, steps=steps),
+                   next_path=nxt if len(data['paths']) > 1 else None,
+                   jsonld_page=collection_ld(p['name'], p_path, p_desc,
+                                             [(st['title'], SITE + st['url']) for st in steps]),
+                   jsonld_crumb=crumb_ld([('Home', SITE + '/'), ('Paths', SITE + '/paths/'),
+                                          (p['name'], SITE + p_path)]))
 
     # ---------- what's new ---------------------------------------------------
+    wn_desc = ('Dated changelog of ungovernable.tech: new and revised entries, '
+               'guides and research refreshes, each linking to the entry changed.')
     render('whats-new.html', 'whats-new/index.html', title="What's new",
            nav='whats-new',
-           description='Dated changelog of ungovernable.tech: new and revised entries, '
-                       'guides and research refreshes, each linking to the entry changed.',
-           canonical='/whats-new/', wn_groups=whats_new_groups(data['whats_new']))
+           description=wn_desc,
+           canonical='/whats-new/', wn_groups=whats_new_groups(data['whats_new']),
+           jsonld_page=collection_ld("What's new", '/whats-new/', wn_desc),
+           jsonld_crumb=crumb_ld([('Home', SITE + '/'), ("What's new", SITE + '/whats-new/')]))
 
     # ---------- directory -----------------------------------------------------
     dir_pillars = []
@@ -1149,12 +1192,16 @@ def main():
         dir_pillars.append(dict(p, sections=d['sections'],
                                 n=sum(len(s['items']) for s in d['sections'])))
     n_links = sum(p['n'] for p in dir_pillars)
+    dir_desc = ('Curated outbound links from ungovernable.tech, grouped by '
+                'pillar and section: projects, specifications, papers and '
+                'tools, with dead and superseded links marked.')
     render('directory.html', 'directory/index.html', title='Directory',
            nav='directory',
-           description='Curated outbound links from ungovernable.tech, grouped by '
-                       'pillar and section: projects, specifications, papers and '
-                       'tools, with dead and superseded links marked.',
-           canonical='/directory/', pillars=dir_pillars, n_links=n_links)
+           description=dir_desc,
+           canonical='/directory/', pillars=dir_pillars, n_links=n_links,
+           jsonld_page=collection_ld('Directory', '/directory/', dir_desc,
+                                     [(p['name'], '%s/directory/#p-%s' % (SITE, p['key'])) for p in dir_pillars]),
+           jsonld_crumb=crumb_ld([('Home', SITE + '/'), ('Directory', SITE + '/directory/')]))
 
     # ---------- glossary --------------------------------------------------------
     letters = sorted({t['term'][0].upper() for t in data['glossary']})
@@ -1163,12 +1210,27 @@ def main():
         groups.append((l, sorted([t for t in data['glossary']
                                   if t['term'][0].upper() == l],
                                  key=lambda t: t['term'].lower())))
+    gloss_desc = ('Definitions for the terms used across ungovernable.tech, '
+                  'from attestation and AEAD to webs of trust and VDFs.')
+    gloss_ld = jsonld({
+        '@context': 'https://schema.org', '@type': 'DefinedTermSet',
+        'name': 'ungovernable.tech Glossary',
+        'description': gloss_desc,
+        'url': SITE + '/glossary/',
+        'isPartOf': {'@type': 'WebSite', 'name': 'ungovernable.tech', 'url': SITE},
+        'inLanguage': 'en',
+        'hasDefinedTerm': [
+            {'@type': 'DefinedTerm', 'name': t['term'],
+             'description': text_of(t['definition_html']),
+             'url': '%s/glossary/#%s' % (SITE, t['slug'])}
+            for t in sorted(data['glossary'], key=lambda x: x['term'].lower())]})
     render('glossary.html', 'glossary/index.html', title='Glossary',
            nav='glossary',
-           description='Definitions for the terms used across ungovernable.tech, '
-                       'from attestation and AEAD to webs of trust and VDFs.',
+           description=gloss_desc,
            canonical='/glossary/', terms=data['glossary'], letters=letters,
-           groups=groups)
+           groups=groups,
+           jsonld_page=gloss_ld,
+           jsonld_crumb=crumb_ld([('Home', SITE + '/'), ('Glossary', SITE + '/glossary/')]))
 
     # ---------- about / method / sources ------------------------------------------
     pages = data['pages']
@@ -1176,36 +1238,45 @@ def main():
     about_body = about.get('body_html') or render_md(
         BUILTIN_ABOUT.replace('REPO_URL', REPO))[0]
     about_body, _ = postprocess(about_body)
+    about_desc = ('What ungovernable.tech is, who it is for, and how it is '
+                  'maintained: an independent, tracker-free library of freedom '
+                  'technology.')
     render('page.html', 'about/index.html', title=about.get('title', 'About'),
            nav=None,
-           description='What ungovernable.tech is, who it is for, and how it is '
-                       'maintained: an independent, tracker-free library of freedom '
-                       'technology.',
+           description=about_desc,
            canonical='/about/', kicker='The library', crumb=[{'name': 'About'}],
-           dek=about.get('dek'), body_html=about_body)
+           dek=about.get('dek'), body_html=about_body,
+           jsonld_page=collection_ld(about.get('title', 'About'), '/about/', about_desc, page_type='WebPage'),
+           jsonld_crumb=crumb_ld([('Home', SITE + '/'), ('About', SITE + '/about/')]))
 
     method = pages.get('method') or {}
     method_body = method.get('body_html') or render_md(
         BUILTIN_METHOD.replace('REPO_URL', REPO))[0]
     method_body, _ = postprocess(method_body)
+    method_desc = ('How ungovernable.tech entries are researched and rated: '
+                   'primary sources, threat models named, and the six-point '
+                   'readiness scale from battle-tested to cautionary.')
     render('page.html', 'method/index.html', title=method.get('title', 'Method'),
            nav=None,
-           description='How ungovernable.tech entries are researched and rated: '
-                       'primary sources, threat models named, and the six-point '
-                       'readiness scale from battle-tested to cautionary.',
+           description=method_desc,
            canonical='/method/', kicker='Editorial method',
            crumb=[{'name': 'Method'}],
-           dek=method.get('dek'), body_html=method_body)
+           dek=method.get('dek'), body_html=method_body,
+           jsonld_page=collection_ld(method.get('title', 'Method'), '/method/', method_desc, page_type='WebPage'),
+           jsonld_crumb=crumb_ld([('Home', SITE + '/'), ('Method', SITE + '/method/')]))
 
     if data['sources']:
+        sources_desc = ('The shared bibliography behind ungovernable.tech: '
+                        'standards bodies, specifications, papers and canonical '
+                        'repositories.')
         render('page.html', 'sources/index.html', title='Sources', nav=None,
-               description='The shared bibliography behind ungovernable.tech: '
-                           'standards bodies, specifications, papers and canonical '
-                           'repositories.',
+               description=sources_desc,
                canonical='/sources/', kicker='Bibliography',
                crumb=[{'name': 'Sources'}],
                title_h='Sources', dek=data['sources'].get('dek'),
-               body_html=data['sources']['body_html'])
+               body_html=data['sources']['body_html'],
+               jsonld_page=collection_ld('Sources', '/sources/', sources_desc, page_type='WebPage'),
+               jsonld_crumb=crumb_ld([('Home', SITE + '/'), ('Sources', SITE + '/sources/')]))
 
     render('404.html', '404.html', title='Page not found',
            description='This page does not exist. Search the library or start '
@@ -1380,8 +1451,46 @@ def main():
     ll.append('- [Glossary](%s/glossary/): short definitions' % SITE)
     ll.append("- [What's new](%s/whats-new/): dated changelog of site updates" % SITE)
     ll.append('- [Sources](%s/sources/): shared bibliography' % SITE)
+    ll.append('- [Full corpus](%s/llms-full.txt): complete markdown text of all guides, entries and glossary terms' % SITE)
     ll.append('- [Feed](%s/feed.xml)' % SITE)
     w('llms.txt', '\n'.join(ll) + '\n')
+
+    lf = ['# ungovernable.tech — Full Library Corpus', '',
+          '> Complete plain-text / markdown reference of every guide, knowledge-base '
+          'entry and glossary definition on ungovernable.tech.',
+          '> Index: %s/llms.txt' % SITE, '']
+    lf.append('## Pillars')
+    for p in pillars:
+        lf.append('### %s (%s/pillars/%s/)' % (p['name'], SITE, p['key']))
+        lf.append('%s %s' % (p['question'], p['intro']))
+        lf.append('')
+    lf.append('## Guides')
+    for g in sorted(guides, key=lambda x: x['title'].lower()):
+        lf.append('### %s' % g['title'])
+        lf.append('URL: %s%s' % (SITE, g['url']))
+        if g.get('level'):
+            lf.append('Level: %s' % g['level'])
+        if g.get('updated'):
+            lf.append('Updated: %s' % g['updated'])
+        lf.append('')
+        lf.append((g.get('body_md') or '').strip())
+        lf.append('')
+    lf.append('## Entries')
+    for e in sorted(kb_entries, key=lambda x: x['title'].lower()):
+        lf.append('### %s' % e['title'])
+        lf.append('URL: %s%s' % (SITE, e['url']))
+        if e.get('readiness'):
+            lf.append('Readiness: %s' % e['readiness'])
+        if e.get('updated'):
+            lf.append('Updated: %s' % e['updated'])
+        lf.append('')
+        lf.append((e.get('body_md') or '').strip())
+        lf.append('')
+    lf.append('## Glossary')
+    for t in sorted(data['glossary'], key=lambda x: x['term'].lower()):
+        lf.append('- **%s** (%s/glossary/#%s): %s' % (
+            t['term'], SITE, t['slug'], text_of(t['definition_html'])))
+    w('llms-full.txt', '\n'.join(lf) + '\n')
 
     # ---------- legacy redirects ------------------------------------------------
     import import_directory

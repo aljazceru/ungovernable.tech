@@ -1,5 +1,9 @@
 {% extends "base.html" %}{% import "macros.html" as m with context %}
 {% block title %}Pillars — ungovernable.tech{% endblock %}
+{% block head %}
+{% if jsonld_page %}<script type="application/ld+json">{{ jsonld_page|safe }}</script>{% endif %}
+{% if jsonld_crumb %}<script type="application/ld+json">{{ jsonld_crumb|safe }}</script>{% endif %}
+{% endblock %}
 {% block main %}
 <div class="gut"><div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">~/home</a><span aria-hidden="true">/</span><span class="here">Pillars</span></nav>

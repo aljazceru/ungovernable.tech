@@ -450,3 +450,40 @@ def test_curated_changelog_links_name_real_entries():
         for kind, slug in re.findall(r'\]\(/(kb|guides)/([a-z0-9-]+)/\)', it['text']):
             assert slug in ents, slug
             assert (kind == 'guides') == (ents[slug]['type'] == 'guide'), slug
+
+
+def test_hub_pages_have_jsonld():
+    expected = {
+        'pillars/index.html': 'CollectionPage',
+        'directory/index.html': 'CollectionPage',
+        'glossary/index.html': 'DefinedTermSet',
+        'guides/index.html': 'CollectionPage',
+        'paths/index.html': 'CollectionPage',
+        'whats-new/index.html': 'CollectionPage',
+        'about/index.html': 'WebPage',
+        'method/index.html': 'WebPage',
+        'sources/index.html': 'WebPage',
+    }
+    for rel, page_type in expected.items():
+        p = os.path.join(PUBLIC, rel)
+        assert os.path.isfile(p), rel
+        s = BeautifulSoup(open(p, encoding='utf-8').read(), 'html.parser')
+        lds = s.find_all('script', type='application/ld+json')
+        assert len(lds) >= 2, rel
+        types = {json.loads(sc.string).get('@type') for sc in lds}
+        assert page_type in types, (rel, types)
+        assert 'BreadcrumbList' in types, (rel, types)
+
+
+def test_llms_full_txt():
+    llms = open(os.path.join(PUBLIC, 'llms.txt'), encoding='utf-8').read()
+    assert SITE + '/llms-full.txt' in llms
+    full_path = os.path.join(PUBLIC, 'llms-full.txt')
+    assert os.path.isfile(full_path)
+    full = open(full_path, encoding='utf-8').read()
+    assert '# ungovernable.tech — Full Library Corpus' in full
+    assert '## Pillars' in full
+    assert '## Guides' in full
+    assert '## Entries' in full
+    assert '## Glossary' in full
+    assert len(full) > 100_000
