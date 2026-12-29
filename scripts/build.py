@@ -28,6 +28,7 @@ from bs4 import BeautifulSoup
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from csp import INLINE_SCRIPT, csp_policy, script_hash  # noqa: F401 (re-exported)
+import mesh_selector
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUBLIC = os.path.join(ROOT, 'public')
@@ -565,7 +566,8 @@ def make_env(data):
                       autoescape=select_autoescape(['html']))
     v = hashlib.md5(
         open(os.path.join(ROOT, 'assets', 'css', 'site.css'), 'rb').read() +
-        open(os.path.join(ROOT, 'assets', 'js', 'site.js'), 'rb').read()
+        open(os.path.join(ROOT, 'assets', 'js', 'site.js'), 'rb').read() +
+        open(os.path.join(ROOT, 'assets', 'js', 'mesh-selector.js'), 'rb').read()
     ).hexdigest()[:8]
 
     entries = data['entries']
@@ -630,6 +632,14 @@ def build_search_index(data):
     idx.append({'t': "What's new", 'u': '/whats-new/', 'k': 'Changelog', 'p': [],
                 'd': 'Dated changelog of site updates, linking to each entry changed.',
                 'a': 'changelog updates releases research refresh', 'h': '', 'r': ''})
+    idx.append({'t': 'Tools', 'u': '/tools/', 'k': 'Tool', 'p': [],
+                'd': 'Client-side tools from ungovernable.tech. Nothing you pick is submitted to a server.',
+                'a': 'tools wizard selector', 'h': '', 'r': ''})
+    idx.append({'t': 'Sovereign comms and mesh selector', 'u': '/tools/mesh-selector/',
+                'k': 'Tool', 'p': ['Off-grid', 'Messaging'],
+                'd': 'Rank Meshtastic, Reticulum, Nostr, Briar, SimpleX and ATAK against connectivity, threat model, range and hardware.',
+                'a': 'meshtastic reticulum lxmf nostr briar simplex atak tak-horizon mesh lora',
+                'h': 'Your constraints · Ranked stacks · Setup checklist', 'r': ''})
     return idx
 
 
@@ -719,6 +729,10 @@ def og_images(pillars):
     card(os.path.join(ogdir, 'default.png'), TAGLINE,
          'An independent library of anonymity, circumvention and sovereignty tools.',
          '// FIELD MANUAL')
+    card(os.path.join(ogdir, 'mesh-selector.png'),
+         'Sovereign comms and mesh selector',
+         'Rank Meshtastic, Reticulum, Nostr, Briar, SimpleX and ATAK against your constraints.',
+         '// TOOL')
     for i, p in enumerate(pillars, 1):
         card(os.path.join(ogdir, 'pillar-%s.png' % p['key']), p['name'],
              'Pillar %02d of %d — %s' % (i, len(pillars), p['question']),
@@ -1198,6 +1212,86 @@ def main():
                        'from a pillar.',
            canonical='/404.html')
 
+    # ---------- tools -------------------------------------------------------
+    tools_desc = ('Client-side tools from ungovernable.tech. Rank sovereign '
+                  'comms stacks against real constraints. Nothing you pick is '
+                  'submitted to a server.')
+    render('tools.html', 'tools/index.html', title='Tools', nav='tools',
+           description=tools_desc, canonical='/tools/',
+           jsonld_page=jsonld({
+               '@context': 'https://schema.org', '@type': 'CollectionPage',
+               'name': 'Tools', 'description': tools_desc,
+               'url': SITE + '/tools/',
+               'isPartOf': {'@type': 'WebSite', 'name': 'ungovernable.tech',
+                            'url': SITE},
+               'inLanguage': 'en',
+               'mainEntity': {'@type': 'ItemList', 'numberOfItems': 1,
+                              'itemListElement': [{
+                                  '@type': 'ListItem', 'position': 1,
+                                  'name': 'Sovereign comms and mesh selector',
+                                  'url': SITE + '/tools/mesh-selector/'}]}}),
+           jsonld_crumb=jsonld({
+               '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+               'itemListElement': [
+                   {'@type': 'ListItem', 'position': 1, 'name': 'Home',
+                    'item': SITE + '/'},
+                   {'@type': 'ListItem', 'position': 2, 'name': 'Tools',
+                    'item': SITE + '/tools/'}]}))
+
+    ms_desc = ('Rank Meshtastic, Reticulum, Nostr, Briar, SimpleX and ATAK '
+               'against connectivity, threat model, range and hardware. '
+               'Client-side, with a Markdown setup checklist.')
+    ms_default = mesh_selector.DEFAULT_SCENARIO
+    ms_ranked = mesh_selector.rank(*ms_default)
+    ms_stacks = {s['id']: s for s in mesh_selector.STACKS}
+    render('mesh-selector.html', 'tools/mesh-selector/index.html',
+           title='Sovereign comms and mesh selector', nav='tools',
+           description=ms_desc, canonical='/tools/mesh-selector/',
+           og_image='/assets/og/mesh-selector.png',
+           connectivity=mesh_selector.CONNECTIVITY,
+           threats=mesh_selector.THREATS,
+           ranges=mesh_selector.RANGES,
+           budgets=mesh_selector.BUDGETS,
+           stacks=ms_stacks, ranked=ms_ranked,
+           notes=mesh_selector.scenario_notes(*ms_default),
+           checklist=mesh_selector.checklist_markdown(*ms_default, ms_ranked),
+           faq=mesh_selector.FAQ,
+           default={'connectivity': ms_default[0], 'threat': ms_default[1],
+                    'range': ms_default[2], 'budget': ms_default[3]},
+           art=cipher_grid('ungovernable.tech/mesh-selector/0x4'),
+           jsonld_app=jsonld({
+               '@context': 'https://schema.org', '@type': 'WebApplication',
+               'name': 'Sovereign comms and mesh selector',
+               'description': ms_desc,
+               'url': SITE + '/tools/mesh-selector/',
+               'applicationCategory': 'UtilitiesApplication',
+               'operatingSystem': 'Any',
+               'browserRequirements': 'Requires JavaScript for live ranking. '
+                                      'The default scenario is readable without it.',
+               'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
+               'isPartOf': {'@type': 'WebSite', 'name': 'ungovernable.tech',
+                            'url': SITE},
+               'inLanguage': 'en'}),
+           jsonld_faq=jsonld({
+               '@context': 'https://schema.org', '@type': 'FAQPage',
+               'mainEntity': [{
+                   '@type': 'Question', 'name': item['q'],
+                   'acceptedAnswer': {'@type': 'Answer', 'text': item['a']}}
+                   for item in mesh_selector.FAQ]}),
+           jsonld_crumb=jsonld({
+               '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+               'itemListElement': [
+                   {'@type': 'ListItem', 'position': 1, 'name': 'Home',
+                    'item': SITE + '/'},
+                   {'@type': 'ListItem', 'position': 2, 'name': 'Tools',
+                    'item': SITE + '/tools/'},
+                   {'@type': 'ListItem', 'position': 3,
+                    'name': 'Sovereign comms and mesh selector',
+                    'item': SITE + '/tools/mesh-selector/'}]}))
+    w('assets/mesh-selector.json',
+      json.dumps(mesh_selector.client_payload(), ensure_ascii=False,
+                 separators=(',', ':')))
+
     # ---------- search index ---------------------------------------------------
     idx = build_search_index(data)
     w('assets/search.json',
@@ -1207,7 +1301,8 @@ def main():
     urls = [('/', None), ('/pillars/', None), ('/directory/', None),
             ('/glossary/', None), ('/about/', None),
             ('/whats-new/', (data['whats_new'] or [{}])[0].get('date')),
-            ('/method/', None), ('/sources/', None)]
+            ('/method/', None), ('/sources/', None),
+            ('/tools/', None), ('/tools/mesh-selector/', '2026-12-29')]
     if data.get('possible'):
         urls.append(('/possible/', None))
     if guides:
@@ -1273,6 +1368,12 @@ def main():
     ll.append('## Entries')
     for e in sorted(kb_entries, key=lambda e: e['title'].lower()):
         ll.append('- [%s](%s%s): %s' % (e['title'], SITE, e['url'], e.get('description', '')))
+    ll.append('')
+    ll.append('## Tools')
+    ll.append('- [Tools](%s/tools/): client-side pages that run in the browser' % SITE)
+    ll.append('- [Sovereign comms and mesh selector](%s/tools/mesh-selector/): '
+              'rank Meshtastic, Reticulum, Nostr, Briar, SimpleX and ATAK '
+              'against connectivity, threat model, range and hardware' % SITE)
     ll.append('')
     ll.append('## Also')
     ll.append('- [Directory](%s/directory/): curated outbound links' % SITE)
