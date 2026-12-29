@@ -1,0 +1,144 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}
+{% block title %}Sovereign comms and mesh selector — ungovernable.tech{% endblock %}
+{% block head %}
+<script type="application/ld+json">{{ jsonld_app|safe }}</script>
+<script type="application/ld+json">{{ jsonld_faq|safe }}</script>
+<script type="application/ld+json">{{ jsonld_crumb|safe }}</script>
+{% endblock %}
+{% block scripts %}
+<script src="/assets/js/mesh-selector.js?v={{ v }}" defer></script>
+{% endblock %}
+{% block main %}
+<div class="gut"><div class="wrap">
+{{ m.crumb([{'name': 'Tools', 'url': '/tools/'}, {'name': 'Mesh selector'}]) }}
+<header class="page-head ph-band tex">
+  <div class="ph-l">
+    <p class="kicker"><span class="k-idx">// TOOL</span>Threat model first</p>
+    <h1>Sovereign comms and mesh selector</h1>
+    <p class="dek">Pick the connectivity, adversary, range and hardware you actually have. The page ranks real stacks and says where each one fails. It does not invent radio range.</p>
+  </div>
+  <div class="ph-r" aria-hidden="true">
+    <div class="ident-wrap">{{ art|safe }}</div>
+    <p class="hexline">rank &rarr; then rehearse</p>
+  </div>
+</header>
+
+<div class="mesh-sel" id="mesh-selector"
+     data-default-connectivity="{{ default.connectivity }}"
+     data-default-threat="{{ default.threat }}"
+     data-default-range="{{ default.range }}"
+     data-default-budget="{{ default.budget }}">
+
+  <p class="mesh-intro">This wizard is static. Ranking uses a precomputed file on this site. No account, no cookie, no backend. Specs come from the library entries and the cited protocol sources. Ranges are transport class, not a promise of kilometres.</p>
+
+  <section class="mesh-wiz" aria-labelledby="mesh-wiz-h">
+    <h2 id="mesh-wiz-h">Your constraints</h2>
+
+    <fieldset class="mesh-field">
+      <legend>Connectivity</legend>
+      <div class="mesh-opts" role="group" aria-label="Connectivity">
+        {% for key, opt in connectivity.items() %}
+        <button class="mesh-chip" type="button" data-dim="connectivity" data-value="{{ key }}" aria-pressed="{{ 'true' if key == default.connectivity else 'false' }}">
+          <b>{{ opt.label }}</b><span>{{ opt.dek }}</span>
+        </button>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    <fieldset class="mesh-field">
+      <legend>Threat model</legend>
+      <div class="mesh-opts" role="group" aria-label="Threat model">
+        {% for key, opt in threats.items() %}
+        <button class="mesh-chip" type="button" data-dim="threat" data-value="{{ key }}" aria-pressed="{{ 'true' if key == default.threat else 'false' }}">
+          <b>{{ opt.label }}</b><span>{{ opt.dek }}</span>
+        </button>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    <fieldset class="mesh-field">
+      <legend>Range</legend>
+      <div class="mesh-opts" role="group" aria-label="Range">
+        {% for key, opt in ranges.items() %}
+        <button class="mesh-chip" type="button" data-dim="range" data-value="{{ key }}" aria-pressed="{{ 'true' if key == default.range else 'false' }}">
+          <b>{{ opt.label }}</b><span>{{ opt.dek }}</span>
+        </button>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    <fieldset class="mesh-field">
+      <legend>Hardware budget</legend>
+      <div class="mesh-opts" role="group" aria-label="Hardware budget">
+        {% for key, opt in budgets.items() %}
+        <button class="mesh-chip" type="button" data-dim="budget" data-value="{{ key }}" aria-pressed="{{ 'true' if key == default.budget else 'false' }}">
+          <b>{{ opt.label }}</b><span>{{ opt.dek }}</span>
+        </button>
+        {% endfor %}
+      </div>
+    </fieldset>
+  </section>
+
+  <p class="mesh-live" id="mesh-live" aria-live="polite">Showing the default scenario: censored internet, metadata surveillance, global range, phone only.</p>
+
+  <div class="mesh-notes" id="mesh-notes"{% if not notes %} hidden{% endif %}>
+    {% for n in notes %}<p>{{ n }}</p>{% endfor %}
+  </div>
+
+  <section aria-labelledby="mesh-rank-h">
+    <div class="band-h"><h2 id="mesh-rank-h">Ranked stacks</h2><span class="label" id="mesh-rank-label">Default scenario</span></div>
+    <div class="mesh-cards" id="mesh-cards">
+      {% for row in ranked %}
+      {% set s = stacks[row.id] %}
+      <article class="mesh-card" id="stack-{{ s.id }}" data-stack="{{ s.id }}" data-fit="{{ row.fit }}">
+        <header class="mesh-card-h">
+          <span class="mesh-rank" data-rank>{{ '%02d'|format(loop.index) }}</span>
+          <h3>{{ s.name }}</h3>
+          {{ m.badge(s.readiness) }}
+          <span class="mesh-fit mesh-fit-{{ row.fit }}" data-fit-label>{{ row.fit }}</span>
+          <span class="mesh-score" data-score>{{ row.score }}</span>
+        </header>
+        <p class="mesh-why" data-why{% if row.why == s.summary %} hidden{% endif %}>{{ row.why }}</p>
+        <p class="mesh-sum">{{ s.summary }}</p>
+        <div class="mesh-cols">
+          <div>
+            <h4>Strengths</h4>
+            <ul>{% for item in s.strengths %}<li>{{ item }}</li>{% endfor %}</ul>
+          </div>
+          <div>
+            <h4>Failure modes</h4>
+            <ul>{% for item in s.failures %}<li>{{ item }}</li>{% endfor %}</ul>
+          </div>
+        </div>
+        <p class="mesh-meta"><b>Metadata.</b> {{ s.metadata }}</p>
+        <p class="mesh-hw"><b>Starter kit.</b> {{ s.hardware }}</p>
+        <p class="mesh-links">{% for link in s.links %}<a href="{{ link.url }}">{{ link.title }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+        <p class="mesh-src">{% for src in s.sources %}<a href="{{ src.url }}" rel="noopener nofollow">{{ src.title }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="mesh-export" aria-labelledby="mesh-export-h">
+    <div class="band-h">
+      <h2 id="mesh-export-h">Setup checklist</h2>
+      <button class="mesh-copy" type="button" id="mesh-copy">Copy setup checklist (Markdown)</button>
+    </div>
+    <p class="mesh-copy-status" id="mesh-copy-status" hidden></p>
+    <pre class="mesh-md" id="mesh-md">{{ checklist }}</pre>
+  </section>
+
+  <section class="mesh-faq" aria-labelledby="mesh-faq-h">
+    <h2 id="mesh-faq-h">Questions this page answers</h2>
+    {% for item in faq %}
+    <details>
+      <summary>{{ item.q }}</summary>
+      <p>{{ item.a }}</p>
+    </details>
+    {% endfor %}
+  </section>
+
+  <p class="mesh-foot">Read the longer comparisons in <a href="/kb/compare-off-grid/">off-grid communication compared</a>, <a href="/kb/compare-messengers/">choosing a private messenger</a> and <a href="/guides/threat-modeling/">threat modeling</a>. For a first radio build, use <a href="/guides/building-a-mesh/">building a local mesh</a>.</p>
+</div>
+</div></div>
+{% endblock %}
